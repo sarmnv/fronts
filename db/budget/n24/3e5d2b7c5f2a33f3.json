@@ -1,0 +1,155 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "0",
+  "1/2",
+  "1",
+  "3/2",
+  "2",
+  "5/2",
+  "3",
+  "7/2",
+  "4",
+  "9/2",
+  "5",
+  "11/2",
+  "6",
+  "13/2",
+  "7",
+  "15/2",
+  "8",
+  "17/2",
+  "9",
+  "19/2",
+  "10",
+  "21/2",
+  "11",
+  "23/2"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "27/2",
+  "d_eq": "27/2",
+  "d_ripple": "47/2",
+  "d_max": "69/2",
+  "c_max": 33,
+  "f": "93/2"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 23
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "27/2",
+   "size": 33,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "29/2",
+   "size": 32,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "31/2",
+   "size": 31,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "33/2",
+   "size": 30,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "35/2",
+   "size": 29,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "37/2",
+   "size": 28,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "39/2",
+   "size": 27,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "41/2",
+   "size": 26,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "43/2",
+   "size": 25,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "45/2",
+   "size": 24,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "47/2",
+   "size": 23,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

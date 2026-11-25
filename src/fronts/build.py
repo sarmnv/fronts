@@ -161,9 +161,12 @@ def build_exact_front(a, use_fallback: bool = True,
                       timeout_s: float | None = None) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
-    timeout_s is a PER-POINT limit on the complete fallback search; a
-    timed-out point stays open with its certified bracket
-    (lower = ceil(LP bound), upper = incumbent) recorded.
+    timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
+    stage and the complete fallback search (one LP solve is atomic and
+    may overshoot it).  A point that cannot be certified in time stays
+    open with its certified bracket: lower = ceil(LP bound) -- the exact
+    bound when that stage finished, otherwise the (weaker but sound)
+    budget bound -- and upper = incumbent witness when one exists.
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate

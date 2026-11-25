@@ -252,14 +252,18 @@ def budget_lower_bound(arrivals, D, rational=True, max_denominator=10 ** 6,
 
 def exact_lower_bound(arrivals, D, rational=True, max_denominator=10 ** 6,
                       maxviol=False, initial_trees=1, target=None,
-                      pool=None, max_rounds=None):
+                      pool=None, max_rounds=None, deadline=None):
     """B_= (D) = min over critical outputs y of B_=^(y)(D).
 
     target: incumbent size U.  A verified charge q > U-1 for ANY feasible
     critical output already proves s_= (D) = U (q <= s_= <= U, integrality),
     so the y-loop stops at the first such certificate.  pool: optional
     shared TreePool passed to every per-critical LP (None keeps the
-    standalone behavior)."""
+    standalone behavior).  deadline: absolute time.monotonic() limit,
+    checked BETWEEN per-critical LPs (one LP is atomic); on expiry the
+    loop stops and the result carries timed_out=True -- a min over a
+    SUBSET of critical outputs is not a valid global bound, so callers
+    must fall back to the budget bound in that case."""
     from .solver import RootChargeLP
 
     import time as _time
@@ -272,7 +276,11 @@ def exact_lower_bound(arrivals, D, rational=True, max_denominator=10 ** 6,
     t_setup = 0.0
     t_highs = 0.0
     t_sep = 0.0
+    timed_out = False
     for y in range(len(arrivals)):
+        if deadline is not None and _time.monotonic() > deadline:
+            timed_out = True
+            break
         t0 = _time.time()
         lp = RootChargeLP(arrivals, D, critical=y, initial_trees=initial_trees,
                           pool=pool)
@@ -326,9 +334,15 @@ def exact_lower_bound(arrivals, D, rational=True, max_denominator=10 ** 6,
     out = {"value": math.inf, "critical": None, "attempts": attempts,
            "n_lp": n_lp, "n_replay": n_replay,
            "n_critical_feasible": len(feas),
+           "timed_out": timed_out,
            "cg_s": round(t_cg, 3), "replay_s": round(t_rep, 3),
            "lp_setup_s": round(t_setup, 6), "highs_s": round(t_highs, 6),
            "separation_s": round(t_sep, 6)}
+    if timed_out:
+        # partial min over a subset of critical outputs is NOT a valid
+        # global bound; report no exact bound (caller uses the budget one)
+        out.update(_unverified_fields())
+        return out
     if all_early:
         # every feasible critical output has a verified charge > target-1,
         # so min_y B_=^(y) > target-1 and s_= = target by integrality
@@ -376,7 +390,8 @@ def admissible_pairs(arrivals, D):
 
 def exact_lower_bound_pairs(arrivals, D, rational=True,
                             max_denominator=10 ** 6, maxviol=False,
-                            initial_trees=1, target=None, max_rounds=None):
+                            initial_trees=1, target=None, max_rounds=None,
+                            deadline=None):
     """B_= (D) = min over admissible critical pairs of B_=^(y,v)(D).
 
     Critical-PAIR formulation (plan Stage 2, sup:thm:exactbound current
@@ -392,7 +407,10 @@ def exact_lower_bound_pairs(arrivals, D, rational=True,
     charge bounds only networks witnessed by that pair).
 
     pool is not supported in pair mode (budget-family reuse across pairs is
-    valid but not wired yet); pass pool=None.
+    valid but not wired yet); pass pool=None.  deadline: absolute
+    time.monotonic() limit checked between per-pair LPs; on expiry the
+    result carries timed_out=True and no valid global bound (a min over a
+    subset of pairs is unsound) -- callers fall back to the budget bound.
     """
     from .solver import RootChargeLP
 
@@ -403,8 +421,12 @@ def exact_lower_bound_pairs(arrivals, D, rational=True,
     n_replay = 0
     t_cg = 0.0
     t_rep = 0.0
+    timed_out = False
     pairs = admissible_pairs(arrivals, D)
     for y, v, dv in pairs:
+        if deadline is not None and _time.monotonic() > deadline:
+            timed_out = True
+            break
         t0 = _time.time()
         lp = RootChargeLP(arrivals, D, critical=y, pin_leaf=v,
                           initial_trees=initial_trees)
@@ -462,7 +484,11 @@ def exact_lower_bound_pairs(arrivals, D, rational=True,
            "n_pairs_admissible": len(pairs),
            "n_lp": n_lp, "n_replay": n_replay,
            "n_pairs_feasible": len(feas),
+           "timed_out": timed_out,
            "cg_s": round(t_cg, 3), "replay_s": round(t_rep, 3)}
+    if timed_out:
+        out.update(_unverified_fields())
+        return out
     if all_early:
         head = min(feas, key=lambda r: Fraction(r["value"]))
         out["value"] = Fraction(head["value"])

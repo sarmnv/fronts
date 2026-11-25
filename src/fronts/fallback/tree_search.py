@@ -584,11 +584,17 @@ def tree_fallback(arrivals, D, exact=True, upper=None, c_lo=None,
 
     timed_out = False
     prev_handler = prev_timer = None
-    if timeout_s:
+    if timeout_s is not None:
         prev_handler = signal.getsignal(signal.SIGALRM)
-        prev_timer = signal.setitimer(signal.ITIMER_REAL, timeout_s)
         signal.signal(signal.SIGALRM, _alarm)
     try:
+        if timeout_s is not None:
+            # setitimer(0) would DISABLE the timer; nonpositive means "no
+            # time left" -- fire immediately.  Arm INSIDE the try: with a
+            # tiny budget the signal can arrive right after setitimer and
+            # must land in the except below.
+            prev_timer = signal.setitimer(signal.ITIMER_REAL,
+                                          max(timeout_s, 1e-9))
         if mode == "near_defect_exact":
             _run_exact_pairs(searcher, dual["pairs"], U)
         else:
@@ -596,9 +602,9 @@ def tree_fallback(arrivals, D, exact=True, upper=None, c_lo=None,
     except _TreeTimeout:
         timed_out = True
     finally:
-        if timeout_s:
+        if timeout_s is not None:
             signal.setitimer(signal.ITIMER_REAL,
-                             prev_timer[0], prev_timer[1])
+                             *(prev_timer or (0.0, 0.0)))
             signal.signal(signal.SIGALRM, prev_handler)
 
     st = searcher.stats

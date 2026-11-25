@@ -32,9 +32,23 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
     (exact_lower_bound_pairs, plan Stage 2) -- stronger per-pair bounds,
     min over pairs as the global bound.  Default False keeps the weaker
     critical-output formulation for comparison/regression.
+
+    timeout_s: SOFT per-point wall-clock limit covering the exact-LP
+    stage and the fallback (one LP solve is atomic and may overshoot).
+    The exact stage is checked between per-critical LPs; if it cannot
+    finish in time its partial min is DISCARDED (unsound as a global
+    bound) and the certified bracket falls back to the budget bound
+    ceil(B_<= (D)) <= s_= (D).  The fallback gets whatever time remains.
     """
+    import time as _time
+
     a = tuple(F(x) for x in arrivals)
     D = Fraction(D)
+    deadline = None if timeout_s is None else _time.monotonic() + timeout_s
+
+    def _remaining():
+        return None if deadline is None else deadline - _time.monotonic()
+
     n_lp = 0
     n_replay = 0
     budget_lower = None
@@ -56,16 +70,52 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
                         "status": "certified_without_critical",
                         "lower": budget_lower, "n_lp": n_lp,
                         "n_replay": n_replay}
+        if _remaining() is not None and _remaining() <= 0:
+            # budget LP alone ate the whole point budget: no exact stage,
+            # no fallback; keep the certified budget bracket plus the
+            # incumbent witness as the upper bound
+            return {"cost": None if upper is None else upper[0],
+                    "rows": None if upper is None else upper[1],
+                    "status": "lp_timeout", "complete": False,
+                    "lower": budget_lower, "budget_lower": budget_lower,
+                    "n_lp": n_lp, "n_replay": n_replay}
     if use_pairs:
         lower = exact_lower_bound_pairs(
             a, D, rational=True, max_denominator=max_denominator,
-            target=upper[0] if upper is not None else None)
+            target=upper[0] if upper is not None else None,
+            deadline=deadline)
     else:
         lower = exact_lower_bound(
             a, D, rational=True, max_denominator=max_denominator,
-            target=upper[0] if upper is not None else None)
+            target=upper[0] if upper is not None else None,
+            deadline=deadline)
     n_lp += lower.get("n_lp", 0)
     n_replay += lower.get("n_replay", 0)
+    if lower.get("timed_out"):
+        # partial exact stage: no valid exact bound; keep the certified
+        # budget bracket and give the fallback the remaining time
+        if _remaining() is not None and _remaining() <= 0:
+            return {"cost": None if upper is None else upper[0],
+                    "rows": None if upper is None else upper[1],
+                    "status": "lp_timeout", "complete": False,
+                    "lower": budget_lower, "budget_lower": budget_lower,
+                    "n_lp": n_lp, "n_replay": n_replay}
+        from fronts.fallback.search import cellmap_optimize
+
+        ans = cellmap_optimize(a, D, exact=True, upper=upper,
+                               support_cells=support_cells,
+                               timeout_s=_remaining())
+        if not ans.get("complete", True):
+            ans["status"] = "timeout"
+        elif ans["rows"] is None:
+            ans["status"] = "infeasible"
+        else:
+            ans["status"] = "exact_fallback"
+        ans["lower"] = budget_lower
+        ans["budget_lower"] = budget_lower
+        ans["n_lp"] = n_lp
+        ans["n_replay"] = n_replay
+        return ans
     if math.isinf(lower["value"]):
         return {"cost": math.inf, "rows": None, "status": "infeasible",
                 "lower": lower, "budget_lower": budget_lower,
@@ -89,7 +139,7 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
 
     ans = cellmap_optimize(a, D, exact=True, upper=upper,
                            support_cells=support_cells,
-                           timeout_s=timeout_s)
+                           timeout_s=_remaining())
     if not ans.get("complete", True):
         # timeout: cost/rows carry the incumbent (upper bound) if one was
         # found; lower bound above still holds.  NOT infeasibility.
@@ -108,9 +158,15 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
 def certified_budget_point(arrivals, D, upper=None, use_fallback=True,
                            max_denominator=10 ** 6, support_cells=None,
                            timeout_s=None):
-    """s_<= (D) directly (avoids the critical-output LPs)."""
+    """s_<= (D) directly (avoids the critical-output LPs).
+
+    timeout_s is a soft per-point wall-clock limit; the budget LP itself
+    is atomic, the fallback gets the remaining time."""
+    import time as _time
+
     a = tuple(F(x) for x in arrivals)
     D = Fraction(D)
+    deadline = None if timeout_s is None else _time.monotonic() + timeout_s
     lower = budget_lower_bound(a, D, rational=True,
                                max_denominator=max_denominator)
     if math.isinf(lower["value"]):
@@ -129,9 +185,10 @@ def certified_budget_point(arrivals, D, upper=None, use_fallback=True,
                 "lower": lower, "lower_int": lower_int}
     from fronts.fallback.search import cellmap_optimize
 
+    remaining = None if deadline is None else deadline - _time.monotonic()
     ans = cellmap_optimize(a, D, exact=False, upper=upper,
                            support_cells=support_cells,
-                           timeout_s=timeout_s)
+                           timeout_s=remaining)
     if not ans.get("complete", True):
         ans["status"] = "timeout"
     elif ans["rows"] is None:

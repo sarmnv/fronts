@@ -30,9 +30,11 @@ def test_cellmap_optimize_terminal_statuses():
 
 def test_certified_point_timeout_keeps_lower_bound():
     rec = fronts.certified_point(A8, D_INTERMEDIATE, timeout_s=1e-4)
-    assert rec["status"] == "timeout"
+    # the tiny budget is spent before/inside the LP stage ("lp_timeout")
+    # or inside the fallback ("timeout"), depending on where it runs out
+    assert rec["status"] in ("timeout", "lp_timeout")
     assert rec["complete"] is False
-    # the verified LP lower bound is computed before the fallback
+    # a verified lower bound (exact or budget) is recorded either way
     assert rec["lower"] is not None
     assert rec["lower"]["value"] != float("inf")
 
@@ -42,7 +44,7 @@ def test_open_point_bracket_in_front_and_store(tmp_path):
     from fronts.build import Front, FrontPoint, _oracle_point
     pt = _oracle_point(tuple(fronts.F(x) for x in A8), D_INTERMEDIATE, rec,
                        exact=True)
-    assert not pt.certified and pt.status == "timeout"
+    assert not pt.certified and pt.status in ("timeout", "lp_timeout")
     assert pt.lower is not None
     if pt.upper is not None:
         assert pt.lower <= pt.upper and pt.witness is not None
@@ -68,7 +70,7 @@ def test_build_exact_front_with_timeout_consistent():
     assert tail == {d for d in zm.delays if d > zm.d_ripple}
     for p in front.points:
         if not p.certified:
-            assert p.status == "timeout" and p.lower is not None
+            assert p.status in ("timeout", "lp_timeout") and p.lower is not None
     assert front.complete == all(p.certified for p in front.points)
 
 
@@ -89,6 +91,42 @@ def test_refine_closes_open_points(tmp_path):
     # повторный refine — нечего досчитывать
     again, closed2 = store.refine(A8, "exact")
     assert closed2 == 0 and again.complete
+
+
+def test_exact_lower_bound_deadline_discards_partial_min():
+    import time
+    from fronts.charge_lp.rational_replay import exact_lower_bound
+    rec = exact_lower_bound([0, 0, Fraction(1, 2), 2], Fraction(4),
+                            rational=False, deadline=time.monotonic() - 1)
+    assert rec["timed_out"] is True
+    # a min over a subset of critical outputs is unsound: no value at all
+    assert rec["value"] == float("inf")
+
+
+def test_lp_timeout_keeps_budget_bracket_and_incumbent():
+    # uniform-4 at D=2 with a deliberately suboptimal (+1) incumbent:
+    # the budget bound cannot close it, the point budget is already spent
+    a = [Fraction(0)] * 4
+    nets = _brute_networks_with_delay(a, Fraction(2))
+    s_opt = nets[0][0]
+    s_sub, rows_sub = [c for c in nets if c[0] == s_opt + 1][0]
+    rec = fronts.certified_point(a, Fraction(2), upper=(s_sub, rows_sub),
+                                 timeout_s=1e-9)
+    assert rec["status"] == "lp_timeout"
+    # bracket: certified budget lower bound + the incumbent as upper
+    assert rec["lower"]["value"] != float("inf")
+    assert rec["cost"] == s_sub and rec["rows"] == rows_sub
+    from fronts.build import _oracle_point
+    pt = _oracle_point(tuple(a), Fraction(2), rec, exact=True)
+    assert not pt.certified and pt.upper == s_sub and pt.witness is not None
+
+
+def test_cellmap_optimize_nonpositive_timeout_fires_immediately():
+    import time
+    t0 = time.monotonic()
+    rec = cellmap_optimize(A8, D_INTERMEDIATE, exact=True, timeout_s=0)
+    assert time.monotonic() - t0 < 5
+    assert rec["complete"] is False and rec["status"] == "timeout"
 
 
 def _brute_networks_with_delay(a, d):

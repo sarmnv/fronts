@@ -272,8 +272,14 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
     if use_alarm:
         prev_handler = signal.getsignal(signal.SIGALRM)
         signal.signal(signal.SIGALRM, _alarm)
-        prev_timer = signal.setitimer(signal.ITIMER_REAL, timeout_s)
     try:
+        if use_alarm:
+            # setitimer(0) would DISABLE the timer; a nonpositive budget
+            # means "no time left" -- fire immediately.  Arm INSIDE the
+            # try: with a tiny budget the signal can arrive right after
+            # setitimer and must land in the except below.
+            prev_timer = signal.setitimer(signal.ITIMER_REAL,
+                                          max(timeout_s, 1e-9))
         if exact:
             dfs(0, 0)
         else:
@@ -282,8 +288,8 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
         timed_out = True
     finally:
         if use_alarm:
-            signal.setitimer(signal.ITIMER_REAL, prev_timer[0],
-                             prev_timer[1])
+            signal.setitimer(signal.ITIMER_REAL,
+                             *(prev_timer or (0.0, 0.0)))
             signal.signal(signal.SIGALRM, prev_handler)
     if timed_out:
         status = "timeout"
