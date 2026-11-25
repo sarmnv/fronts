@@ -1,0 +1,228 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "4",
+  "9/2",
+  "3",
+  "5/2",
+  "5/2",
+  "3/2",
+  "4",
+  "3",
+  "3/2",
+  "2",
+  "2",
+  "5",
+  "9/2",
+  "3/2",
+  "1",
+  "0"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "8",
+  "d_eq": "19/2",
+  "d_ripple": "39/2",
+  "d_max": "20",
+  "c_max": 25,
+  "f": "69/2"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 15
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "8",
+   "size": 32,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    13,
+    17,
+    53,
+    65,
+    197,
+    257,
+    769,
+    1281,
+    2305,
+    4353,
+    12545,
+    28929,
+    45313
+   ],
+   "lower": 32,
+   "upper": 32
+  },
+  {
+   "D": "17/2",
+   "size": 28,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    61,
+    65,
+    193,
+    257,
+    769,
+    1345,
+    2049,
+    6145,
+    10241,
+    26625,
+    43009
+   ],
+   "lower": 28,
+   "upper": 28
+  },
+  {
+   "D": "9",
+   "size": 26,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    57,
+    65,
+    201,
+    257,
+    769,
+    1281,
+    2313,
+    4097,
+    12289,
+    20481,
+    36865
+   ],
+   "lower": 26,
+   "upper": 26
+  },
+  {
+   "D": "19/2",
+   "size": 25,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "21/2",
+   "size": 24,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "23/2",
+   "size": 23,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "25/2",
+   "size": 22,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "27/2",
+   "size": 21,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "29/2",
+   "size": 20,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "31/2",
+   "size": 19,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "33/2",
+   "size": 18,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "35/2",
+   "size": 17,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "37/2",
+   "size": 16,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "39/2",
+   "size": 15,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

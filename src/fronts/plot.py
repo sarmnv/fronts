@@ -198,11 +198,26 @@ def plot_front(front, path=None, ax=None, title=None,
             value = front.thresholds.get(name)
             if value is not None:
                 groups.setdefault(Fraction(value), []).append(name)
+        # stagger labels that would overlap horizontally
+        xs = sorted(groups)
+        span = (float(xs[-1]) - float(xs[0])) or 1.0
+        level = {}
+        prev_x, prev_lvl = None, -1
+        for value in xs:
+            x = float(value)
+            lvl = 0
+            if prev_x is not None and (x - prev_x) / span < 0.07:
+                lvl = prev_lvl + 1
+            level[value] = lvl
+            prev_x, prev_lvl = x, lvl
         for value, names in groups.items():
             x = float(value)
             ax.axvline(x, color="gray", linestyle=":", linewidth=1.4)
-            ax.text(x, 1.01, " = ".join(names), rotation=0,
-                    va="bottom", ha="center", fontsize=11, color="dimgray",
+            # labels inside the axes (below the top edge), staggered
+            # downward when neighbours would overlap horizontally
+            ax.text(x, 0.99 - 0.05 * level[value], " = ".join(names),
+                    rotation=90, va="top", ha="right", fontsize=10,
+                    color="dimgray",
                     transform=ax.get_xaxis_transform())
 
     ax.set_xlabel("delay D", fontsize=14)
@@ -229,12 +244,23 @@ def load_record(record_path):
     return _front_from_json(data)
 
 
+def _profile_label(profile) -> str:
+    """Compact profile string for figure titles: exact fractions when
+    short, 4-decimal floats otherwise, truncated to a sane length."""
+    exact = ",".join(str(x) for x in profile)
+    if len(exact) <= 60:
+        return exact
+    floats = ",".join(f"{float(x):.4g}" for x in profile)
+    if len(floats) <= 80:
+        return floats
+    return ",".join(f"{float(x):.4g}" for x in profile[:6]) + ",…"
+
+
 def plot_record(record_path, out_path=None, **kwargs):
     """Plot a stored db record without recomputing anything."""
     front = load_record(record_path)
-    profile = ",".join(str(x) for x in front.profile)
     title = kwargs.pop("title",
-                       f"{front.kind} front  a=({profile})"
+                       f"{front.kind} front  a=({_profile_label(front.profile)})"
                        + ("" if front.complete else "  (INCOMPLETE)"))
     return plot_front(front, path=out_path, title=title, **kwargs)
 

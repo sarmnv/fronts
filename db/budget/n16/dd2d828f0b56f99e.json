@@ -1,0 +1,201 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "9/2",
+  "7/2",
+  "1",
+  "7/2",
+  "2",
+  "1",
+  "5",
+  "0",
+  "5/2",
+  "1",
+  "7/2",
+  "5",
+  "9/2",
+  "2",
+  "5",
+  "5/2"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "17/2",
+  "d_eq": "19/2",
+  "d_ripple": "39/2",
+  "d_max": "20",
+  "c_max": 25,
+  "f": "69/2"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 15
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "17/2",
+   "size": 28,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    61,
+    65,
+    129,
+    385,
+    641,
+    1217,
+    2049,
+    6145,
+    14337,
+    18433,
+    51201
+   ],
+   "lower": 28,
+   "upper": 28
+  },
+  {
+   "D": "9",
+   "size": 26,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    61,
+    65,
+    193,
+    257,
+    769,
+    1281,
+    2369,
+    4097,
+    12289,
+    20481,
+    36865
+   ],
+   "lower": 26,
+   "upper": 26
+  },
+  {
+   "D": "19/2",
+   "size": 25,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "21/2",
+   "size": 24,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "23/2",
+   "size": 23,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "25/2",
+   "size": 22,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "27/2",
+   "size": 21,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "29/2",
+   "size": 20,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "31/2",
+   "size": 19,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "33/2",
+   "size": 18,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "35/2",
+   "size": 17,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "37/2",
+   "size": 16,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "39/2",
+   "size": 15,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

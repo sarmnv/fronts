@@ -156,6 +156,19 @@ def _closure_upper(spec, d):
     return cost, rows
 
 
+def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
+    """lower == upper closes the point even when the search timed out:
+    ceil(L) <= s(D) <= U with U == ceil(L) pins s(D) exactly."""
+    if not pt.certified and pt.lower is not None \
+            and pt.upper is not None and pt.upper == pt.lower:
+        return FrontPoint(D=pt.D, size=pt.upper, certified=True,
+                          source="lp_certified",
+                          status="certified_without_search",
+                          witness=pt.witness, lower=pt.lower,
+                          upper=pt.upper)
+    return pt
+
+
 def build_exact_front(a, use_fallback: bool = True,
                       max_denominator: int = 10 ** 6,
                       timeout_s: float | None = None) -> Front:
@@ -197,7 +210,7 @@ def build_exact_front(a, use_fallback: bool = True,
                               use_fallback=use_fallback,
                               max_denominator=max_denominator,
                               timeout_s=timeout_s)
-        pt = _oracle_point(p, d, rec, exact=True)
+        pt = _collapse_if_degenerate(_oracle_point(p, d, rec, exact=True))
         if pt.source == "residual_rejected":
             rejected += 1
             continue
@@ -207,7 +220,7 @@ def build_exact_front(a, use_fallback: bool = True,
         rec = certified_point(p, d, use_fallback=use_fallback,
                               max_denominator=max_denominator,
                               timeout_s=timeout_s)
-        pt = _oracle_point(p, d, rec, exact=True)
+        pt = _collapse_if_degenerate(_oracle_point(p, d, rec, exact=True))
         if pt.source == "residual_rejected":
             rejected += 1
         else:
@@ -292,10 +305,7 @@ def refine_front(front: Front, timeout_s: float | None = None,
                                 upper=cand[0])
         if pt.lower is not None and pt.upper is not None \
                 and pt.upper == pt.lower:
-            front.points[i] = FrontPoint(
-                D=pt.D, size=pt.upper, certified=True,
-                source="lp_certified", status="certified_without_search",
-                witness=pt.witness, lower=pt.lower, upper=pt.upper)
+            front.points[i] = _collapse_if_degenerate(pt)
             closed += 1
             continue
         resolved = _close_one_cell(p, pt, exact, timeout_s)
