@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "kind": "exact",
+ "profile": [
+  "3",
+  "2",
+  "1",
+  "1",
+  "3/2",
+  "3"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "5",
+  "d_eq": "5",
+  "d_ripple": "8",
+  "d_max": "8",
+  "c_max": 8,
+  "f": "13"
+ },
+ "info": {
+  "residual_rejected": 0,
+  "residual_total": 0
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "5",
+   "size": 8,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    15,
+    17,
+    49
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "11/2",
+   "size": 9,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    13,
+    29,
+    37
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "6",
+   "size": 7,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    13,
+    17,
+    49
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "13/2",
+   "size": 8,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    31,
+    33
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "7",
+   "size": 6,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    49
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "8",
+   "size": 5,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33
+   ],
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

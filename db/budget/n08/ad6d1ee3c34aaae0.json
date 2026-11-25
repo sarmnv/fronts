@@ -1,0 +1,59 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "2",
+  "2",
+  "0",
+  "3/2",
+  "6",
+  "5",
+  "2",
+  "3"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "8",
+  "d_eq": "8",
+  "d_ripple": "10",
+  "d_max": "13",
+  "c_max": 9,
+  "f": "17"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 7
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "8",
+   "size": 9,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "9",
+   "size": 8,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "10",
+   "size": 7,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

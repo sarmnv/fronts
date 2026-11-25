@@ -1,0 +1,341 @@
+{
+ "format": 1,
+ "kind": "exact",
+ "profile": [
+  "0",
+  "1/2",
+  "1",
+  "3/2",
+  "2",
+  "5/2",
+  "3",
+  "7/2",
+  "4",
+  "9/2",
+  "5",
+  "11/2"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "15/2",
+  "d_eq": "15/2",
+  "d_ripple": "23/2",
+  "d_max": "33/2",
+  "c_max": 15,
+  "f": "45/2"
+ },
+ "info": {
+  "residual_rejected": 0,
+  "residual_total": 0
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "15/2",
+   "size": 15,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    49,
+    65,
+    193,
+    257,
+    769,
+    1025,
+    3073
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "8",
+   "size": 15,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    449,
+    513,
+    1537,
+    2561
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "17/2",
+   "size": 14,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    193,
+    257,
+    769,
+    1025,
+    3073
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "9",
+   "size": 14,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    385,
+    513,
+    1665,
+    2049
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "19/2",
+   "size": 13,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    769,
+    1025,
+    3073
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "10",
+   "size": 13,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    449,
+    513,
+    1025,
+    2049
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "21/2",
+   "size": 12,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    513,
+    1025,
+    3073
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "11",
+   "size": 12,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    33,
+    65,
+    129,
+    257,
+    513,
+    1025,
+    2049
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "23/2",
+   "size": 11,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    513,
+    1025,
+    2049
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "12",
+   "size": 12,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "25/2",
+   "size": 13,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "13",
+   "size": 14,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "27/2",
+   "size": 15,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "14",
+   "size": 16,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "29/2",
+   "size": 17,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "15",
+   "size": 18,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "31/2",
+   "size": 19,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "16",
+   "size": 20,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "33/2",
+   "size": 21,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

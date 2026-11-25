@@ -1,0 +1,187 @@
+{
+ "format": 1,
+ "kind": "exact",
+ "profile": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ],
+ "integer_profile": true,
+ "thresholds": {
+  "d_min": "4",
+  "d_eq": "4",
+  "d_ripple": "10",
+  "d_max": "10",
+  "c_max": 16,
+  "f": "20"
+ },
+ "info": {
+  "residual_rejected": 0,
+  "residual_total": 0
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "4",
+   "size": 16,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    13,
+    17,
+    49,
+    65,
+    209,
+    257,
+    769,
+    1281
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "5",
+   "size": 15,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    49,
+    65,
+    209,
+    257,
+    769,
+    1281
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "6",
+   "size": 14,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    49,
+    65,
+    193,
+    257,
+    769,
+    1281
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "7",
+   "size": 13,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    193,
+    257,
+    769,
+    1281
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "8",
+   "size": 12,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    769,
+    1281
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "9",
+   "size": 11,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    769,
+    1025
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "10",
+   "size": 10,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129,
+    257,
+    513,
+    1025
+   ],
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

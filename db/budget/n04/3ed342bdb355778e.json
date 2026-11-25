@@ -1,0 +1,33 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "0",
+  "0",
+  "1/2",
+  "2"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "3",
+  "d_eq": "3",
+  "d_ripple": "3",
+  "d_max": "5",
+  "c_max": 3,
+  "f": "6"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 3
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "3",
+   "size": 3,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null
+  }
+ ]
+}

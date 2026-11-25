@@ -1,0 +1,133 @@
+{
+ "format": 1,
+ "kind": "budget",
+ "profile": [
+  "3",
+  "5/2",
+  "5",
+  "1",
+  "4",
+  "3/2",
+  "5/2",
+  "1",
+  "2",
+  "0"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "7",
+  "d_eq": "8",
+  "d_ripple": "13",
+  "d_max": "14",
+  "c_max": 14,
+  "f": "22"
+ },
+ "info": {
+  "budget_at_or_after_d_ripple": 9
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "7",
+   "size": 21,
+   "certified": true,
+   "source": "fallback",
+   "status": "budget_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    41,
+    105,
+    169,
+    425,
+    681
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "15/2",
+   "size": 20,
+   "certified": true,
+   "source": "fallback",
+   "status": "budget_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    41,
+    105,
+    169,
+    297,
+    809
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "8",
+   "size": 14,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "9",
+   "size": 13,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "10",
+   "size": 12,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "11",
+   "size": 11,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "12",
+   "size": 10,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "13",
+   "size": 9,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "budget_zone_formula",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}
