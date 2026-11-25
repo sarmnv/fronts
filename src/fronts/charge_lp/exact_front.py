@@ -1,0 +1,166 @@
+"""Certified front computation (paper Sec. IV).
+
+For every achievable delay D (from the spectrum): compute the exact-delay
+LP lower bound with rational replay, try to close the point with an
+independently verified upper witness (U == ceil(L)); otherwise run the
+finite complete CellMap fallback. Budget front = prefix minima of the
+exact front. No LP-rounding identity or constructor completeness is assumed.
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction
+
+from fronts.cellmap.model import F, ceil_fraction, evaluate_rows
+from fronts.spectrum.critical_dp import Spectrum
+from .rational_replay import (
+    budget_lower_bound, exact_lower_bound, exact_lower_bound_pairs)
+
+
+def certified_point(arrivals, D, upper=None, use_fallback=True,
+                    max_denominator=10 ** 6, budget_first=True,
+                    use_pairs=False, support_cells=None, timeout_s=None):
+    """Exact s_= (D) with status. upper=(cost, rows) is any sound witness.
+
+    budget_first: before the critical-output LPs, certify ONE budget LP.
+    Valid because ceil(B_<= (D)) <= s_<= (D) <= s_= (D).  If its ceil
+    already matches the incumbent, the point is closed without any
+    critical-output LP; otherwise the exact lower bound is computed as
+    before and the budget stage counts toward the per-point tallies.
+
+    use_pairs: exact stage via the critical-PAIR formulation
+    (exact_lower_bound_pairs, plan Stage 2) -- stronger per-pair bounds,
+    min over pairs as the global bound.  Default False keeps the weaker
+    critical-output formulation for comparison/regression.
+    """
+    a = tuple(F(x) for x in arrivals)
+    D = Fraction(D)
+    n_lp = 0
+    n_replay = 0
+    budget_lower = None
+    if budget_first:
+        budget_lower = budget_lower_bound(
+            a, D, rational=True, max_denominator=max_denominator,
+            target=upper[0] if upper is not None else None)
+        n_lp += budget_lower.get("n_lp", 0)
+        n_replay += budget_lower.get("n_replay", 0)
+        if math.isinf(budget_lower["value"]):
+            return {"cost": math.inf, "rows": None, "status": "infeasible",
+                    "lower": budget_lower, "n_lp": n_lp, "n_replay": n_replay}
+        if upper is not None:
+            cost, outputs, _ = evaluate_rows(list(upper[1]), a)
+            if cost != upper[0] or max(outputs) != D:
+                raise ValueError("invalid upper witness")
+            if upper[0] == ceil_fraction(budget_lower["value"]):
+                return {"cost": cost, "rows": tuple(upper[1]),
+                        "status": "certified_without_critical",
+                        "lower": budget_lower, "n_lp": n_lp,
+                        "n_replay": n_replay}
+    if use_pairs:
+        lower = exact_lower_bound_pairs(
+            a, D, rational=True, max_denominator=max_denominator,
+            target=upper[0] if upper is not None else None)
+    else:
+        lower = exact_lower_bound(
+            a, D, rational=True, max_denominator=max_denominator,
+            target=upper[0] if upper is not None else None)
+    n_lp += lower.get("n_lp", 0)
+    n_replay += lower.get("n_replay", 0)
+    if math.isinf(lower["value"]):
+        return {"cost": math.inf, "rows": None, "status": "infeasible",
+                "lower": lower, "budget_lower": budget_lower,
+                "n_lp": n_lp, "n_replay": n_replay}
+    lower_int = ceil_fraction(lower["value"])
+    if upper is not None:
+        cost, outputs, _ = evaluate_rows(list(upper[1]), a)
+        if cost != upper[0] or max(outputs) != D:
+            raise ValueError("invalid upper witness")
+        if upper[0] == lower_int:
+            return {"cost": cost, "rows": tuple(upper[1]),
+                    "status": "certified_without_search", "lower": lower,
+                    "budget_lower": budget_lower, "n_lp": n_lp,
+                    "n_replay": n_replay}
+    if not use_fallback:
+        return {"cost": None, "rows": None, "status": "open",
+                "lower": lower, "lower_int": lower_int,
+                "budget_lower": budget_lower, "n_lp": n_lp,
+                "n_replay": n_replay}
+    from fronts.fallback.search import cellmap_optimize
+
+    ans = cellmap_optimize(a, D, exact=True, upper=upper,
+                           support_cells=support_cells,
+                           timeout_s=timeout_s)
+    if not ans.get("complete", True):
+        # timeout: cost/rows carry the incumbent (upper bound) if one was
+        # found; lower bound above still holds.  NOT infeasibility.
+        ans["status"] = "timeout"
+    elif ans["rows"] is None:
+        ans["status"] = "infeasible"  # full exhaustion: no exact-delay network
+    else:
+        ans["status"] = "exact_fallback"
+    ans["lower"] = lower
+    ans["budget_lower"] = budget_lower
+    ans["n_lp"] = n_lp
+    ans["n_replay"] = n_replay
+    return ans
+
+
+def certified_budget_point(arrivals, D, upper=None, use_fallback=True,
+                           max_denominator=10 ** 6, support_cells=None,
+                           timeout_s=None):
+    """s_<= (D) directly (avoids the critical-output LPs)."""
+    a = tuple(F(x) for x in arrivals)
+    D = Fraction(D)
+    lower = budget_lower_bound(a, D, rational=True,
+                               max_denominator=max_denominator)
+    if math.isinf(lower["value"]):
+        return {"cost": math.inf, "rows": None, "status": "infeasible",
+                "lower": lower}
+    lower_int = ceil_fraction(lower["value"])
+    if upper is not None:
+        cost, outputs, _ = evaluate_rows(list(upper[1]), a)
+        if cost != upper[0] or max(outputs) > D:
+            raise ValueError("invalid upper witness")
+        if upper[0] == lower_int:
+            return {"cost": cost, "rows": tuple(upper[1]),
+                    "status": "certified_without_search", "lower": lower}
+    if not use_fallback:
+        return {"cost": None, "rows": None, "status": "open",
+                "lower": lower, "lower_int": lower_int}
+    from fronts.fallback.search import cellmap_optimize
+
+    ans = cellmap_optimize(a, D, exact=False, upper=upper,
+                           support_cells=support_cells,
+                           timeout_s=timeout_s)
+    if not ans.get("complete", True):
+        ans["status"] = "timeout"
+    elif ans["rows"] is None:
+        ans["status"] = "infeasible"
+    else:
+        ans["status"] = "budget_fallback"
+    ans["lower"] = lower
+    return ans
+
+
+def exact_front(arrivals, witnesses=None, use_fallback=True):
+    """Full certified exact front plus budget front.
+
+    witnesses: optional dict delay -> (cost, rows) of sound upper witnesses
+    (e.g. from constructors). Returns list of per-delay records with status.
+    """
+    a = tuple(F(x) for x in arrivals)
+    spec = Spectrum(a)
+    points = []
+    for D in spec.spectrum:
+        upper = witnesses.get(D) if witnesses else None
+        rec = certified_point(a, D, upper=upper, use_fallback=use_fallback)
+        rec["D"] = str(D)
+        points.append(rec)
+    best = math.inf
+    for rec in reversed(points):
+        c = rec["cost"]
+        if c is not None and c < best:
+            best = c
+        rec["budget"] = best
+    return {"spectrum": [str(D) for D in spec.spectrum],
+            "d_min": str(spec.d_min), "points": points}

@@ -1,0 +1,365 @@
+"""Front assembly (TODO items 5-6).
+
+Special simple cases (item 5):
+
+- ``equality_front(a)`` -- every equality-class point D_j = D_eq + j with
+  size C_max - j, from the replayed one-cell-deletion witness chain
+  (no LP, no search; certified by the Snir identity + replay);
+- ``tail_front(a)``     -- every strict-tail point via the tree DP
+  (2N - 2 - max d_T(0)); sizes only, no witnesses.
+
+Full fronts (item 6): simple cases first, the general DAC1 algorithm
+(verified LP bound + replay + complete fallback) only for the remaining
+delays (deficiency band and intermediate points of the equality zone):
+
+- ``build_exact_front(a)``  -- exact front over the certified spectrum;
+- ``build_budget_front(a)`` -- budget step function: certified budget
+  queries left of D_eq, the formula ceil(f - D) on [D_eq, D_ripple],
+  N - 1 from D_ripple on.
+
+Every point carries ``certified`` and ``source``; unresolved points keep
+``size=None, certified=False`` and are never silently dropped from
+``complete=False`` fronts.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from fractions import Fraction
+
+from .cellmap.model import F, ceil_fraction, evaluate_rows
+from .classify import classify
+from . import thresholds as th
+
+# statuses of the general certified oracle that count as proved
+_CERTIFIED_STATUSES = {
+    "certified_without_critical",
+    "certified_without_search",
+    "exact_fallback",
+    "budget_fallback",
+}
+
+
+@dataclass
+class FrontPoint:
+    D: Fraction
+    size: int | None
+    certified: bool
+    source: str                 # equality_lattice | tail_dp | lp_certified |
+                                # fallback | open | residual_rejected
+    status: str = ""
+    witness: tuple[int, ...] | None = None
+    # certified bracket for unresolved points (open / timeout):
+    # ceil(LP lower bound) <= s(D) <= upper; upper is None when no
+    # feasible witness was found before the search stopped.
+    lower: int | None = None
+    upper: int | None = None
+
+
+@dataclass
+class Front:
+    profile: tuple[Fraction, ...]
+    kind: str                   # "exact" | "budget"
+    points: list[FrontPoint]
+    thresholds: dict = field(default_factory=dict)
+    info: dict = field(default_factory=dict)
+
+    @property
+    def complete(self) -> bool:
+        return all(p.certified for p in self.points)
+
+    def pareto(self) -> list[FrontPoint]:
+        """Strict improvements (delay--size Pareto breakpoints)."""
+        out, best = [], math.inf
+        for p in sorted(self.points, key=lambda p: p.D):
+            if p.size is not None and p.size < best:
+                out.append(p)
+                best = p.size
+        return out
+
+
+def _thresholds_dict(p) -> dict:
+    zone = th.equality_zone(p, with_witnesses=False)
+    return {"d_min": str(th.d_min(p)), "d_eq": str(zone["D_eq"]),
+            "d_ripple": str(zone["D_ripple"]), "d_max": str(th.d_max(p)),
+            "c_max": zone["C_max"], "f": str(zone["f"])}
+
+
+# --------------------------------------------------------------- item 5
+
+def equality_front(a) -> list[FrontPoint]:
+    """All equality-class points (D_j, C_max - j) with replayed witnesses."""
+    p = tuple(F(x) for x in a)
+    zone = th.equality_zone(p, with_witnesses=True)
+    d_eq, c_max, f = zone["D_eq"], zone["C_max"], zone["f"]
+    out = []
+    for j, w in enumerate(zone["chain"]):
+        d = d_eq + j
+        cost, outputs, _ = evaluate_rows(list(w["rows"]), p)
+        if max(outputs) != d or cost != c_max - j or cost + d != f:
+            raise RuntimeError(f"equality witness failed replay at D={d}")
+        out.append(FrontPoint(D=d, size=cost, certified=True,
+                              source="equality_lattice",
+                              status="snir_identity+replay",
+                              witness=tuple(w["rows"])))
+    return out
+
+
+def tail_front(a) -> list[FrontPoint]:
+    """All strict-tail points via the tree DP (no witnesses)."""
+    from .tail_exact import exact_tail_front
+
+    return [FrontPoint(D=F(d), size=s, certified=True, source="tail_dp",
+                       status="tail_tree_dp")
+            for d, s in exact_tail_front(tuple(F(x) for x in a))]
+
+
+# --------------------------------------------------------------- item 6
+
+def _lower_int(rec) -> int | None:
+    """ceil of the verified LP lower bound carried by an oracle record."""
+    lower = rec.get("lower") or {}
+    value = lower.get("value")
+    if value is None or math.isinf(value):
+        return None
+    return ceil_fraction(F(value))
+
+
+def _oracle_point(p, d, rec, exact: bool) -> FrontPoint:
+    status = rec["status"]
+    if status in _CERTIFIED_STATUSES:
+        source = "fallback" if "fallback" in status else "lp_certified"
+        return FrontPoint(D=d, size=rec["cost"], certified=True,
+                          source=source, status=status,
+                          witness=tuple(rec["rows"]) if rec["rows"] else None)
+    if status == "infeasible":
+        return FrontPoint(D=d, size=None, certified=True,
+                          source="residual_rejected", status=status)
+    # open (fallback disabled) or timeout: keep the certified bracket
+    # ceil(L) <= s(D) <= U with the incumbent witness when one exists
+    has_witness = rec.get("rows") is not None and \
+        rec.get("cost") is not None and math.isfinite(rec["cost"])
+    return FrontPoint(D=d, size=None, certified=False, source="open",
+                      status=status,
+                      witness=tuple(rec["rows"]) if has_witness else None,
+                      lower=_lower_int(rec),
+                      upper=int(rec["cost"]) if has_witness else None)
+
+
+def _closure_upper(spec, d):
+    """Pruning-closure witness for delay d as a verified (cost, rows) upper."""
+    try:
+        rows = spec.witness(d)
+    except (ValueError, RuntimeError):
+        return None
+    cost, _, _ = evaluate_rows(list(rows), spec.a)
+    return cost, rows
+
+
+def build_exact_front(a, use_fallback: bool = True,
+                      max_denominator: int = 10 ** 6,
+                      timeout_s: float | None = None) -> Front:
+    """Full certified exact front: simple cases + general algorithm.
+
+    timeout_s is a PER-POINT limit on the complete fallback search; a
+    timed-out point stays open with its certified bracket
+    (lower = ceil(LP bound), upper = incumbent) recorded.
+    """
+    from .charge_lp.exact_front import certified_point
+    from .constructors.real_lin import lin_candidate
+    from .spectrum.critical_dp import Spectrum
+
+    p = tuple(F(x) for x in a)
+    integer = all(x.denominator == 1 for x in p)
+    zm = classify(p)
+    spec = Spectrum(p)
+    points: list[FrontPoint] = []
+    points.extend(equality_front(p))
+    points.extend(tail_front(p))
+    covered = {pt.D for pt in points}
+    rejected = 0
+    for d in zm.delays:
+        if d in covered:
+            continue
+        upper = _closure_upper(spec, d)
+        if integer:
+            # Lin-DP AP2: cheap and typically optimal in the deficiency
+            # band of integer profiles (state count grows with the slack
+            # D - d_min, not with absolute D); candidate only, replayed
+            # and certified downstream as usual
+            lin = lin_candidate(p, d, exact=True, max_calls=300_000)
+            if lin is not None and (upper is None or lin[0] < upper[0]):
+                upper = lin
+        rec = certified_point(p, d, upper=upper,
+                              use_fallback=use_fallback,
+                              max_denominator=max_denominator,
+                              timeout_s=timeout_s)
+        pt = _oracle_point(p, d, rec, exact=True)
+        if pt.source == "residual_rejected":
+            rejected += 1
+            continue
+        points.append(pt)
+    # unresolved C_crit candidates outside C_last: resolve or report
+    for d in zm.residual:
+        rec = certified_point(p, d, use_fallback=use_fallback,
+                              max_denominator=max_denominator,
+                              timeout_s=timeout_s)
+        pt = _oracle_point(p, d, rec, exact=True)
+        if pt.source == "residual_rejected":
+            rejected += 1
+        else:
+            points.append(pt)
+    points.sort(key=lambda pt: pt.D)
+    return Front(profile=p, kind="exact", points=points,
+                 thresholds=_thresholds_dict(p),
+                 info={"residual_rejected": rejected,
+                       "residual_total": len(zm.residual)})
+
+
+def _close_one_cell(p, pt: FrontPoint, exact: bool,
+                    timeout_s: float | None) -> FrontPoint | None:
+    """One-cell-gap protocol: U = ceil(L) + 1, window search at K = ceil(L).
+
+    Uses close_one_cell_gap with the directed tree-enumeration fallback
+    restricted to sizes [K, U): ``found`` gives a size-optimal witness,
+    full exhaustion proves the incumbent optimal.  Returns the certified
+    FrontPoint, or None when the gap is not one cell or the search timed
+    out (caller falls back to the general oracle).
+    """
+    from .fallback.tree_search import tree_fallback
+    from .zones.accelerations import SearchOutcome, close_one_cell_gap
+
+    if pt.lower is None or pt.upper is None or pt.witness is None \
+            or pt.upper != pt.lower + 1:
+        return None
+    K, U = pt.lower, pt.upper
+
+    def search(k: int) -> SearchOutcome:
+        rec = tree_fallback(p, pt.D, exact=exact, upper=(U, pt.witness),
+                            c_lo=k, timeout_s=timeout_s)
+        if not rec["complete"]:
+            return SearchOutcome("timeout")
+        if rec["rows"] is not None and rec["cost"] <= k:
+            return SearchOutcome("found",
+                                 candidate=(rec["cost"], tuple(rec["rows"])))
+        return SearchOutcome("exhausted")
+
+    res = close_one_cell_gap(p, pt.D, exact, F(K), (U, pt.witness), search)
+    if res["status"] != "size_optimal":
+        return None
+    return FrontPoint(D=pt.D, size=res["cost"], certified=True,
+                      source="fallback", status=res["certificate"],
+                      witness=tuple(res["witness"]["rows"]),
+                      lower=pt.lower, upper=pt.upper)
+
+
+def refine_front(front: Front, timeout_s: float | None = None,
+                 max_denominator: int = 10 ** 6) -> tuple[Front, int]:
+    """Re-attempt only the unproved points of a front.
+
+    Each open point is re-queried through the general certified oracle
+    with the given per-point time limit.  Upper witnesses are sought
+    from the candidate constructors first (budget Lin-DP; for exact
+    fronts also the EXPERIMENTAL exact-delay Lin variant, replay-verified
+    by construction), then the stored incumbent; one-cell gaps
+    (upper = lower + 1) go through the specialized one-cell protocol
+    (window tree search at K = lower) before the general oracle.
+    Certified points are untouched.  Returns (front, n_newly_certified);
+    the front is updated in place and returned for convenience.
+    """
+    from .charge_lp.exact_front import certified_budget_point, certified_point
+    from .constructors.lin_exact import exact_lin_candidate
+    from .constructors.real_lin import lin_candidate
+
+    p = front.profile
+    exact = front.kind == "exact"
+    closed = 0
+    for i, pt in enumerate(front.points):
+        if pt.certified:
+            continue
+        # candidate constructors: better (or first) upper witnesses
+        cands = [lin_candidate(p, pt.D, exact=exact)]
+        if exact:
+            cands.append(exact_lin_candidate(p, pt.D, max_calls=1_000_000))
+        for cand in cands:
+            if cand is not None and (pt.upper is None or cand[0] < pt.upper):
+                pt = FrontPoint(D=pt.D, size=None, certified=False,
+                                source=pt.source, status=pt.status,
+                                witness=cand[1], lower=pt.lower,
+                                upper=cand[0])
+        if pt.lower is not None and pt.upper is not None \
+                and pt.upper == pt.lower:
+            front.points[i] = FrontPoint(
+                D=pt.D, size=pt.upper, certified=True,
+                source="lp_certified", status="certified_without_search",
+                witness=pt.witness, lower=pt.lower, upper=pt.upper)
+            closed += 1
+            continue
+        resolved = _close_one_cell(p, pt, exact, timeout_s)
+        if resolved is not None:
+            front.points[i] = resolved
+            closed += 1
+            continue
+        upper = (pt.upper, pt.witness) if pt.witness is not None else None
+        if exact:
+            rec = certified_point(p, pt.D, upper=upper,
+                                  max_denominator=max_denominator,
+                                  timeout_s=timeout_s)
+        else:
+            rec = certified_budget_point(p, pt.D, upper=upper,
+                                         max_denominator=max_denominator,
+                                         timeout_s=timeout_s)
+        new_pt = _oracle_point(p, pt.D, rec, exact=exact)
+        front.points[i] = new_pt
+        if new_pt.certified:
+            closed += 1
+    return front, closed
+
+
+def build_budget_front(a, use_fallback: bool = True,
+                       max_denominator: int = 10 ** 6,
+                       timeout_s: float | None = None) -> Front:
+    """Budget step function: oracle left of D_eq, formula from D_eq on.
+
+    Points are the candidate delays where the budget function is
+    evaluated; between consecutive achievable delays the function is
+    constant, so the step function is fully described by these points
+    (plus value N-1 for every D >= D_ripple).  timeout_s is per point;
+    the running incumbent (best budget-feasible network so far) is passed
+    as the upper witness of every later query.
+    """
+    from .charge_lp.exact_front import certified_budget_point
+    from .constructors.real_lin import lin_candidate
+
+    p = tuple(F(x) for x in a)
+    integer = all(x.denominator == 1 for x in p)
+    n = len(p)
+    zm = classify(p)
+    points: list[FrontPoint] = []
+    incumbent = None            # (cost, rows), replay-verified upstream
+    for d in zm.delays:
+        if d >= zm.d_eq:
+            break
+        upper = incumbent
+        if integer:
+            lin = lin_candidate(p, d, exact=False, max_calls=300_000)
+            if lin is not None and (upper is None or lin[0] < upper[0]):
+                upper = lin
+        rec = certified_budget_point(p, d, upper=upper,
+                                     use_fallback=use_fallback,
+                                     max_denominator=max_denominator,
+                                     timeout_s=timeout_s)
+        pt = _oracle_point(p, d, rec, exact=False)
+        points.append(pt)
+        if rec.get("rows") is not None and rec.get("cost") is not None \
+                and math.isfinite(rec["cost"]):
+            if incumbent is None or rec["cost"] < incumbent[0]:
+                incumbent = (rec["cost"], rec["rows"])
+    for j, d in enumerate(zm.equality_lattice):
+        points.append(FrontPoint(D=d, size=zm.c_max - j, certified=True,
+                                 source="equality_lattice",
+                                 status="budget_zone_formula"))
+    points.sort(key=lambda pt: pt.D)
+    return Front(profile=p, kind="budget", points=points,
+                 thresholds=_thresholds_dict(p),
+                 info={"budget_at_or_after_d_ripple": n - 1})
