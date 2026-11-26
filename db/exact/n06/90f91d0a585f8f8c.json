@@ -1,0 +1,174 @@
+{
+ "format": 1,
+ "kind": "exact",
+ "profile": [
+  "1/2",
+  "0",
+  "0",
+  "1",
+  "1/3",
+  "0"
+ ],
+ "integer_profile": false,
+ "thresholds": {
+  "d_min": "10/3",
+  "d_eq": "9/2",
+  "d_ripple": "11/2",
+  "d_max": "6",
+  "c_max": 6,
+  "f": "21/2"
+ },
+ "info": {
+  "residual_rejected": 0,
+  "residual_total": 0
+ },
+ "complete": true,
+ "points": [
+  {
+   "D": "10/3",
+   "size": 9,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    7,
+    9,
+    25,
+    57
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "7/2",
+   "size": 8,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    57
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "4",
+   "size": 7,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    41
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "13/3",
+   "size": 9,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    7,
+    9,
+    17,
+    59
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "9/2",
+   "size": 6,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    25,
+    33
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "5",
+   "size": 6,
+   "certified": true,
+   "source": "fallback",
+   "status": "exact_fallback",
+   "witness": [
+    1,
+    3,
+    5,
+    13,
+    17,
+    33
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "16/3",
+   "size": 9,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    63
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "11/2",
+   "size": 5,
+   "certified": true,
+   "source": "equality_lattice",
+   "status": "snir_identity+replay",
+   "witness": [
+    1,
+    3,
+    5,
+    9,
+    17,
+    33
+   ],
+   "lower": null,
+   "upper": null
+  },
+  {
+   "D": "6",
+   "size": 7,
+   "certified": true,
+   "source": "tail_dp",
+   "status": "tail_tree_dp",
+   "witness": null,
+   "lower": null,
+   "upper": null
+  }
+ ]
+}

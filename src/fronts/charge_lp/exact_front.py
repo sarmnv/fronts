@@ -19,7 +19,8 @@ from .rational_replay import (
 
 def certified_point(arrivals, D, upper=None, use_fallback=True,
                     max_denominator=10 ** 6, budget_first=True,
-                    use_pairs=False, support_cells=None, timeout_s=None):
+                    use_pairs=False, support_cells=None, timeout_s=None,
+                    pool=None):
     """Exact s_= (D) with status. upper=(cost, rows) is any sound witness.
 
     budget_first: before the critical-output LPs, certify ONE budget LP.
@@ -39,12 +40,25 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
     finish in time its partial min is DISCARDED (unsound as a global
     bound) and the certified bracket falls back to the budget bound
     ceil(B_<= (D)) <= s_= (D).  The fallback gets whatever time remains.
+
+    pool: optional shared TreePool of tree constraints from earlier
+    queries on the same profile; warm-starts the column generation of
+    every LP stage (constraints are replay-validated facts, so reuse is
+    sound; pass None to keep standalone behavior).
     """
     import time as _time
+
+    from .pool import TreePool
 
     a = tuple(F(x) for x in arrivals)
     D = Fraction(D)
     deadline = None if timeout_s is None else _time.monotonic() + timeout_s
+    if pool is None:
+        # one pool per query, shared by the budget stage and every
+        # per-critical LP of the exact stage: warm starts WITHIN the
+        # query are a clear win (~1.6x measured); carrying pools ACROSS
+        # queries/delays only bloats the LP (measured slowdown)
+        pool = TreePool()
 
     def _remaining():
         return None if deadline is None else deadline - _time.monotonic()
@@ -55,7 +69,7 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
     if budget_first:
         budget_lower = budget_lower_bound(
             a, D, rational=True, max_denominator=max_denominator,
-            target=upper[0] if upper is not None else None)
+            target=upper[0] if upper is not None else None, pool=pool)
         n_lp += budget_lower.get("n_lp", 0)
         n_replay += budget_lower.get("n_replay", 0)
         if math.isinf(budget_lower["value"]):
@@ -83,12 +97,12 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
         lower = exact_lower_bound_pairs(
             a, D, rational=True, max_denominator=max_denominator,
             target=upper[0] if upper is not None else None,
-            deadline=deadline)
+            deadline=deadline)  # pairs mode: pool intentionally not wired
     else:
         lower = exact_lower_bound(
             a, D, rational=True, max_denominator=max_denominator,
             target=upper[0] if upper is not None else None,
-            deadline=deadline)
+            deadline=deadline, pool=pool)
     n_lp += lower.get("n_lp", 0)
     n_replay += lower.get("n_replay", 0)
     if lower.get("timed_out"):
@@ -157,18 +171,23 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
 
 def certified_budget_point(arrivals, D, upper=None, use_fallback=True,
                            max_denominator=10 ** 6, support_cells=None,
-                           timeout_s=None):
+                           timeout_s=None, pool=None):
     """s_<= (D) directly (avoids the critical-output LPs).
 
     timeout_s is a soft per-point wall-clock limit; the budget LP itself
-    is atomic, the fallback gets the remaining time."""
+    is atomic, the fallback gets the remaining time.  pool: optional
+    shared TreePool, see certified_point."""
     import time as _time
+
+    from .pool import TreePool
 
     a = tuple(F(x) for x in arrivals)
     D = Fraction(D)
     deadline = None if timeout_s is None else _time.monotonic() + timeout_s
+    if pool is None:
+        pool = TreePool()
     lower = budget_lower_bound(a, D, rational=True,
-                               max_denominator=max_denominator)
+                               max_denominator=max_denominator, pool=pool)
     if math.isinf(lower["value"]):
         return {"cost": math.inf, "rows": None, "status": "infeasible",
                 "lower": lower}

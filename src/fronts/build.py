@@ -219,7 +219,7 @@ def build_exact_front(a, use_fallback: bool = True,
     for d in zm.residual:
         rec = certified_point(p, d, use_fallback=use_fallback,
                               max_denominator=max_denominator,
-                              timeout_s=timeout_s)
+                              timeout_s=timeout_s, pool=pool)
         pt = _collapse_if_degenerate(_oracle_point(p, d, rec, exact=True))
         if pt.source == "residual_rejected":
             rejected += 1
@@ -293,39 +293,47 @@ def refine_front(front: Front, timeout_s: float | None = None,
     for i, pt in enumerate(front.points):
         if pt.certified:
             continue
-        # candidate constructors: better (or first) upper witnesses
-        cands = [lin_candidate(p, pt.D, exact=exact)]
-        if exact:
-            cands.append(exact_lin_candidate(p, pt.D, max_calls=1_000_000))
-        for cand in cands:
-            if cand is not None and (pt.upper is None or cand[0] < pt.upper):
-                pt = FrontPoint(D=pt.D, size=None, certified=False,
-                                source=pt.source, status=pt.status,
-                                witness=cand[1], lower=pt.lower,
-                                upper=cand[0])
-        if pt.lower is not None and pt.upper is not None \
-                and pt.upper == pt.lower:
-            front.points[i] = _collapse_if_degenerate(pt)
-            closed += 1
+        try:
+            # candidate constructors: better (or first) upper witnesses
+            cands = [lin_candidate(p, pt.D, exact=exact)]
+            if exact:
+                cands.append(exact_lin_candidate(p, pt.D, max_calls=1_000_000))
+            for cand in cands:
+                if cand is not None and (pt.upper is None
+                                         or cand[0] < pt.upper):
+                    pt = FrontPoint(D=pt.D, size=None, certified=False,
+                                    source=pt.source, status=pt.status,
+                                    witness=cand[1], lower=pt.lower,
+                                    upper=cand[0])
+            if pt.lower is not None and pt.upper is not None \
+                    and pt.upper == pt.lower:
+                front.points[i] = _collapse_if_degenerate(pt)
+                closed += 1
+                continue
+            resolved = _close_one_cell(p, pt, exact, timeout_s)
+            if resolved is not None:
+                front.points[i] = resolved
+                closed += 1
+                continue
+            upper = (pt.upper, pt.witness) \
+                if pt.witness is not None else None
+            if exact:
+                rec = certified_point(p, pt.D, upper=upper,
+                                      max_denominator=max_denominator,
+                                      timeout_s=timeout_s)
+            else:
+                rec = certified_budget_point(p, pt.D, upper=upper,
+                                             max_denominator=max_denominator,
+                                             timeout_s=timeout_s)
+            new_pt = _oracle_point(p, pt.D, rec, exact=exact)
+            front.points[i] = _collapse_if_degenerate(new_pt)
+            if front.points[i].certified:
+                closed += 1
+        except MemoryError:
+            # the search space exploded past the host's memory budget:
+            # keep the point open with its stored bracket and move on --
+            # a lost proof attempt, never a wrong answer
             continue
-        resolved = _close_one_cell(p, pt, exact, timeout_s)
-        if resolved is not None:
-            front.points[i] = resolved
-            closed += 1
-            continue
-        upper = (pt.upper, pt.witness) if pt.witness is not None else None
-        if exact:
-            rec = certified_point(p, pt.D, upper=upper,
-                                  max_denominator=max_denominator,
-                                  timeout_s=timeout_s)
-        else:
-            rec = certified_budget_point(p, pt.D, upper=upper,
-                                         max_denominator=max_denominator,
-                                         timeout_s=timeout_s)
-        new_pt = _oracle_point(p, pt.D, rec, exact=exact)
-        front.points[i] = _collapse_if_degenerate(new_pt)
-        if front.points[i].certified:
-            closed += 1
     return front, closed
 
 

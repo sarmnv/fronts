@@ -45,9 +45,22 @@ from fronts.charge_lp.separation import exact_weighted_min
 
 _R_CACHE_MAX = 4096
 
+# cap on the total number of enumerated trees materialized in the
+# interval memo: past this the search space is treated as "ran out of
+# budget" (the point keeps its certified bracket), NOT as a proof.  A
+# memo entry is (level, frozenset-of-cells); without the cap the
+# enumeration on real-arrival profiles allocates gigabytes faster than
+# any timeout can interrupt.
+_GEN_TOTAL_CAP = 2_000_000
+
 
 class _TreeTimeout(Exception):
     pass
+
+
+class _SearchSpaceTooLarge(Exception):
+    """The tree enumeration exceeded its memory budget; handled exactly
+    like a timeout (no answer is claimed)."""
 
 
 def _alarm(signum, frame):
@@ -206,6 +219,7 @@ class _TreeEnum:
         self.D = F(D)
         self.n = len(self.a)
         self._memo: dict[tuple[int, int], list] = {}
+        self._gen_total = 0
 
     def trees(self, x, critical=False, pin=None):
         """Yield trees (frozensets of (u, v) cells) on [0, x].
@@ -233,15 +247,21 @@ class _TreeEnum:
         key = (u, v)
         hit = self._memo.get(key)
         if hit is None:
-            hit = []
+            hit = {}
             for z in range(u + 1, v + 1):
                 for ll, tl in self._gen(u, z - 1):
                     for rl, tr in self._gen(z, v):
                         lv = ll + 1 if ll >= rl else rl + 1
                         if lv <= self.D:
-                            hit.append((lv, tl | tr | {(u, v)}))
+                            cells = tl | tr | {(u, v)}
+                            if cells not in hit:
+                                if self._gen_total >= _GEN_TOTAL_CAP:
+                                    raise _SearchSpaceTooLarge(
+                                        f"tree memo cap at interval {(u, v)}")
+                                self._gen_total += 1
+                                hit[cells] = lv
             self._memo[key] = hit
-        yield from hit
+        yield from ((lv, t) for t, lv in hit.items())
 
 
 class _Searcher:
@@ -600,6 +620,10 @@ def tree_fallback(arrivals, D, exact=True, upper=None, c_lo=None,
         else:
             searcher.run()
     except _TreeTimeout:
+        timed_out = True
+    except _SearchSpaceTooLarge:
+        # memory-budget bail: identical semantics to a timeout --
+        # the point keeps its certified bracket, nothing is claimed
         timed_out = True
     finally:
         if timeout_s is not None:
