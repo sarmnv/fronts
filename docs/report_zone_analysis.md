@@ -105,6 +105,9 @@ N=6: 471 matrices, N=7: 9296, N=8: 332632.
 | 7 | late_one| 0.000 | 0.001 | **0.381** | 0.619 |
 | 8 | integer | 0.001 | 0.000 | **0.821** | 0.177 |
 | 8 | halves  | 0.006 | 0.000 | **0.783** | 0.210 |
+| 8 | real4   | 0.019 | 0.000 | **0.767** | 0.214 |
+| 8 | ramp    | 0.000 | 0.000 | **0.265** | 0.735 |
+| 8 | late_one| 0.000 | 0.000 | **0.397** | 0.603 |
 
 **Fraction of ACHIEVABLE DELAYS (spectrum points):**
 
@@ -119,8 +122,12 @@ N=6: 471 matrices, N=7: 9296, N=8: 332632.
 | 7 | real4   | 0.109 | 0.232 | **0.495** | 0.164 |
 | 8 | integer | 0.036 | 0.428 | **0.419** | 0.117 |
 | 8 | halves  | 0.070 | 0.325 | **0.474** | 0.131 |
+| 8 | real4   | 0.103 | 0.216 | **0.547** | 0.134 |
+| 8 | ramp    | 0.000 | 0.214 | **0.357** | 0.429 |
+| 8 | late_one| 0.000 | 0.278 | **0.278** | 0.443 |
 
-(N=8 real4/ramp/late_one pending; per-family runtime at N=8 is ~40 min.)
+(N=8: 150 profiles per family; per-family runtime ~40 min at 332632
+matrices per profile.)
 
 **Findings.**
 
