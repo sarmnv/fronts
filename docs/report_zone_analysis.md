@@ -138,6 +138,34 @@ N=6: 471 matrices, N=7: 9296, N=8: 332632.
    is not a pathology — it is the **typical** case, both among circuits
    and among delays.
 
+**Wallace/Dadda-shaped profiles.** Two sources: (i) the actual
+compressor-tree arrival profiles of a 4x4 multiplier (final adder N=8,
+both trees x both calibrated PDKs, `experiments/wd_profiles_n8.json`);
+(ii) a synthetic `wd_shape` family — tent-shaped step profiles quantized
+to d_HA = 5/8, rising to the middle columns and falling back at the
+tail, mimicking column resolution times.
+
+| profile set | deficiency | eq lattice | eq intermediate | strict tail |
+|---|---|---|---|---|
+| wd_shape, N=6, matrices (400 prof.) | 0.023 | 0.009 | **0.683** | 0.285 |
+| wd_shape, N=6, delays               | 0.058 | 0.340 | **0.421** | 0.181 |
+| wd_shape, N=8, matrices (150 prof.) | 0.002 | 0.000 | **0.761** | 0.237 |
+| wd_shape, N=8, delays               | 0.097 | 0.282 | **0.457** | 0.164 |
+| wallace (Nangate45), matrices       | 0.000 | 0.000 | **0.623** | 0.376 |
+| wallace (Nangate45), delays         | 0.083 | 0.250 | **0.417** | 0.250 |
+| dadda (Nangate45), matrices         | 0.001 | 0.000 | **0.550** | **0.449** |
+| dadda (Nangate45), delays           | 0.100 | 0.300 | 0.400 | 0.200 |
+
+(wallace/asap7 and dadda/asap7 classify identically to their Nangate45
+counterparts: the zone structure is PDK-invariant, only the delay scale
+changes.)
+
+Findings: WD-shaped profiles fit the general picture (intermediate
+delays 40-46%); the Wallace/Dadda difference is visible — Dadda carries
+a larger strict tail (44.9% vs 37.6% of matrices), consistent with its
+flatter tail columns, while both have essentially no lattice circuits
+and ~25-30% lattice delays.
+
 ## 4. Reproducing and correcting `cnt_lattice_flat`
 
 Profile `a = (1/2, 0, 0, 1, 1/3, 0)` (N=6), the "flat s_= inside the
