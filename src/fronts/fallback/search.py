@@ -125,6 +125,30 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
             raise ValueError("upper does not satisfy the delay condition")
         best, witness = cost, tuple(candidate_rows)
 
+    # JIT path: same pruning rules compiled with numba (fallback/search.py
+    # stays the reference implementation).  Disable with
+    # PREFIXGEN_DISABLE_NUMBA=1; silently degrades to the Python dfs when
+    # numba is not installed.
+    if os.environ.get("PREFIXGEN_DISABLE_NUMBA") != "1":
+        try:
+            from . import _dfs_numba
+            if _dfs_numba._HAVE_NUMBA:
+                G_np = [[0] * n for _ in range(n)]
+                for u in range(n):
+                    for v in range(u, n):
+                        G_np[u][v] = int(G[u][v])
+                watch_mask = [0] * n
+                for v, us in watch.items():
+                    for u in us:
+                        watch_mask[v] |= 1 << (u - 1)
+                return _dfs_numba.run_dfs(
+                    [int(x) for x in a], D, unit, G_np,
+                    [allowed_cache[x] for x in range(n)], watch_mask, n,
+                    exact, best if math.isfinite(best) else _dfs_numba.BIG,
+                    witness if witness is not None else [0] * n, timeout_s)
+        except ImportError:
+            pass
+
     rows = [0] * n
     levels = [None] * n
     nodes = 0

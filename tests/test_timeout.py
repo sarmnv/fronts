@@ -10,13 +10,29 @@ A8 = [0, 0, Fraction(1, 2), 2, 1, 0, 3, Fraction(3, 2)]
 D_INTERMEDIATE = Fraction(11, 2)   # known to require the fallback search
 
 
-def test_cellmap_optimize_timeout():
+def test_cellmap_optimize_timeout(monkeypatch):
+    # reference (Python) path: the search takes ~10-30 ms here, so a
+    # micro-budget stops it mid-search deterministically
+    monkeypatch.setenv("PREFIXGEN_DISABLE_NUMBA", "1")
     rec = cellmap_optimize(A8, D_INTERMEDIATE, exact=True, timeout_s=1e-4)
     assert rec["complete"] is False
     assert rec["status"] == "timeout"
     # partial result: incumbent (upper) may or may not be present
     if rec["rows"] is not None:
         assert rec["cost"] < float("inf")
+
+
+def test_cellmap_optimize_timeout_numba():
+    # JIT path: a micro-budget may legitimately expire AFTER the kernel
+    # finished -- then the result must be the certified optimum
+    rec = cellmap_optimize(A8, D_INTERMEDIATE, exact=True, timeout_s=1e-4)
+    if rec["complete"]:
+        ref = cellmap_optimize(A8, D_INTERMEDIATE, exact=True)
+        assert rec["status"] == "ok" and rec["cost"] == ref["cost"]
+    else:
+        assert rec["status"] == "timeout"
+        if rec["rows"] is not None:
+            assert rec["cost"] < float("inf")
 
 
 def test_cellmap_optimize_terminal_statuses():
