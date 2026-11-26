@@ -20,8 +20,15 @@ from .rational_replay import (
 def certified_point(arrivals, D, upper=None, use_fallback=True,
                     max_denominator=10 ** 6, budget_first=True,
                     use_pairs=False, support_cells=None, timeout_s=None,
-                    pool=None):
+                    pool=None, budget_target=None):
     """Exact s_= (D) with status. upper=(cost, rows) is any sound witness.
+
+    budget_target: optional size U of a BUDGET-feasible witness at D
+    (outputs <= D; e.g. an exact witness from a smaller delay carried
+    across the front).  Sound as a CG early-exit target for the budget
+    stage alone -- it is never validated as an exact-D witness and never
+    closes the point by itself.  When upper is also given, the smaller
+    of the two costs is used as the target.
 
     budget_first: before the critical-output LPs, certify ONE budget LP.
     Valid because ceil(B_<= (D)) <= s_<= (D) <= s_= (D).  If its ceil
@@ -67,9 +74,13 @@ def certified_point(arrivals, D, upper=None, use_fallback=True,
     n_replay = 0
     budget_lower = None
     if budget_first:
+        target = upper[0] if upper is not None else None
+        if budget_target is not None:
+            target = budget_target if target is None else min(target,
+                                                              budget_target)
         budget_lower = budget_lower_bound(
             a, D, rational=True, max_denominator=max_denominator,
-            target=upper[0] if upper is not None else None, pool=pool)
+            target=target, pool=pool)
         n_lp += budget_lower.get("n_lp", 0)
         n_replay += budget_lower.get("n_replay", 0)
         if math.isinf(budget_lower["value"]):

@@ -194,6 +194,13 @@ def build_exact_front(a, use_fallback: bool = True,
     points.extend(tail_front(p))
     covered = {pt.D for pt in points}
     rejected = 0
+    # The exact front is NOT monotone (the tail zigzags even in the
+    # deficiency band), so no monotonicity cut is sound here.  What IS
+    # sound: s_<= is monotone, and every exact witness at d <= D is
+    # budget-feasible at D.  Carrying the best such witness ascending
+    # therefore gives the budget LP stage of every later point a valid
+    # early-exit target (the exact stages are untouched).
+    carried = None            # (cost, rows), budget-feasible at later D
     for d in zm.delays:
         if d in covered:
             continue
@@ -206,7 +213,8 @@ def build_exact_front(a, use_fallback: bool = True,
             lin = lin_candidate(p, d, exact=True, max_calls=300_000)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
-        rec = certified_point(p, d, upper=upper,
+        budget_target = carried[0] if carried is not None else None
+        rec = certified_point(p, d, upper=upper, budget_target=budget_target,
                               use_fallback=use_fallback,
                               max_denominator=max_denominator,
                               timeout_s=timeout_s)
@@ -215,11 +223,15 @@ def build_exact_front(a, use_fallback: bool = True,
             rejected += 1
             continue
         points.append(pt)
+        if rec.get("rows") is not None and rec.get("cost") is not None \
+                and math.isfinite(rec["cost"]):
+            if carried is None or rec["cost"] < carried[0]:
+                carried = (rec["cost"], rec["rows"])
     # unresolved C_crit candidates outside C_last: resolve or report
     for d in zm.residual:
         rec = certified_point(p, d, use_fallback=use_fallback,
                               max_denominator=max_denominator,
-                              timeout_s=timeout_s, pool=pool)
+                              timeout_s=timeout_s)
         pt = _collapse_if_degenerate(_oracle_point(p, d, rec, exact=True))
         if pt.source == "residual_rejected":
             rejected += 1
