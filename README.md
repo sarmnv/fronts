@@ -17,7 +17,8 @@
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e '.[test]'
-.venv/bin/python -m pytest        # проверка
+.venv/bin/python -m pytest -q             # быстрый прогон (секунды)
+.venv/bin/python -m pytest -q --runslow  # полный, включая db-регрессии
 ```
 
 Зависимости: `highspy` (численный LP-солвер HiGHS), `numpy`, `numba`

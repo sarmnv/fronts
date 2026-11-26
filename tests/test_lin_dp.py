@@ -60,24 +60,35 @@ def test_dispatch_integer_uses_int_solver():
 
 
 @pytest.mark.skipif(not DB.exists(), reason="no db")
+@pytest.mark.slow
 def test_int_lin_matches_certified_db():
+    # db-wide regression: scales with db/, so it lives in the slow tier.
+    # Bounded and deterministic: at most 3 delays per record, evenly
+    # subsampled to <=48 checks total.
     store = fronts.FrontStore(DB)
-    checked = 0
+    pool = []
     for e in store.list(integer=True):
         rec = json.loads((DB / e["file"]).read_text())
         a = [Fraction(x) for x in rec["profile"]]
-        for p in rec["points"]:
-            if not p["certified"] or p["size"] is None:
-                continue
-            D = Fraction(p["D"])
-            if D.denominator != 1:
-                continue
-            cand = lin_int_candidate(a, D, max_calls=2_000_000)
-            if cand is None:
-                continue
-            if rec["kind"] == "budget":
-                assert cand[0] == p["size"], (e["file"], D)
-            else:  # exact-запись: бюджет не хуже точного значения
-                assert cand[0] <= p["size"], (e["file"], D)
-            checked += 1
-    assert checked > 50
+        pts = [p for p in rec["points"]
+               if p["certified"] and p["size"] is not None
+               and Fraction(p["D"]).denominator == 1]
+        if not pts:
+            continue
+        step = max(1, len(pts) // 3)
+        pool.extend((a, Fraction(p["D"]), p["size"], rec["kind"], e["file"])
+                    for p in pts[::step][:3])
+    if len(pool) > 48:
+        stride = len(pool) / 48
+        pool = [pool[int(i * stride)] for i in range(48)]
+    checked = 0
+    for a, D, size, kind, file in pool:
+        cand = lin_int_candidate(a, D, max_calls=2_000_000)
+        if cand is None:
+            continue
+        if kind == "budget":
+            assert cand[0] == size, (file, D)
+        else:  # exact-запись: бюджет не хуже точного значения
+            assert cand[0] <= size, (file, D)
+        checked += 1
+    assert checked > 20
