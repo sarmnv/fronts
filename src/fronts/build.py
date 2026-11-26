@@ -323,8 +323,8 @@ def refine_front(front: Front, timeout_s: float | None = None,
                                          max_denominator=max_denominator,
                                          timeout_s=timeout_s)
         new_pt = _oracle_point(p, pt.D, rec, exact=exact)
-        front.points[i] = new_pt
-        if new_pt.certified:
+        front.points[i] = _collapse_if_degenerate(new_pt)
+        if front.points[i].certified:
             closed += 1
     return front, closed
 

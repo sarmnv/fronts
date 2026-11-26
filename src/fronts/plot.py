@@ -200,7 +200,9 @@ def plot_front(front, path=None, ax=None, title=None,
                 groups.setdefault(Fraction(value), []).append(name)
         # stagger labels that would overlap horizontally
         xs = sorted(groups)
-        span = (float(xs[-1]) - float(xs[0])) or 1.0
+        span = (float(xs[-1]) - float(xs[0])) if xs else 1.0
+        if not span:
+            span = 1.0
         level = {}
         prev_x, prev_lvl = None, -1
         for value in xs:

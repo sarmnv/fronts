@@ -32,7 +32,7 @@
   "residual_rejected": 0,
   "residual_total": 0
  },
- "complete": false,
+ "complete": true,
  "points": [
   {
    "D": "9/2",
@@ -90,10 +90,10 @@
   },
   {
    "D": "11/2",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 28,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "witness": [
     1,
     3,
@@ -101,19 +101,19 @@
     9,
     17,
     33,
-    97,
-    177,
-    257,
-    769,
-    1281,
-    2305,
-    4353,
-    12545,
-    28929,
-    61697
+    113,
+    129,
+    385,
+    657,
+    1025,
+    3073,
+    5121,
+    9217,
+    17409,
+    58385
    ],
    "lower": 28,
-   "upper": 31
+   "upper": 28
   },
   {
    "D": "6",

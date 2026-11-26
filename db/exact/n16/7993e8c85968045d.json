@@ -32,7 +32,7 @@
   "residual_rejected": 0,
   "residual_total": 0
  },
- "complete": false,
+ "complete": true,
  "points": [
   {
    "D": "17/2",
@@ -603,10 +603,10 @@
   },
   {
    "D": "19",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 26,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "witness": [
     1,
     3,
