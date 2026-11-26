@@ -43,8 +43,19 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
     Returns optimal cost, rows, and the number of DFS nodes visited.
     Intended for small N, for fallback, and for differential audits.
     """
-    a = tuple(F(x) for x in arrivals)
-    n, D = len(a), F(D)
+    a_frac = tuple(F(x) for x in arrivals)
+    D_frac = F(D)
+    n = len(a_frac)
+    # integer scaling of the hot path: replay levels are built from +delay
+    # and max only, so scaling every quantity by `scale` (arrivals, D, and
+    # the unit gate delay) yields identical comparisons with exact ints
+    # instead of Fractions inside the DFS
+    scale = 1
+    for x in a_frac + (D_frac,):
+        scale = scale * x.denominator // math.gcd(scale, x.denominator)
+    a = tuple(int(x * scale) for x in a_frac)
+    D = int(D_frac * scale)
+    unit = scale                     # one gate delay, scaled
     # permanently dormant cells (sup:thm:outputkernel, note fallback sec.
     # 11): a cell J=(u,v) with G(u,v) + 2*eta(u) > D cannot appear in any
     # output tree of any feasible completion (G = min subtree level;
@@ -59,7 +70,7 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
     for length in range(2, n + 1):
         for u in range(0, n - length + 1):
             v = u + length - 1
-            G[u][v] = min(1 + max(G[u][z - 1], G[z][v])
+            G[u][v] = min(unit + max(G[u][z - 1], G[z][v])
                           for z in range(u + 1, v + 1))
     forbidden = set()
     # colleague corrigendum 2026-11-18: the eta=2 dormant rule is refuted;
@@ -81,7 +92,7 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
                 # cell (1,4): network rows (1,3,5,13,23) is feasible with
                 # cell (1,4) at level 11/2 while G(1,4)+2 = 7 > D.
                 eta = 0 if v == n - 1 else 1
-                if G[u][v] + eta > D:
+                if G[u][v] + eta * unit > D:
                     forbidden.add((u, v))
     if support_cells is not None:
         for v in range(1, n):
@@ -95,7 +106,7 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
         for v in range(1, n):
             for u in range(1, v):
                 eta = 0 if v == n - 1 else 1
-                if G[u][v] + eta + 1 > D and (u, v) not in forbidden:
+                if G[u][v] + (eta + 1) * unit > D and (u, v) not in forbidden:
                     watch.setdefault(v, []).append(u)
     allowed_cache = {0: 0}
     for x in range(1, n):
@@ -107,10 +118,10 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
     best, witness = math.inf, None
     if upper is not None:
         candidate_cost, candidate_rows = upper
-        cost, outputs, _ = evaluate_rows(list(candidate_rows), a)
+        cost, outputs, _ = evaluate_rows(list(candidate_rows), a_frac)
         if cost != candidate_cost:
             raise ValueError("upper cost does not match its CellMap")
-        if max(outputs) > D or (exact and max(outputs) != D):
+        if max(outputs) > D_frac or (exact and max(outputs) != D_frac):
             raise ValueError("upper does not satisfy the delay condition")
         best, witness = cost, tuple(candidate_rows)
 
@@ -122,12 +133,17 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
     pruned = {"cost_bound": 0, "delay": 0, "validity": 0, "later_root": 0, "dormant": 0}
 
     def fill_levels(x, row):
-        sources = [y for y in range(x + 1) if (row >> y) & 1]
-        current = {x: a[x]}
-        for k in range(len(sources) - 2, -1, -1):
-            y, ell = sources[k], sources[k + 1]
-            current[y] = 1 + max(current[ell], levels[ell - 1][y])
-        levels[x] = current
+        # levels[x] is a list over sources 0..x (None = inactive); lists
+        # instead of dicts: this runs once per accepted DFS node
+        lv = [None] * (x + 1)
+        lv[x] = a[x]
+        prev = x
+        for y in range(x - 1, -1, -1):
+            if not (row >> y) & 1:
+                continue
+            lv[y] = unit + max(lv[prev], levels[prev - 1][y])
+            prev = y
+        levels[x] = lv
 
     def dormant_inactive(x):
         """Activity-aware dormant rule (sup:thm:outputkernel, colleague
@@ -149,8 +165,8 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
             cur = nxt
         for y in srcs:
             if y and y != x and (y, x) not in chain:  # skip the diagonal bit
-                lv = levels[x].get(y)
-                if lv is not None and lv + 2 > D:
+                lv = levels[x][y]
+                if lv is not None and lv + 2 * unit > D:
                     return True
         return False
 
@@ -171,22 +187,22 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
             for z in range(u + 1, x + 1):
                 # left child [u, z-1]: fixed row z-1 (absent cell => inf)
                 if z - 1 == u - 1 or z - 1 == 0 and u == 0:
-                    lv = F(0)
+                    lv = 0
                 elif z - 1 < u:
                     lv = None
                 else:
                     row = z - 1
-                    if (rows[row] >> u) & 1 and u in levels[row]:
+                    if (rows[row] >> u) & 1 and levels[row][u] is not None:
                         lv = levels[row][u]
                     else:
                         lv = None
                 if lv is None:
                     continue
                 rv = G[z][x]
-                cur = 1 + (lv if lv >= rv else rv)
+                cur = unit + (lv if lv >= rv else rv)
                 if best_lv is None or cur < best_lv:
                     best_lv = cur
-            if best_lv is not None and best_lv + (0 if x == n - 1 else 1) > D:
+            if best_lv is not None and best_lv + (0 if x == n - 1 else unit) > D:
                 out &= ~(1 << (u - 1))
         return out
 
@@ -208,6 +224,8 @@ def cellmap_optimize(arrivals, D, exact=True, upper=None,
             return
         mandatory = 1 | (1 << x)
         allowed = dyn_allowed(x, allowed_cache[x])
+        # ascending order matters: sparse rows first find cheap incumbents
+        # early, and incumbent quality drives the cost-bound pruning
         for optional in range(1 << max(0, x - 1)):
             if optional & ~allowed:
                 continue
