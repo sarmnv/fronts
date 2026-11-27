@@ -352,7 +352,8 @@ def refine_front(front: Front, timeout_s: float | None = None,
 def build_budget_front(a, use_fallback: bool = True,
                        max_denominator: int = 10 ** 6,
                        timeout_s: float | None = None,
-                       trust_lin: bool = True) -> Front:
+                       trust_lin: bool = True,
+                       certify: bool = True) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
 
     trust_lin: for INTEGER profiles accept Lin-DP budget values as
@@ -363,6 +364,13 @@ def build_budget_front(a, use_fallback: bool = True,
     and audits can separate theorem-backed from oracle-certified
     points.  Falls back to the oracle whenever the Lin solver caps out
     (returns None).
+
+    certify=False (engineer mode, non-integer profiles only): take the
+    real-Lin value as an UNCERTIFIED estimate -- no LP, no fallback.
+    The point carries its size but certified=False and
+    source="lin_real_estimate"; lattice points stay certified by the
+    Snir identity + replay.  Use when a fast plausible value is worth
+    more than a proof.
 
     Points are the candidate delays where the budget function is
     evaluated; between consecutive achievable delays the function is
@@ -384,19 +392,30 @@ def build_budget_front(a, use_fallback: bool = True,
         if d >= zm.d_eq:
             break
         upper = incumbent
-        if integer:
+        if integer or not certify:
             lin = lin_candidate(p, d, exact=False, max_calls=300_000)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
-            if trust_lin and lin is not None:
+            if lin is not None:
                 cost, outputs, _ = evaluate_rows(list(lin[1]), p)
-                if cost == lin[0] and max(outputs) <= d:
+                replay_ok = cost == lin[0] and max(outputs) <= d
+                if replay_ok and integer and trust_lin:
                     # theorem-backed fast path: no LP, no search
-                    pt = FrontPoint(D=d, size=lin[0], certified=True,
-                                    source="lin_dp_trusted",
-                                    status="lin_theorem+replay",
-                                    witness=tuple(lin[1]))
-                    points.append(pt)
+                    points.append(FrontPoint(
+                        D=d, size=lin[0], certified=True,
+                        source="lin_dp_trusted",
+                        status="lin_theorem+replay",
+                        witness=tuple(lin[1])))
+                    if incumbent is None or lin[0] < incumbent[0]:
+                        incumbent = (lin[0], lin[1])
+                    continue
+                if replay_ok and not certify:
+                    # engineer mode: uncertified real-Lin estimate
+                    points.append(FrontPoint(
+                        D=d, size=lin[0], certified=False,
+                        source="lin_real_estimate",
+                        status="uncertified_constructor",
+                        witness=tuple(lin[1])))
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
                     continue

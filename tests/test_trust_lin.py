@@ -45,3 +45,22 @@ def test_trusted_provenance_marked():
         # zone points keep their own provenance
         assert any(p.source == "equality_lattice" for p in t.points)
     assert any_trusted
+
+
+def test_engineer_mode_uncertified_rational():
+    # certify=False: sizes everywhere, deficiency points flagged
+    # uncertified, lattice points stay certified
+    a = (0, 0, 0, Fraction(1, 2), Fraction(3, 2))
+    f = build_budget_front(a, certify=False)
+    est = [p for p in f.points if p.source == "lin_real_estimate"]
+    assert est and all(not p.certified for p in est)
+    assert all(p.size is not None and p.witness is not None for p in est)
+    assert any(p.source == "equality_lattice" and p.certified
+               for p in f.points)
+    # certified mode closes the same points with values agreeing
+    g = build_budget_front(a, certify=True)
+    em = {str(p.D): p.size for p in est}
+    cm = {str(p.D): p.size for p in g.points if p.D in
+          [Fraction(x) for x in em]}
+    for d, v in em.items():
+        assert cm[d] == v, (d, v, cm[d])
