@@ -198,8 +198,15 @@ def build_exact_front(a, use_fallback: bool = True,
 
     p = tuple(F(x) for x in a)
     integer = all(x.denominator == 1 for x in p)
-    spec = Spectrum(p)
-    zm = classify(p, spec=spec)
+    if integer:
+        # integer fast path: classify derives the spectrum as the full
+        # natural interval [d_min, d_max] -- the ~1 min critical DP at
+        # N=64 is skipped; closure witnesses come from Lin candidates
+        spec = None
+        zm = classify(p)
+    else:
+        spec = Spectrum(p)
+        zm = classify(p, spec=spec)
     points: list[FrontPoint] = []
     points.extend(equality_front(p))
     points.extend(tail_front(p))
@@ -215,7 +222,7 @@ def build_exact_front(a, use_fallback: bool = True,
     for d in zm.delays:
         if d in covered:
             continue
-        upper = _closure_upper(spec, d)
+        upper = _closure_upper(spec, d) if spec is not None else None
         if integer or not certify:
             # Lin-DP AP2: cheap and typically optimal in the deficiency
             # band (state count grows with the slack D - d_min, not with
