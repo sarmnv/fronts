@@ -1,0 +1,82 @@
+[
+ {
+  "n": 4,
+  "threshold": "extended",
+  "profiles": 313,
+  "U_checked": 32,
+  "failures": 0,
+  "sec": 0.1
+ },
+ {
+  "n": 4,
+  "threshold": "own",
+  "profiles": 313,
+  "U_checked": 354,
+  "failures": 32,
+  "sec": 0.1
+ },
+ {
+  "n": 5,
+  "threshold": "extended",
+  "profiles": 323,
+  "U_checked": 252,
+  "failures": 0,
+  "sec": 0.3
+ },
+ {
+  "n": 5,
+  "threshold": "own",
+  "profiles": 323,
+  "U_checked": 1111,
+  "failures": 21,
+  "sec": 0.5
+ },
+ {
+  "n": 6,
+  "threshold": "extended",
+  "profiles": 328,
+  "U_checked": 1111,
+  "failures": 0,
+  "sec": 0.9
+ },
+ {
+  "n": 6,
+  "threshold": "own",
+  "profiles": 328,
+  "U_checked": 3411,
+  "failures": 14,
+  "sec": 1.7
+ },
+ {
+  "n": 7,
+  "threshold": "extended",
+  "profiles": 332,
+  "U_checked": 3639,
+  "failures": 0,
+  "sec": 3.2
+ },
+ {
+  "n": 7,
+  "threshold": "own",
+  "profiles": 332,
+  "U_checked": 9712,
+  "failures": 4,
+  "sec": 6.5
+ },
+ {
+  "n": 8,
+  "threshold": "extended",
+  "profiles": 336,
+  "U_checked": 11503,
+  "failures": 0,
+  "sec": 12.5
+ },
+ {
+  "n": 8,
+  "threshold": "own",
+  "profiles": 336,
+  "U_checked": 27197,
+  "failures": 3,
+  "sec": 24.2
+ }
+]
