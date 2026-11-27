@@ -80,3 +80,20 @@ def test_engineer_mode_exact_integer():
     cm = {str(p.D): p.size for p in g.points}
     for d, v in em.items():
         assert cm[d] == v, (d, v, cm[d])
+
+
+def test_engineer_mode_exact_rational():
+    # exact rational quadrant: engineer mode gives uncertified real-Lin
+    # estimates in the deficiency band; lattice stays certified
+    a = (0, 0, 0, Fraction(1, 2), Fraction(3, 2))
+    f = fronts.build_exact_front(a, certify=False)
+    est = [p for p in f.points if p.source == "lin_real_exact_estimate"]
+    assert est and all(not p.certified for p in est)
+    assert all(p.witness is not None for p in est)
+    assert any(p.source == "equality_lattice" and p.certified
+               for p in f.points)
+    g = fronts.build_exact_front(a, certify=True)
+    em = {str(p.D): p.size for p in est}
+    cm = {str(p.D): p.size for p in g.points}
+    for d, v in em.items():
+        assert cm[d] == v, (d, v, cm[d])

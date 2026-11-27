@@ -182,12 +182,15 @@ def build_exact_front(a, use_fallback: bool = True,
     bound when that stage finished, otherwise the (weaker but sound)
     budget bound -- and upper = incumbent witness when one exists.
 
-    certify=False (engineer mode, integer profiles): exact-Lin values in
-    the deficiency band are accepted as UNCERTIFIED estimates
-    (source="lin_dp_exact_estimate", certified=False) without LP/search;
-    the lattice and the integer-tail DP stay certified (proven).  Unlike
-    the budget case there is no trusted path here: Lin's theorem covers
-    budget optimality only, exact deficiency optimality is open.
+    certify=False (engineer mode): exact-Lin values in the deficiency
+    band are accepted as UNCERTIFIED estimates (certified=False,
+    source="lin_dp_exact_estimate" for integer / "lin_real_exact_estimate"
+    for rational profiles) without LP/search; the lattice and the
+    integer-tail DP stay certified (proven).  Unlike the budget integer
+    case there is no trusted path here: Lin's theorem covers budget
+    optimality only, exact deficiency optimality is open.  In certified
+    mode rational profiles keep their original behaviour (no Lin
+    seeding in build; refine adds it separately).
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
@@ -213,11 +216,12 @@ def build_exact_front(a, use_fallback: bool = True,
         if d in covered:
             continue
         upper = _closure_upper(spec, d)
-        if integer:
+        if integer or not certify:
             # Lin-DP AP2: cheap and typically optimal in the deficiency
-            # band of integer profiles (state count grows with the slack
-            # D - d_min, not with absolute D); candidate only, replayed
-            # and certified downstream as usual
+            # band (state count grows with the slack D - d_min, not with
+            # absolute D).  Integer profiles: candidate only, replayed
+            # and certified downstream as usual (no theorem for exact).
+            # Rational profiles: consulted only in engineer mode.
             lin = lin_candidate(p, d, exact=True, max_calls=300_000)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
@@ -225,9 +229,11 @@ def build_exact_front(a, use_fallback: bool = True,
                 cost, outputs, _ = evaluate_rows(list(lin[1]), p)
                 if cost == lin[0] and max(outputs) == d:
                     # engineer mode: uncertified exact-Lin estimate
+                    src = ("lin_dp_exact_estimate" if integer
+                           else "lin_real_exact_estimate")
                     points.append(FrontPoint(
                         D=d, size=lin[0], certified=False,
-                        source="lin_dp_exact_estimate",
+                        source=src,
                         status="uncertified_constructor",
                         witness=tuple(lin[1])))
                     if carried is None or lin[0] < carried[0]:
