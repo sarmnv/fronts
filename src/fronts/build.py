@@ -235,33 +235,12 @@ def build_exact_front(a, use_fallback: bool = True,
             continue
         upper = _closure_upper(spec, d) if spec is not None else None
         if integer or not certify:
-            # Lin-DP AP2: cheap and typically optimal in the deficiency
-            # band (state count grows with the slack D - d_min, not with
-            # absolute D).  Rational profiles: consulted only in
-            # engineer mode.
-            lin = lin_candidate(p, d, exact=True, max_calls=lin_max_calls)
-            if lin is not None and (upper is None or lin[0] < upper[0]):
-                upper = lin
-            if not certify and lin is not None:
-                cost, outputs, _ = evaluate_rows(list(lin[1]), p)
-                if cost == lin[0] and max(outputs) == d:
-                    # engineer mode: uncertified exact-Lin estimate
-                    src = ("lin_dp_exact_estimate" if integer
-                           else "lin_real_exact_estimate")
-                    points.append(FrontPoint(
-                        D=d, size=lin[0], certified=False,
-                        source=src,
-                        status="uncertified_constructor",
-                        witness=tuple(lin[1])))
-                    if carried is None or lin[0] < carried[0]:
-                        carried = (lin[0], lin[1])
-                    continue
-            if integer and certify and lin is not None:
-                # PROVEN (deficiency identity): for integer profiles the
+            if integer and certify:
+                # PROVEN deficiency identity: for integer profiles the
                 # exact front coincides with the budget front throughout
-                # the deficiency band, so the Lin BUDGET optimum IS the
-                # exact value -- Lin's theorem + the identity, replay
-                # guard against implementation bugs.  No LP.
+                # the deficiency band, so only the BUDGET Lin query is
+                # needed -- Lin's theorem + the identity, replay-guarded.
+                # The expensive exact-Lin query is skipped entirely.
                 b = lin_candidate(p, d, exact=False,
                                   max_calls=lin_max_calls)
                 if b is not None:
@@ -274,6 +253,28 @@ def build_exact_front(a, use_fallback: bool = True,
                             witness=tuple(b[1])))
                         if carried is None or b[0] < carried[0]:
                             carried = (b[0], b[1])
+                        continue
+            else:
+                # rational engineer mode (and integer engineer mode):
+                # exact-Lin as an uncertified candidate / upper witness
+                lin = lin_candidate(p, d, exact=True,
+                                    max_calls=lin_max_calls)
+                if lin is not None and (upper is None
+                                        or lin[0] < upper[0]):
+                    upper = lin
+                if not certify and lin is not None:
+                    cost, outputs, _ = evaluate_rows(list(lin[1]), p)
+                    if cost == lin[0] and max(outputs) == d:
+                        # engineer mode: uncertified exact-Lin estimate
+                        src = ("lin_dp_exact_estimate" if integer
+                               else "lin_real_exact_estimate")
+                        points.append(FrontPoint(
+                            D=d, size=lin[0], certified=False,
+                            source=src,
+                            status="uncertified_constructor",
+                            witness=tuple(lin[1])))
+                        if carried is None or lin[0] < carried[0]:
+                            carried = (lin[0], lin[1])
                         continue
         if integer and certify and not allow_oracle:
             # capped (or replay-failed) deficiency point: stay open
