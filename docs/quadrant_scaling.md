@@ -114,14 +114,15 @@ N=64).  Строки N=128 — прогон на коде до этой опти
 | точный×integer | bell | 9.2 s | 58 | 58/58 | 0 |
 | точный×integer | rand_dense | 5.3 s | 58 | 58/58 | 0 |
 | точный×integer | late | 5.1 s | 59 | 59/59 | 0 |
-| бюджет×rational (engineer) | head+½ | 235 s | 63 | 63/63 | 3 (оценки lin_real) |
-| бюджет×rational (engineer) | bell+½ | 193 s | 57 | 57/57 | 4 (оценки lin_real) |
-| бюджет×rational (engineer) | rand+½ | 79 s | 58 | 58/58 | 2 (оценки lin_real) |
+| бюджет×rational (engineer) | head+½ | 69 s | 63 | 63/63 | 3 (оценки lin_real) |
+| бюджет×rational (engineer) | bell+½ | 64 s | 57 | 57/57 | 4 (оценки lin_real) |
+| бюджет×rational (engineer) | rand+½ | 44 s | 59 | 59/59 | 4 (оценки lin_real) |
 
 Provenance точного×integer: `{lin_dp_trusted, equality_lattice,
-integer_tail_Rxc}`.  У рационального бюджетного время складывается из
-спектра (~58 s, полная критическая DP) и lin_real на дефекте; open —
-это и есть неконструированные-оценочные точки (`lin_real_estimate`,
+integer_tail_Rxc}`.  У рационального бюджетного время — почти целиком
+спектр (~58 s, полная критическая DP; lin_real после перевода DP на
+масштабированные целые числа стал долей секунды на точку); open — это и
+есть неконструированные-оценочные точки (`lin_real_estimate`,
 `certified=False`), свидетели у них есть, гарантий нет.  Точный×rational
 без свидетелей хвоста (открытая часть) в таблицу не включён.
 
