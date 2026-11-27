@@ -1,0 +1,58 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+ (git sha1 23aadd92a, GNU /usr/bin/c++ 13.3.0)
+
+-- Running command `read_verilog fa_ha_behavioral.v mult.v; hierarchy -top mult; flatten; opt_clean; aigmap; write_aiger mult.aig' --
+
+1. Executing Verilog-2005 frontend: fa_ha_behavioral.v
+Parsing Verilog input from `fa_ha_behavioral.v' to AST representation.
+Generating RTLIL representation for module `\FA_X1'.
+Generating RTLIL representation for module `\HA_X1'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: mult.v
+Parsing Verilog input from `mult.v' to AST representation.
+Generating RTLIL representation for module `\mult'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \mult
+Used module:     \FA_X1
+Used module:     \HA_X1
+
+3.2. Analyzing design hierarchy..
+Top module:  \mult
+Used module:     \FA_X1
+Used module:     \HA_X1
+Removed 0 unused modules.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module HA_X1.
+Deleting now unused module FA_X1.
+<suppressed ~8 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mult..
+Removed 10 unused cells and 81 unused wires.
+<suppressed ~20 debug messages>
+
+6. Executing AIGMAP pass (map logic to AIG).
+Module mult: replaced 94 cells with 313 new cells, skipped 8 cells.
+  replaced 3 cell types:
+      49 $and
+      17 $or
+      28 $xor
+  not replaced 1 cell types:
+       8 $scopeinfo
+
+7. Executing AIGER backend.
+
+End of script. Logfile hash: 0a3b0233cc, time: 0.04s, user: 0.04s, system: 0.00s, MEM: 49.36 MB peak
+Yosys 0.66+ (git sha1 23aadd92a, GNU /usr/bin/c++ 13.3.0)
+Time spent: 61% 3x read_verilog (0 sec), 15% 1x opt_clean (0 sec), ...

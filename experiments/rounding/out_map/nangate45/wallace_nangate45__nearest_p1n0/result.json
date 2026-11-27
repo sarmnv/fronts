@@ -1,0 +1,12 @@
+{
+ "pdk": "nangate45",
+ "tree": "wallace",
+ "role": "nearest_p1n0",
+ "sim_checked": 256,
+ "sim_ok": true,
+ "emap_area": 59.584000051021576,
+ "emap_delay": 0.5558499954640865,
+ "iverilog_ok": true,
+ "sta_delay": 0.5409,
+ "sec": 0.3
+}

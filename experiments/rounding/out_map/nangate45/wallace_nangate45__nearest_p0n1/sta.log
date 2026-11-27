@@ -1,0 +1,43 @@
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133298, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133298, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133304, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133304, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133310, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133310, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133320, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133320, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133326, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133326, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133332, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133332, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133347, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133347, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133353, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133353, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133363, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133363, missing fall_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133369, missing rise_transition.
+Warning 1210: /home/work/DSE/prefix_fronts/artifacts/wd_liberty/nangate45_fa.lib line 133369, missing fall_transition.
+Startpoint: b[3] (input port)
+Endpoint: product[6] (output port)
+Path Group: unconstrained
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000 v input external delay
+   0.0000    0.0000 v b[3] (in)
+   0.0163    0.0163 ^ g14/ZN (NAND2_X1)
+   0.1419    0.1582 v g16/CO (FA_X1)
+   0.0124    0.1706 ^ g21/ZN (INV_X1)
+   0.1419    0.3125 v g26/CO (FA_X1)
+   0.0444    0.3569 ^ g35/ZN (XNOR2_X1)
+   0.0317    0.3886 v g39/ZN (OAI211_X1)
+   0.0487    0.4373 ^ g40/ZN (OAI221_X1)
+   0.0431    0.4804 ^ g43/ZN (XNOR2_X1)
+   0.0000    0.4804 ^ product[6] (out)
+             0.4804   data arrival time
+-------------------------------------------------------------
+(Path is unconstrained)
+
+

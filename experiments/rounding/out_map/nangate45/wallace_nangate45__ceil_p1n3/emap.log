@@ -1,0 +1,6 @@
+mockturtle_cli mockturtle=44ebcb3ba99e
+65.702 0.45259
+[i] WARNING: library does not contain cells that can implement output pin 0 of the multi-output cell FA_X1
+[i] WARNING: library does not contain cells that can implement output pin 1 of the multi-output cell FA_X1
+[i] WARNING: library does not contain cells that could match the delay of output pin 1 of multi-output cell HA_X1
+[i] WARNING: technology mapping using multi-output cells with warnings might generate required time violations or circuits with dangling pins
