@@ -386,7 +386,8 @@ def build_budget_front(a, use_fallback: bool = True,
                        max_denominator: int = 10 ** 6,
                        timeout_s: float | None = None,
                        trust_lin: bool = True,
-                       certify: bool = True) -> Front:
+                       certify: bool = True,
+                       allow_oracle: bool = True) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
 
     trust_lin: for INTEGER profiles accept Lin-DP budget values as
@@ -404,6 +405,12 @@ def build_budget_front(a, use_fallback: bool = True,
     source="lin_real_estimate"; lattice points stay certified by the
     Snir identity + replay.  Use when a fast plausible value is worth
     more than a proof.
+
+    allow_oracle=False: never switch to the LP oracle.  A deficiency
+    point whose constructor capped out (or is absent) is reported as
+    size=None, certified=False, source="lin_capped" -- the front stays
+    fast and the gap is explicit instead of being silently closed by
+    the (slow) oracle.
 
     Points are the candidate delays where the budget function is
     evaluated; between consecutive achievable delays the function is
@@ -452,6 +459,13 @@ def build_budget_front(a, use_fallback: bool = True,
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
                     continue
+        if not allow_oracle:
+            # no LP switch: an uncomputed deficiency point stays open
+            # with an explicit capped status
+            points.append(FrontPoint(D=d, size=None, certified=False,
+                                     source="lin_capped",
+                                     status="constructor_capped"))
+            continue
         rec = certified_budget_point(p, d, upper=upper,
                                      use_fallback=use_fallback,
                                      max_denominator=max_denominator,
