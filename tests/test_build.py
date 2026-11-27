@@ -194,3 +194,27 @@ def test_integer_tail_witnesses_rxc():
         f0 = fronts.build_exact_front(a)
         assert {(p.D, p.size) for p in f0.points} \
             == {(p.D, p.size) for p in f.points}
+
+
+def test_real_tail_witnesses_canonical():
+    """Rational tail: canonical networks of recovered maximizers.
+
+    Fully proven (theorem 1 + caterpillar normal form + trunk lemma), so
+    these points are certified with replayed networks, not estimates."""
+    from fractions import Fraction as Fr
+    from fronts.cellmap.model import evaluate_rows
+
+    battery = [
+        [0, Fr(1, 2), 1, Fr(3, 2), 2, Fr(5, 2), 2, 1],
+        [0, 0, Fr(1, 2), 2, 1, 0, 3, Fr(3, 2)],
+        [0, 0, 0, 0, 0, 0, Fr(1, 2), Fr(1, 2)],
+    ]
+    for a in battery:
+        f = fronts.build_exact_front(a, with_witnesses=True)
+        tails = [p for p in f.points if p.source == "real_tail_canonical"]
+        assert tails, f"no real-tail points for {a}"
+        for p in tails:
+            assert p.witness is not None and p.certified
+            cost, outs, _ = evaluate_rows(list(p.witness), a)
+            assert cost == p.size
+            assert max(outs) == p.D

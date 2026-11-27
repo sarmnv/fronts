@@ -112,25 +112,32 @@ def equality_front(a) -> list[FrontPoint]:
 def tail_front(a, with_witnesses: bool = False) -> list[FrontPoint]:
     """All strict-tail points via the tree DP.
 
-    with_witnesses=True (integer profiles): attach the R(x,c) network of the
-    proven family, replay-verified and size-checked against the tree DP
-    (source="integer_tail_Rxc").  Rational profiles keep witness=None --
-    network recovery for the real tail is the open-normalization piece.
+    with_witnesses=True attaches a network to every tail point:
+    integer profiles -- the proven R(x,c) family (source
+    "integer_tail_Rxc"); rational profiles -- the canonical network of
+    the recovered maximizer (source "real_tail_canonical"): theorem 1 +
+    caterpillar normal form + trunk lemma, fully proven, so these
+    points are certified, not estimates.  Every network is
+    replay-verified against the tree-DP size and the exact delay.
     """
     from .tail_exact import exact_tail_front
 
     p = tuple(F(x) for x in a)
     pts = exact_tail_front(p)
     witnesses = None
-    if with_witnesses and all(x.denominator == 1 for x in p):
-        from .tail_exact.witness import integer_tail_witnesses
-        witnesses = integer_tail_witnesses(p, front=dict(pts))
+    src, st = "tail_dp", "tail_tree_dp"
+    if with_witnesses:
+        if all(x.denominator == 1 for x in p):
+            from .tail_exact.witness import integer_tail_witnesses
+            witnesses = integer_tail_witnesses(p, front=dict(pts))
+            src, st = "integer_tail_Rxc", "tail_tree_dp+rxc_replay"
+        else:
+            from .tail_exact.tail_dp import real_tail_witnesses
+            witnesses = real_tail_witnesses(p)
+            src, st = "real_tail_canonical", "tail_tree_dp+canonical_replay"
     out = []
     for d, s in pts:
-        w, src, st = None, "tail_dp", "tail_tree_dp"
-        if witnesses is not None:
-            w = witnesses[F(d)]["rows"]
-            src, st = "integer_tail_Rxc", "tail_tree_dp+rxc_replay"
+        w = witnesses[F(d)]["rows"] if witnesses is not None else None
         out.append(FrontPoint(D=F(d), size=s, certified=True, source=src,
                               status=st, witness=w))
     return out

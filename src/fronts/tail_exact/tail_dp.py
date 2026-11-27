@@ -59,9 +59,10 @@ def ripple_delay(a) -> Fraction:
     return (n - 1) + e_min
 
 
-def _critical_table(a, phi: Fraction, H: int):
-    """Таблица G класса phi. Возвращает dict[(u,v,rho,q)] -> max d(u)
-    и диапазон rho. Глубины целые; критичность возможна лишь при
+def _critical_table(a, phi: Fraction, H: int, keep_choices: bool = False):
+    """Таблица G класса phi. Возвращает dict[(u,v,rho,q)] -> max d(u),
+    диапазон rho и (при keep_choices) dict выбранных (k, qL) для
+    восстановления дерева. Глубины целые; критичность возможна лишь при
     frac(a_v) == phi (тогда lambda_v = a_v - phi целое)."""
     n = len(a)
     gamma = [_floor_int(phi - a[v]) for v in range(n)]
@@ -73,6 +74,8 @@ def _critical_table(a, phi: Fraction, H: int):
     rho_hi = max(gamma)  # rho <= gamma_v для всех листьев на пути
 
     table: dict[tuple[int, int, int, int], int] = {}
+    choice: dict[tuple[int, int, int, int], tuple[int, int]] = {} \
+        if keep_choices else None
 
     # листья
     for v in range(n):
@@ -94,6 +97,7 @@ def _critical_table(a, phi: Fraction, H: int):
                     continue
                 for q in (0, 1):
                     best = INF
+                    best_ch = None
                     for k in range(u + 1, v + 1):
                         for qL in (0, 1):
                             qR = q - qL
@@ -107,9 +111,12 @@ def _critical_table(a, phi: Fraction, H: int):
                             cand = 1 + gl
                             if cand > best:
                                 best = cand
+                                best_ch = (k, qL)
                     if best != INF:
                         table[(u, v, rho, q)] = best
-    return table, rho_lo, rho_hi
+                        if keep_choices:
+                            choice[(u, v, rho, q)] = best_ch
+    return table, rho_lo, rho_hi, choice
 
 
 def max_d0_for_delay(a, D) -> int | None:
@@ -120,7 +127,7 @@ def max_d0_for_delay(a, D) -> int | None:
     D = Fraction(D)
     phi = D - _floor_int(D)
     H = _floor_int(D)
-    table, rho_lo, _ = _critical_table(a, phi, H)
+    table, rho_lo, _, _ = _critical_table(a, phi, H)
     ans = table.get((0, len(a) - 1, rho_lo, 1), INF)
     return None if ans == INF else ans
 
@@ -170,11 +177,92 @@ def exact_tail_front(a, strict=True):
         H = _floor_int(D)
         if phi not in classes:
             classes[phi] = _critical_table(a, phi, h_max)
-        table, _, _ = classes[phi]
+        table, _, _, _ = classes[phi]
         # таблица построена с rho_lo = -h_max; из корня (rho=-H) рекурсия
         # посещает только rho >= -H, где абсолютные глубины h = H + rho >= 0
         # согласованы с данным H (лишние состояния rho < -H недостижимы)
         d0 = table.get((0, n - 1, -H, 1), INF)
         if d0 != INF:
             out.append((D, 2 * (n - 1) - d0))
+    return out
+
+
+# ------------------------- восстановление сетей (теорема 1, разд. 7.1) ----
+
+def _recover_tree(choice, u, v, rho, q):
+    """Развёртка обратных указателей: дерево с d_T(0) = F, D_T = D."""
+    if u == v:
+        return ("leaf", u)
+    k, qL = choice[(u, v, rho, q)]
+    return ("node",
+            _recover_tree(choice, u, k - 1, rho + 1, qL),
+            _recover_tree(choice, k, v, rho + 1, q - qL))
+
+
+def _canonical_rows(n, tree):
+    """Каноническая сеть M_T: ячейки внутренних вершин + обязательные."""
+    rows = [(1 << x) | 1 for x in range(n)]
+
+    def rec(node, lo):
+        if node[0] == "leaf":
+            return lo
+        mid = rec(node[1], lo)
+        hi = rec(node[2], mid + 1)
+        rows[hi] |= 1 << lo
+        return hi
+    rec(tree, 0)
+    return tuple(rows)
+
+
+def real_tail_witnesses(a):
+    """Свидетели для всех строго-хвостовых задержек (произвольный
+    рациональный профиль).
+
+    Полное доказательство (Строгий_хвост_доказательство_и_алгоритмы):
+    теорема 1 (s_=(D) = 2N-2-M(a,D)), предложение 2 (у максимизатора
+    гусеничная нормальная форма) и лемма 4 (каноническая сеть нормального
+    дерева сохраняет задержку).  Поэтому каноническая сеть развёрнутого
+    максимизатора оптимальна; replay здесь -- страж реализации, не
+    источник оптимальности.  Возвращает {D: {"cost", "rows"}}; множество
+    задержек и размеры совпадают с exact_tail_front.
+    """
+    from fronts.cellmap.model import evaluate_rows
+
+    a = _parse(a)
+    n = len(a)
+    drip = ripple_delay(a)
+    dmax = (n - 1) + max(a)
+    out = {}
+    # последовательная обработка классов дробных частей: таблица класса
+    # со значениями и обратными указателями (O(N^3)) держится только в
+    # рамках своего класса и освобождается после восстановления сетей
+    by_phi: dict[Fraction, list[Fraction]] = {}
+    for D in sorted(_candidates(a)):
+        if D > dmax or D <= drip:
+            continue
+        by_phi.setdefault(D - _floor_int(D), []).append(D)
+    for phi, ds in by_phi.items():
+        h_cls = max(_floor_int(D) for D in ds)
+        table, _, _, choice = _critical_table(a, phi, h_cls,
+                                              keep_choices=True)
+        for D in ds:
+            H = _floor_int(D)
+            F = table.get((0, n - 1, -H, 1), INF)
+            if F == INF:
+                continue
+            tree = _recover_tree(choice, 0, n - 1, -H, 1)
+            rows = _canonical_rows(n, tree)
+            cost, outputs, _ = evaluate_rows(list(rows), a)
+            if cost != 2 * (n - 1) - F or max(outputs) != D:
+                raise RuntimeError(
+                    f"canonical tail witness failed replay at D={D}: "
+                    f"cost={cost} (expect {2 * (n - 1) - F}), "
+                    f"delay={max(outputs)} (expect {D})")
+            out[D] = {"cost": cost, "rows": rows}
+        del table, choice
+    # сверка с фронтом значений
+    front = dict(exact_tail_front(a))
+    if set(front) != set(out) \
+            or any(front[D] != out[D]["cost"] for D in out):
+        raise RuntimeError("real_tail_witnesses disagrees with exact_tail_front")
     return out
