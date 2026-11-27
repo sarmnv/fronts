@@ -64,3 +64,19 @@ def test_engineer_mode_uncertified_rational():
           [Fraction(x) for x in em]}
     for d, v in em.items():
         assert cm[d] == v, (d, v, cm[d])
+
+
+def test_engineer_mode_exact_integer():
+    # exact integer quadrant: deficiency band = uncertified exact-Lin
+    # estimates; lattice + tail stay certified
+    a = (2, 1, 0, 0)
+    f = fronts.build_exact_front(a, certify=False)
+    est = [p for p in f.points if p.source == "lin_dp_exact_estimate"]
+    assert est and all(not p.certified for p in est)
+    assert any(p.source == "equality_lattice" and p.certified
+               for p in f.points)
+    g = fronts.build_exact_front(a, certify=True)
+    em = {str(p.D): p.size for p in est}
+    cm = {str(p.D): p.size for p in g.points}
+    for d, v in em.items():
+        assert cm[d] == v, (d, v, cm[d])

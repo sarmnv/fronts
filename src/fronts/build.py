@@ -171,7 +171,8 @@ def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
 
 def build_exact_front(a, use_fallback: bool = True,
                       max_denominator: int = 10 ** 6,
-                      timeout_s: float | None = None) -> Front:
+                      timeout_s: float | None = None,
+                      certify: bool = True) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
     timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
@@ -180,6 +181,13 @@ def build_exact_front(a, use_fallback: bool = True,
     open with its certified bracket: lower = ceil(LP bound) -- the exact
     bound when that stage finished, otherwise the (weaker but sound)
     budget bound -- and upper = incumbent witness when one exists.
+
+    certify=False (engineer mode, integer profiles): exact-Lin values in
+    the deficiency band are accepted as UNCERTIFIED estimates
+    (source="lin_dp_exact_estimate", certified=False) without LP/search;
+    the lattice and the integer-tail DP stay certified (proven).  Unlike
+    the budget case there is no trusted path here: Lin's theorem covers
+    budget optimality only, exact deficiency optimality is open.
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
@@ -213,6 +221,18 @@ def build_exact_front(a, use_fallback: bool = True,
             lin = lin_candidate(p, d, exact=True, max_calls=300_000)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
+            if not certify and lin is not None:
+                cost, outputs, _ = evaluate_rows(list(lin[1]), p)
+                if cost == lin[0] and max(outputs) == d:
+                    # engineer mode: uncertified exact-Lin estimate
+                    points.append(FrontPoint(
+                        D=d, size=lin[0], certified=False,
+                        source="lin_dp_exact_estimate",
+                        status="uncertified_constructor",
+                        witness=tuple(lin[1])))
+                    if carried is None or lin[0] < carried[0]:
+                        carried = (lin[0], lin[1])
+                    continue
         budget_target = carried[0] if carried is not None else None
         rec = certified_point(p, d, upper=upper, budget_target=budget_target,
                               use_fallback=use_fallback,
