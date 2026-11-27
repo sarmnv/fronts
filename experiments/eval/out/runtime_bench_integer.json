@@ -1,0 +1,830 @@
+[
+ {
+  "n": 8,
+  "profile": [
+   "3",
+   "2",
+   "2",
+   "2",
+   "1",
+   "2",
+   "0",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 0.35,
+   "points": 6,
+   "closed": 6,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.02,
+   "points": 6,
+   "closed": 6,
+   "open": 0
+  },
+  "speedup": 17.5
+ },
+ {
+  "n": 8,
+  "profile": [
+   "1",
+   "3",
+   "3",
+   "2",
+   "2",
+   "3",
+   "1",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 0.3,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 30.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "2",
+   "0",
+   "0",
+   "2"
+  ],
+  "gen_only": {
+   "sec": 0.24,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 24.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "3",
+   "0",
+   "3",
+   "1",
+   "3",
+   "2",
+   "0",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 0.22,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.02,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 11.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "2",
+   "0",
+   "2",
+   "0",
+   "3",
+   "2",
+   "0",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 0.26,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 26.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "1",
+   "0",
+   "1",
+   "1",
+   "2",
+   "0",
+   "2",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 0.22,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 22.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "2",
+   "2",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 0.23,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 23.0
+ },
+ {
+  "n": 8,
+  "profile": [
+   "2",
+   "0",
+   "2",
+   "2",
+   "0",
+   "0",
+   "2",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 0.22,
+   "points": 5,
+   "closed": 5,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 5,
+   "closed": 5,
+   "open": 0
+  },
+  "speedup": 22.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "3",
+   "2",
+   "3",
+   "0",
+   "1",
+   "2",
+   "2",
+   "0",
+   "3",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 1.05,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 105.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "1",
+   "3",
+   "3",
+   "3",
+   "1",
+   "1",
+   "2",
+   "1",
+   "0",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 1.25,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.06,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 20.83
+ },
+ {
+  "n": 10,
+  "profile": [
+   "0",
+   "2",
+   "2",
+   "2",
+   "0",
+   "1",
+   "3",
+   "0",
+   "2",
+   "2"
+  ],
+  "gen_only": {
+   "sec": 1.32,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.04,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 33.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "3",
+   "3",
+   "0",
+   "0",
+   "1",
+   "1",
+   "2",
+   "1",
+   "2",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 1.23,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 123.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "3",
+   "3",
+   "3",
+   "1",
+   "3",
+   "3",
+   "0",
+   "3",
+   "1",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 1.06,
+   "points": 6,
+   "closed": 6,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 6,
+   "closed": 6,
+   "open": 0
+  },
+  "speedup": 106.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "3",
+   "2",
+   "1",
+   "2",
+   "0",
+   "3",
+   "0",
+   "2",
+   "1",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 1.16,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 116.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "2",
+   "2",
+   "1",
+   "1",
+   "2",
+   "3",
+   "2",
+   "3",
+   "0",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 1.21,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.01,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 121.0
+ },
+ {
+  "n": 10,
+  "profile": [
+   "0",
+   "1",
+   "1",
+   "3",
+   "3",
+   "3",
+   "1",
+   "3",
+   "3",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 1.22,
+   "points": 7,
+   "closed": 7,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.03,
+   "points": 7,
+   "closed": 7,
+   "open": 0
+  },
+  "speedup": 40.67
+ },
+ {
+  "n": 12,
+  "profile": [
+   "2",
+   "2",
+   "1",
+   "0",
+   "3",
+   "2",
+   "2",
+   "1",
+   "0",
+   "2",
+   "0",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 5.33,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.03,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 177.67
+ },
+ {
+  "n": 12,
+  "profile": [
+   "0",
+   "0",
+   "3",
+   "2",
+   "1",
+   "0",
+   "0",
+   "3",
+   "1",
+   "0",
+   "3",
+   "0"
+  ],
+  "gen_only": {
+   "sec": 4.16,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.1,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 41.6
+ },
+ {
+  "n": 12,
+  "profile": [
+   "3",
+   "0",
+   "0",
+   "1",
+   "2",
+   "2",
+   "2",
+   "2",
+   "3",
+   "3",
+   "0",
+   "2"
+  ],
+  "gen_only": {
+   "sec": 4.36,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.13,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 33.54
+ },
+ {
+  "n": 12,
+  "profile": [
+   "0",
+   "0",
+   "2",
+   "2",
+   "2",
+   "0",
+   "2",
+   "1",
+   "1",
+   "3",
+   "2",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 4.92,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.03,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 164.0
+ },
+ {
+  "n": 12,
+  "profile": [
+   "0",
+   "2",
+   "1",
+   "0",
+   "3",
+   "2",
+   "1",
+   "3",
+   "2",
+   "1",
+   "1",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 5.04,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.16,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 31.5
+ },
+ {
+  "n": 12,
+  "profile": [
+   "2",
+   "0",
+   "3",
+   "3",
+   "3",
+   "1",
+   "1",
+   "1",
+   "2",
+   "3",
+   "2",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 3.29,
+   "points": 8,
+   "closed": 8,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.04,
+   "points": 8,
+   "closed": 8,
+   "open": 0
+  },
+  "speedup": 82.25
+ },
+ {
+  "n": 12,
+  "profile": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "1",
+   "3",
+   "2",
+   "3",
+   "1",
+   "2",
+   "1",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 4.4,
+   "points": 9,
+   "closed": 9,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.11,
+   "points": 9,
+   "closed": 9,
+   "open": 0
+  },
+  "speedup": 40.0
+ },
+ {
+  "n": 12,
+  "profile": [
+   "2",
+   "1",
+   "2",
+   "0",
+   "0",
+   "2",
+   "3",
+   "0",
+   "3",
+   "0",
+   "3",
+   "1"
+  ],
+  "gen_only": {
+   "sec": 3.54,
+   "points": 8,
+   "closed": 8,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.02,
+   "points": 8,
+   "closed": 8,
+   "open": 0
+  },
+  "speedup": 177.0
+ },
+ {
+  "n": 14,
+  "profile": [
+   "1",
+   "0",
+   "2",
+   "0",
+   "2",
+   "2",
+   "3",
+   "2",
+   "1",
+   "1",
+   "2",
+   "2",
+   "3",
+   "2"
+  ],
+  "gen_only": {
+   "sec": 15.47,
+   "points": 11,
+   "closed": 11,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.35,
+   "points": 11,
+   "closed": 11,
+   "open": 0
+  },
+  "speedup": 44.2
+ },
+ {
+  "n": 14,
+  "profile": [
+   "1",
+   "3",
+   "0",
+   "2",
+   "1",
+   "1",
+   "1",
+   "2",
+   "3",
+   "3",
+   "2",
+   "0",
+   "2",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 19.04,
+   "points": 10,
+   "closed": 10,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.05,
+   "points": 10,
+   "closed": 10,
+   "open": 0
+  },
+  "speedup": 380.8
+ },
+ {
+  "n": 14,
+  "profile": [
+   "1",
+   "2",
+   "0",
+   "0",
+   "0",
+   "2",
+   "3",
+   "3",
+   "3",
+   "2",
+   "2",
+   "3",
+   "1",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 15.67,
+   "points": 10,
+   "closed": 10,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.08,
+   "points": 10,
+   "closed": 10,
+   "open": 0
+  },
+  "speedup": 195.88
+ },
+ {
+  "n": 14,
+  "profile": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "1",
+   "1",
+   "3",
+   "0",
+   "3",
+   "1",
+   "2",
+   "1",
+   "3",
+   "3"
+  ],
+  "gen_only": {
+   "sec": 13.93,
+   "points": 10,
+   "closed": 10,
+   "open": 0,
+   "timeouts": 0
+  },
+  "spec_gen": {
+   "sec": 0.05,
+   "points": 10,
+   "closed": 10,
+   "open": 0
+  },
+  "speedup": 278.6
+ }
+]

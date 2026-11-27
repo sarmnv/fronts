@@ -38,6 +38,9 @@ TIMEOUT = 60.0
 SIZES = {8: 8, 10: 8, 12: 8, 14: 4}
 
 
+INTEGER_MODE = False
+
+
 def gen_profiles():
     import random
     rng = random.Random(17)
@@ -45,7 +48,9 @@ def gen_profiles():
         made = 0
         seen = set()
         while made < count:
-            if rng.random() < 0.5:
+            if INTEGER_MODE:
+                vals = [Fraction(0), Fraction(1), Fraction(2), Fraction(3)]
+            elif rng.random() < 0.5:
                 vals = [Fraction(0), Fraction(1, 2), Fraction(1)]
             else:
                 vals = [Fraction(0), Fraction(1, 2), Fraction(1),
@@ -99,6 +104,10 @@ def warmup():
 
 
 def main():
+    global INTEGER_MODE
+    import sys as _sys
+    if "--integer" in _sys.argv:
+        INTEGER_MODE = True
     OUT.mkdir(exist_ok=True)
     warmup()                         # numba JIT outside the timed section
     rows = []
@@ -110,7 +119,9 @@ def main():
         row = {"n": n, "profile": [str(x) for x in p],
                "gen_only": r_gen, "spec_gen": r_spec, "speedup": speedup}
         rows.append(row)
-        (OUT / "runtime_bench.json").write_text(json.dumps(rows, indent=1))
+        fn = OUT / ("runtime_bench_integer.json" if INTEGER_MODE
+                    else "runtime_bench.json")
+        fn.write_text(json.dumps(rows, indent=1))
         print(f"n={n} gen_only={r_gen['sec']:8.1f}s (open {r_gen['open']}, "
               f"to {r_gen.get('timeouts', 0)}) "
               f"spec+gen={r_spec['sec']:8.1f}s (open {r_spec['open']}) "
