@@ -78,8 +78,13 @@ def certified_point_dmin(arrivals, use_fallback=True, max_denominator=10 ** 6):
     below d_min, so every budget-feasible network has delay exactly d_min.
     """
     a = tuple(F(x) for x in arrivals)
-    from fronts.spectrum.critical_dp import Spectrum
-    d_min = Spectrum(a).d_min
+    from fronts.classify import integer_delays
+    fast = integer_delays(a)
+    if fast is not None:
+        d_min = fast[0]
+    else:
+        from fronts.spectrum.critical_dp import Spectrum
+        d_min = Spectrum(a).d_min
     rec = certified_budget_point(a, d_min, use_fallback=use_fallback,
                                  max_denominator=max_denominator)
     if rec.get("cost") is None or rec.get("rows") is None:
@@ -158,5 +163,9 @@ def budget_pareto_front_zone(arrivals, timeout_s=900, retry_timeout_s=1800,
 
 
 def _spectrum(a):
+    from fronts.classify import integer_delays
+    fast = integer_delays(a)
+    if fast is not None:
+        return fast
     from fronts.spectrum.critical_dp import Spectrum
     return Spectrum(a).spectrum

@@ -55,7 +55,9 @@ def budget_pareto_front(arrivals, timeout_s=900, retry_timeout_s=1800,
     a = tuple(F(x) for x in arrivals)
     n = len(a)
     if candidates is None:
-        candidates = Spectrum(a).spectrum
+        from fronts.classify import integer_delays
+        fast = integer_delays(a)
+        candidates = fast if fast is not None else Spectrum(a).spectrum
     candidates = sorted(F(c) for c in candidates)
     M = len(candidates)
     extra = dict(extra or {})

@@ -81,6 +81,20 @@ def witness(a, D):
     return Spectrum(tuple(F(x) for x in a)).witness(F(D))
 
 
+def integer_delays(a) -> list[Fraction] | None:
+    """Fast-path spectrum for INTEGER profiles, None otherwise.
+
+    PROVEN: for integer profiles every achievable delay is an integer
+    and every integer in [d_min, d_max] is achievable.  d_min is the
+    cheap scalar DP, d_max a closed formula -- the cubic-in-N-sets
+    critical DP is skipped entirely.
+    """
+    p = tuple(F(x) for x in a)
+    if not all(x.denominator == 1 for x in p):
+        return None
+    return [F(d) for d in range(int(th.d_min(p)), int(th.d_max(p)) + 1)]
+
+
 def classify(a, method: str = "direct", spec: Spectrum | None = None
              ) -> ZoneMap:
     """Zone markup of the certified spectrum (thresholds + labels).
@@ -92,15 +106,12 @@ def classify(a, method: str = "direct", spec: Spectrum | None = None
     zone = th.equality_zone(p, with_witnesses=False, method=method)
     d_eq, c_max = zone["D_eq"], zone["C_max"]
     f, d_ripple = zone["f"], zone["D_ripple"]
-    if spec is None and all(x.denominator == 1 for x in p):
-        # INTEGER fast path (PROVEN): for integer profiles every
-        # achievable delay is an integer, and every integer in
-        # [d_min, d_max] is achievable -- the spectrum is the full
-        # natural interval.  d_min is the cheap scalar DP, d_max a
-        # closed formula: no Spectrum needed.
-        d0, d1 = int(th.d_min(p)), int(th.d_max(p))
-        delays = [F(d) for d in range(d0, d1 + 1)]
-        residual: list[Fraction] = []
+    if spec is None:
+        fast = integer_delays(p)
+        if fast is not None:
+            delays, residual = fast, []
+        else:
+            _, delays, residual = _spectrum_sets(p)
     else:
         _, delays, residual = _spectrum_sets(p, spec)
     d_min = min(delays) if delays else th.d_min(p)

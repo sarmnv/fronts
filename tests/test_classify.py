@@ -55,3 +55,32 @@ def test_witness_attains_delay():
         rows = fronts.witness(a, d)
         _, outputs, _ = fronts.evaluate_rows(list(rows), a)
         assert max(outputs) == d
+
+
+def test_integer_fast_path_matches_critical_dp():
+    """Integer spectrum = all naturals [d_min, d_max] (PROVEN); the
+    fast path must agree with the full critical DP everywhere."""
+    from fronts.classify import integer_delays
+    from fronts.spectrum.critical_dp import Spectrum
+    from fronts import thresholds as th
+
+    battery = [
+        (0,) * 8,
+        (4,) + (0,) * 11,
+        (3, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 2),
+        (0, 1, 2, 3, 3, 2, 1, 0),
+    ]
+    for a in battery:
+        a = tuple(Fraction(x) for x in a)
+        fast = integer_delays(a)
+        assert fast is not None
+        spec = Spectrum(a)
+        assert fast == spec.spectrum, a
+        assert th.d_min(a) == spec.d_min, a       # scalar DP == critical DP
+        zm_fast = fronts.classify(a)
+        zm_dp = fronts.classify(a, spec=spec)
+        assert zm_fast.delays == zm_dp.delays
+        assert zm_fast.labels == zm_dp.labels
+        assert zm_fast.residual == zm_dp.residual
+    # rational profiles take the DP path
+    assert integer_delays((Fraction(1, 2),) * 8) is None
