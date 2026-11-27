@@ -424,7 +424,8 @@ def build_budget_front(a, use_fallback: bool = True,
                        trust_lin: bool = True,
                        certify: bool = True,
                        allow_oracle: bool = True,
-                       lin_max_calls: int = 3_000_000) -> Front:
+                       lin_max_calls: int = 3_000_000,
+                       with_witnesses: bool = False) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
 
     trust_lin: for INTEGER profiles accept Lin-DP budget values as
@@ -448,6 +449,13 @@ def build_budget_front(a, use_fallback: bool = True,
     size=None, certified=False, source="lin_capped" -- the front stays
     fast and the gap is explicit instead of being silently closed by
     the (slow) oracle.
+
+    with_witnesses=True: attach a replayed network to every point.
+    Deficiency points already carry their Lin network; lattice points
+    get M_j from the one-cell-deletion chain (D_j <= D < D_{j+1}), and
+    the last lattice point (D_ripple) carries the cascade -- the same
+    network witnesses every D >= D_ripple with value N-1.  Costs the
+    chain construction (~the exact-front lattice time).
 
     Points are the candidate delays where the budget function is
     evaluated; between consecutive achievable delays the function is
@@ -513,11 +521,30 @@ def build_budget_front(a, use_fallback: bool = True,
                 and math.isfinite(rec["cost"]):
             if incumbent is None or rec["cost"] < incumbent[0]:
                 incumbent = (rec["cost"], rec["rows"])
+    chain = []
+    if with_witnesses:
+        zone_w = th.equality_zone(p, with_witnesses=True)
+        chain = zone_w["chain"]
+        if len(chain) != len(zm.equality_lattice):
+            raise RuntimeError("witness chain does not cover the lattice")
     for j, d in enumerate(zm.equality_lattice):
+        witness = None
+        if with_witnesses:
+            w = chain[j]
+            if w["cost"] != zm.c_max - j or w["delay"] != d:
+                raise RuntimeError("chain witness disagrees with the "
+                                   "budget lattice point")
+            witness = tuple(w["rows"])
         points.append(FrontPoint(D=d, size=zm.c_max - j, certified=True,
                                  source="equality_lattice",
-                                 status="budget_zone_formula"))
+                                 status="budget_zone_formula",
+                                 witness=witness))
+    info = {"budget_at_or_after_d_ripple": n - 1}
+    if with_witnesses:
+        cascade = chain[-1]
+        if cascade["cost"] != n - 1 or cascade["delay"] != zm.d_ripple:
+            raise RuntimeError("chain terminal is not the cascade")
+        info["witness_at_or_after_d_ripple"] = tuple(cascade["rows"])
     points.sort(key=lambda pt: pt.D)
     return Front(profile=p, kind="budget", points=points,
-                 thresholds=_thresholds_dict(p),
-                 info={"budget_at_or_after_d_ripple": n - 1})
+                 thresholds=_thresholds_dict(p), info=info)

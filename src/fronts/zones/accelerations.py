@@ -762,7 +762,10 @@ def build_equality_suffix(arrivals, start):
     """
     a = _profile(arrivals)
     f = snir_parameters(a)["f"]
-    current = replay_candidate(a, start, source="equality_start")
+    iv = (tuple(int(x) for x in a)
+          if all(x.denominator == 1 for x in a) else None)
+    current = replay_candidate(a, start, source="equality_start",
+                               _integer_values=iv)
     if current["cost"] + current["delay"] != f:
         raise ValueError("Equality closure requires a zero-defect start")
     chain = [current]
@@ -776,13 +779,14 @@ def build_equality_suffix(arrivals, start):
                 candidate = replay_candidate(
                     a, {"rows": tuple(rows)},
                     source="equality_one_cell_deletion",
-                    include_cells=False, raw=True)
+                    include_cells=False, raw=True, _integer_values=iv)
             except ValueError:
                 continue
             if candidate["cost"] + candidate["delay"] == f:
                 next_witness = replay_candidate(
                     a, {"rows": candidate["rows"]},
-                    source="equality_one_cell_deletion")
+                    source="equality_one_cell_deletion",
+                    _integer_values=iv)
                 break
         if next_witness is None:
             raise RuntimeError(
