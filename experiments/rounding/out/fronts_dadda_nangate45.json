@@ -1,0 +1,292 @@
+{
+ "profile": [
+  "5/8",
+  "5/8",
+  "5/4",
+  "9/4",
+  "9/4",
+  "9/4",
+  "9/4",
+  "5/8"
+ ],
+ "variants": {
+  "original": [
+   "5/8",
+   "5/8",
+   "5/4",
+   "9/4",
+   "9/4",
+   "9/4",
+   "9/4",
+   "5/8"
+  ],
+  "ceil": [
+   "1",
+   "1",
+   "2",
+   "3",
+   "3",
+   "3",
+   "3",
+   "1"
+  ],
+  "floor": [
+   "0",
+   "0",
+   "1",
+   "2",
+   "2",
+   "2",
+   "2",
+   "0"
+  ],
+  "nearest": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "2",
+   "2",
+   "2",
+   "1"
+  ]
+ },
+ "fronts": {
+  "original": {
+   "thresholds": {
+    "d_min": "21/4",
+    "d_eq": "45/8",
+    "d_ripple": "61/8",
+    "d_max": "37/4",
+    "c_max": 9,
+    "f": "117/8"
+   },
+   "complete": true,
+   "points": [
+    {
+     "D": "21/4",
+     "size": 10,
+     "certified": true,
+     "source": "fallback",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "45/8",
+     "size": 9,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "25/4",
+     "size": 9,
+     "certified": true,
+     "source": "fallback",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "53/8",
+     "size": 8,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "29/4",
+     "size": 8,
+     "certified": true,
+     "source": "fallback",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "61/8",
+     "size": 7,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "33/4",
+     "size": 8,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "37/4",
+     "size": 9,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    }
+   ]
+  },
+  "ceil": {
+   "thresholds": {
+    "d_min": "6",
+    "d_eq": "6",
+    "d_ripple": "8",
+    "d_max": "10",
+    "c_max": 9,
+    "f": "15"
+   },
+   "complete": true,
+   "points": [
+    {
+     "D": "6",
+     "size": 9,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "7",
+     "size": 8,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "8",
+     "size": 7,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "9",
+     "size": 8,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "10",
+     "size": 9,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    }
+   ]
+  },
+  "floor": {
+   "thresholds": {
+    "d_min": "5",
+    "d_eq": "5",
+    "d_ripple": "7",
+    "d_max": "9",
+    "c_max": 9,
+    "f": "14"
+   },
+   "complete": true,
+   "points": [
+    {
+     "D": "5",
+     "size": 9,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "6",
+     "size": 8,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "7",
+     "size": 7,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "8",
+     "size": 8,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "9",
+     "size": 9,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    }
+   ]
+  },
+  "nearest": {
+   "thresholds": {
+    "d_min": "5",
+    "d_eq": "5",
+    "d_ripple": "8",
+    "d_max": "9",
+    "c_max": 10,
+    "f": "15"
+   },
+   "complete": true,
+   "points": [
+    {
+     "D": "5",
+     "size": 10,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "6",
+     "size": 9,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "7",
+     "size": 8,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "8",
+     "size": 7,
+     "certified": true,
+     "source": "equality_lattice",
+     "lower": null,
+     "upper": null
+    },
+    {
+     "D": "9",
+     "size": 9,
+     "certified": true,
+     "source": "tail_dp",
+     "lower": null,
+     "upper": null
+    }
+   ]
+  }
+ }
+}
