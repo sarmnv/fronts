@@ -1,0 +1,30 @@
+[
+ {
+  "n": 4,
+  "samples": 40,
+  "U_checked": 50,
+  "failures": 0,
+  "sec": 0.0
+ },
+ {
+  "n": 5,
+  "samples": 40,
+  "U_checked": 280,
+  "failures": 0,
+  "sec": 0.1
+ },
+ {
+  "n": 6,
+  "samples": 40,
+  "U_checked": 1653,
+  "failures": 3,
+  "sec": 1.6
+ },
+ {
+  "n": 7,
+  "samples": 40,
+  "U_checked": 24348,
+  "failures": 3,
+  "sec": 62.7
+ }
+]

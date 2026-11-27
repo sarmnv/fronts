@@ -1,0 +1,29 @@
+[
+ {
+  "n": 6,
+  "mode": "sample",
+  "profiles": 60,
+  "networks_per_profile": 471,
+  "mismatches": 0,
+  "targeted_DR_rows": 11179,
+  "sec": 0.8
+ },
+ {
+  "n": 7,
+  "mode": "sample",
+  "profiles": 60,
+  "networks_per_profile": 9296,
+  "mismatches": 0,
+  "targeted_DR_rows": 316670,
+  "sec": 19.5
+ },
+ {
+  "n": 8,
+  "mode": "sample",
+  "profiles": 60,
+  "networks_per_profile": 332632,
+  "mismatches": 0,
+  "targeted_DR_rows": 13517306,
+  "sec": 860.3
+ }
+]

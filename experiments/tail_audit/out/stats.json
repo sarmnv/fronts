@@ -1,0 +1,11 @@
+[
+ {
+  "n": 4,
+  "mode": "exhaustive",
+  "profiles": 256,
+  "networks_per_profile": 7,
+  "mismatches": 0,
+  "targeted_DR_rows": 108,
+  "sec": 0.0
+ }
+]
