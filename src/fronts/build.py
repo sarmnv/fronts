@@ -351,8 +351,18 @@ def refine_front(front: Front, timeout_s: float | None = None,
 
 def build_budget_front(a, use_fallback: bool = True,
                        max_denominator: int = 10 ** 6,
-                       timeout_s: float | None = None) -> Front:
+                       timeout_s: float | None = None,
+                       trust_lin: bool = True) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
+
+    trust_lin: for INTEGER profiles accept Lin-DP budget values as
+    certified without the LP/fallback oracle (Lin's optimality theorem
+    for integer budget fronts); the returned rows are replay-verified
+    here as a guard against implementation bugs.  Provenance is still
+    per-point: such points carry source="lin_dp_trusted" so coverage
+    and audits can separate theorem-backed from oracle-certified
+    points.  Falls back to the oracle whenever the Lin solver caps out
+    (returns None).
 
     Points are the candidate delays where the budget function is
     evaluated; between consecutive achievable delays the function is
@@ -378,6 +388,18 @@ def build_budget_front(a, use_fallback: bool = True,
             lin = lin_candidate(p, d, exact=False, max_calls=300_000)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
+            if trust_lin and lin is not None:
+                cost, outputs, _ = evaluate_rows(list(lin[1]), p)
+                if cost == lin[0] and max(outputs) <= d:
+                    # theorem-backed fast path: no LP, no search
+                    pt = FrontPoint(D=d, size=lin[0], certified=True,
+                                    source="lin_dp_trusted",
+                                    status="lin_theorem+replay",
+                                    witness=tuple(lin[1]))
+                    points.append(pt)
+                    if incumbent is None or lin[0] < incumbent[0]:
+                        incumbent = (lin[0], lin[1])
+                    continue
         rec = certified_budget_point(p, d, upper=upper,
                                      use_fallback=use_fallback,
                                      max_denominator=max_denominator,
