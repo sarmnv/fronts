@@ -1,0 +1,1152 @@
+[
+ {
+  "file": "db/budget/n05/5b400ccbfda79669.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 4,
+  "lin": 4,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n06/b9bf59870225726d.json",
+  "kind": "budget",
+  "D": "3",
+  "size": 7,
+  "lin": 7,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n06/b9bf59870225726d.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 6,
+  "lin": 6,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n06/b9bf59870225726d.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 5,
+  "lin": 5,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n07/89531af90070fa8c.json",
+  "kind": "budget",
+  "D": "3",
+  "size": 9,
+  "lin": 9,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n07/89531af90070fa8c.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 8,
+  "lin": 8,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n07/89531af90070fa8c.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 7,
+  "lin": 7,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n07/89531af90070fa8c.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 6,
+  "lin": 6,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n08/d00e71bd6d9b4196.json",
+  "kind": "budget",
+  "D": "3",
+  "size": 12,
+  "lin": 12,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n08/d00e71bd6d9b4196.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 10,
+  "lin": 10,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n08/d00e71bd6d9b4196.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 9,
+  "lin": 9,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n08/d00e71bd6d9b4196.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 8,
+  "lin": 8,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n08/d00e71bd6d9b4196.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 7,
+  "lin": 7,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n09/c148dd7c05907262.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 12,
+  "lin": 12,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/budget/n09/c148dd7c05907262.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 11,
+  "lin": 11,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n09/c148dd7c05907262.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 10,
+  "lin": 10,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n09/c148dd7c05907262.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 9,
+  "lin": 9,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/budget/n09/c148dd7c05907262.json",
+  "kind": "budget",
+  "D": "8",
+  "size": 8,
+  "lin": 8,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 14,
+  "lin": 14,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 13,
+  "lin": 13,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 12,
+  "lin": 12,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 11,
+  "lin": 11,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "8",
+  "size": 10,
+  "lin": 10,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.005
+ },
+ {
+  "file": "db/budget/n10/adb93df47042f923.json",
+  "kind": "budget",
+  "D": "9",
+  "size": 9,
+  "lin": 9,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.007
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 16,
+  "lin": 16,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 15,
+  "lin": 15,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 14,
+  "lin": 14,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 13,
+  "lin": 13,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.004
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "8",
+  "size": 12,
+  "lin": 12,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.007
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "9",
+  "size": 11,
+  "lin": 11,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.021
+ },
+ {
+  "file": "db/budget/n11/9e5e9adb76145b20.json",
+  "kind": "budget",
+  "D": "10",
+  "size": 10,
+  "lin": 10,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.016
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 18,
+  "lin": 18,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 17,
+  "lin": 17,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 16,
+  "lin": 16,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 15,
+  "lin": 15,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.006
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "8",
+  "size": 14,
+  "lin": 14,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.011
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "9",
+  "size": 13,
+  "lin": 13,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.017
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "10",
+  "size": 12,
+  "lin": 12,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.027
+ },
+ {
+  "file": "db/budget/n12/c73e52402f76dc28.json",
+  "kind": "budget",
+  "D": "11",
+  "size": 11,
+  "lin": 11,
+  "slack": "7",
+  "status": "ok",
+  "sec": 0.036
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "4",
+  "size": 24,
+  "lin": 24,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "5",
+  "size": 21,
+  "lin": 21,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "6",
+  "size": 20,
+  "lin": 20,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.004
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "7",
+  "size": 19,
+  "lin": 19,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.009
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "8",
+  "size": 18,
+  "lin": 18,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.017
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "9",
+  "size": 17,
+  "lin": 17,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.032
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "10",
+  "size": 16,
+  "lin": 16,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.057
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "11",
+  "size": 15,
+  "lin": 15,
+  "slack": "7",
+  "status": "ok",
+  "sec": 0.094
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "12",
+  "size": 14,
+  "lin": 14,
+  "slack": "8",
+  "status": "ok",
+  "sec": 0.143
+ },
+ {
+  "file": "db/budget/n14/d13acc7f2a072fcb.json",
+  "kind": "budget",
+  "D": "13",
+  "size": 13,
+  "lin": 13,
+  "slack": "9",
+  "status": "ok",
+  "sec": 0.199
+ },
+ {
+  "file": "db/exact/n05/6be3afcbe5ba15e6.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 4,
+  "lin": 4,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n05/6be3afcbe5ba15e6.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 5,
+  "lin": 4,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n05/6be3afcbe5ba15e6.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 6,
+  "lin": 4,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n05/6be3afcbe5ba15e6.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 7,
+  "lin": 4,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n06/d506720ff91391cd.json",
+  "kind": "exact",
+  "D": "3",
+  "size": 7,
+  "lin": 7,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n06/d506720ff91391cd.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 6,
+  "lin": 6,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n06/d506720ff91391cd.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 5,
+  "lin": 5,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n07/e753cc7923e756de.json",
+  "kind": "exact",
+  "D": "3",
+  "size": 9,
+  "lin": 9,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n07/e753cc7923e756de.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 8,
+  "lin": 8,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n07/e753cc7923e756de.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 7,
+  "lin": 7,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n07/e753cc7923e756de.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 6,
+  "lin": 6,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n08/72ea62fa134f3a84.json",
+  "kind": "exact",
+  "D": "3",
+  "size": 12,
+  "lin": 12,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n08/72ea62fa134f3a84.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 10,
+  "lin": 10,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n08/72ea62fa134f3a84.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 9,
+  "lin": 9,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n08/72ea62fa134f3a84.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 8,
+  "lin": 8,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n08/72ea62fa134f3a84.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 7,
+  "lin": 7,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n09/7357fc7a99d3baa3.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 12,
+  "lin": 12,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.0
+ },
+ {
+  "file": "db/exact/n09/7357fc7a99d3baa3.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 11,
+  "lin": 11,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n09/7357fc7a99d3baa3.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 10,
+  "lin": 10,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n09/7357fc7a99d3baa3.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 9,
+  "lin": 9,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n09/7357fc7a99d3baa3.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 8,
+  "lin": 8,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 14,
+  "lin": 14,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 13,
+  "lin": 13,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 12,
+  "lin": 12,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 11,
+  "lin": 11,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 10,
+  "lin": 10,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.005
+ },
+ {
+  "file": "db/exact/n10/03120b4aa2e8d79a.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 9,
+  "lin": 9,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.006
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 16,
+  "lin": 16,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 15,
+  "lin": 15,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 14,
+  "lin": 14,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 13,
+  "lin": 13,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.004
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 12,
+  "lin": 12,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.007
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 11,
+  "lin": 11,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.011
+ },
+ {
+  "file": "db/exact/n11/5a59f2dcf8124821.json",
+  "kind": "exact",
+  "D": "10",
+  "size": 10,
+  "lin": 10,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.016
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 18,
+  "lin": 18,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 17,
+  "lin": 17,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 16,
+  "lin": 16,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.003
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 15,
+  "lin": 15,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.006
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 14,
+  "lin": 14,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.01
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 13,
+  "lin": 13,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.018
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "10",
+  "size": 12,
+  "lin": 12,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.027
+ },
+ {
+  "file": "db/exact/n12/00aa2f8f6c664fe2.json",
+  "kind": "exact",
+  "D": "11",
+  "size": 11,
+  "lin": 11,
+  "slack": "7",
+  "status": "ok",
+  "sec": 0.036
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "4",
+  "size": 24,
+  "lin": 24,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.001
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "5",
+  "size": 21,
+  "lin": 21,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "6",
+  "size": 20,
+  "lin": 20,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.004
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 19,
+  "lin": 19,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.009
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 18,
+  "lin": 18,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.017
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 17,
+  "lin": 17,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.032
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "10",
+  "size": 16,
+  "lin": 16,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.055
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "11",
+  "size": 15,
+  "lin": 15,
+  "slack": "7",
+  "status": "ok",
+  "sec": 0.101
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "12",
+  "size": 14,
+  "lin": 14,
+  "slack": "8",
+  "status": "ok",
+  "sec": 0.14
+ },
+ {
+  "file": "db/exact/n14/d0d743c52ac43f0b.json",
+  "kind": "exact",
+  "D": "13",
+  "size": 13,
+  "lin": 13,
+  "slack": "9",
+  "status": "ok",
+  "sec": 0.182
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "7",
+  "size": 28,
+  "lin": 28,
+  "slack": "0",
+  "status": "ok",
+  "sec": 0.002
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "8",
+  "size": 22,
+  "lin": 22,
+  "slack": "1",
+  "status": "ok",
+  "sec": 0.005
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "9",
+  "size": 21,
+  "lin": 21,
+  "slack": "2",
+  "status": "ok",
+  "sec": 0.013
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "10",
+  "size": 20,
+  "lin": 20,
+  "slack": "3",
+  "status": "ok",
+  "sec": 0.028
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "11",
+  "size": 19,
+  "lin": 19,
+  "slack": "4",
+  "status": "ok",
+  "sec": 0.053
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "12",
+  "size": 18,
+  "lin": 18,
+  "slack": "5",
+  "status": "ok",
+  "sec": 0.1
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "13",
+  "size": 17,
+  "lin": 17,
+  "slack": "6",
+  "status": "ok",
+  "sec": 0.198
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "14",
+  "size": 16,
+  "lin": 16,
+  "slack": "7",
+  "status": "ok",
+  "sec": 0.345
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "15",
+  "size": 15,
+  "lin": 15,
+  "slack": "8",
+  "status": "ok",
+  "sec": 0.606
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "16",
+  "size": 16,
+  "lin": 15,
+  "slack": "9",
+  "status": "ok",
+  "sec": 1.05
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "17",
+  "size": 17,
+  "lin": null,
+  "slack": "10",
+  "status": "cap",
+  "sec": 1.554
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "18",
+  "size": 19,
+  "lin": null,
+  "slack": "11",
+  "status": "cap",
+  "sec": 1.645
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "19",
+  "size": 20,
+  "lin": null,
+  "slack": "12",
+  "status": "cap",
+  "sec": 1.556
+ },
+ {
+  "file": "db/exact/n16/2982221ebe9cb85a.json",
+  "kind": "exact",
+  "D": "20",
+  "size": 23,
+  "lin": null,
+  "slack": "13",
+  "status": "cap",
+  "sec": 1.516
+ }
+]

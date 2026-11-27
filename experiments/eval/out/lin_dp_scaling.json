@@ -1,0 +1,92 @@
+[
+ {
+  "n": 16,
+  "slack": 0,
+  "lin_status": "ok",
+  "lin_sec": 0.001,
+  "lin": 31,
+  "oracle_sec": 60.0,
+  "oracle": Infinity,
+  "oracle_status": "timeout"
+ },
+ {
+  "n": 16,
+  "slack": 2,
+  "lin_status": "ok",
+  "lin_sec": 0.008,
+  "lin": 24,
+  "oracle_sec": 19.72,
+  "oracle": 24,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 16,
+  "slack": 4,
+  "lin_status": "ok",
+  "lin_sec": 0.052,
+  "lin": 22,
+  "oracle_sec": 5.61,
+  "oracle": 22,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 16,
+  "slack": 6,
+  "lin_status": "ok",
+  "lin_sec": 0.094,
+  "lin": 20,
+  "oracle_sec": 1.87,
+  "oracle": 20,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 16,
+  "slack": 8,
+  "lin_status": "ok",
+  "lin_sec": 0.293,
+  "lin": 18,
+  "oracle_sec": 1.94,
+  "oracle": 18,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 16,
+  "slack": 10,
+  "lin_status": "ok",
+  "lin_sec": 0.721,
+  "lin": 16,
+  "oracle_sec": 1.91,
+  "oracle": 16,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 16,
+  "slack": 12,
+  "lin_status": "ok",
+  "lin_sec": 0.925,
+  "lin": 15,
+  "oracle_sec": 1.73,
+  "oracle": 15,
+  "oracle_status": "budget_fallback"
+ },
+ {
+  "n": 20,
+  "slack": 0,
+  "lin_status": "ok",
+  "lin_sec": 0.005,
+  "lin": 33,
+  "oracle_sec": 60.0,
+  "oracle": Infinity,
+  "oracle_status": "timeout"
+ },
+ {
+  "n": 20,
+  "slack": 2,
+  "lin_status": "ok",
+  "lin_sec": 0.023,
+  "lin": 31,
+  "oracle_sec": 60.0,
+  "oracle": 31,
+  "oracle_status": "timeout"
+ }
+]
