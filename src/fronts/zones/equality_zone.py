@@ -43,7 +43,7 @@ class EqualityZoneAutomaton:
         self._build_memo = {}
         self.membership_calls = 0
         self.branch_checks = 0
-        self.attachment_replays = 0
+        self.attachment_candidates = 0
 
         # Prefix minima G(0,m-1) share one interval DP table.  Computing the
         # table once removes repeated O(m^3) minimum_delay calls in the guards.
@@ -304,26 +304,51 @@ class EqualityZoneAutomaton:
         return levels[m - 1][ys[-1]] <= d - floors[-1]
 
     def _attachments(self, residual, m: int, t: int):
-        """Enumerate last rows of the prescribed size and semantically filter."""
+        """Enumerate last rows; O(t) analytic prefilter per candidate.
+
+        The residual prefix is replayed ONCE for its levels table; each
+        candidate row is then validated (companion bits) and leveled by
+        an exact mirror of evaluate_rows in O(t) dict/bit operations,
+        instead of a full O(m x cost) replay per candidate.  Survivors
+        are yielded WITHOUT levels, so iter_build's matches() still runs
+        the independent semantic replay -- the guard chain is unchanged.
+        """
+        from fronts.cellmap.model import valid_row
+
         base_rows = residual["rows"]
         integer_values = (None if self._integer_values is None
                           else self._integer_values[:m])
+        # one replay per residual: levels table of the prefix network
+        rep = c.replay_candidate(
+            self.a[:m - 1], {"rows": base_rows},
+            source="equality_residual_levels",
+            include_levels=True, raw=True,
+            _integer_values=(None if integer_values is None
+                             else integer_values[:m - 1]))
+        levels = rep["levels"]
+        base_outputs = rep["outputs"]
+        base_cost = rep["cost"]
+        a = self.a
         last = m - 1
+        top = a[last]
         for ys in combinations(range(1, last), t):
             row = (1 << last) | 1
             for y in ys:
                 row |= 1 << y
-            rows = base_rows + (row,)
-            self.attachment_replays += 1
-            try:
-                candidate = c.replay_candidate(
-                    self.a[:m], {"rows": rows},
-                    source="equality_row_attachment",
-                    include_cells=False, include_levels=True, raw=True,
-                    _integer_values=integer_values)
-            except ValueError:
+            self.attachment_candidates += 1
+            if not valid_row(base_rows, last, row):
                 continue
-            yield candidate
+            sources = (0,) + ys + (last,)
+            cur = {last: top}
+            for k in range(len(sources) - 2, -1, -1):
+                y, ell = sources[k], sources[k + 1]
+                cur[y] = 1 + max(cur[ell], levels[ell - 1][y])
+            new_out = cur[0]
+            cost = base_cost + row.bit_count() - 1
+            outputs = base_outputs + [new_out]
+            yield {"cost": cost, "size": cost, "rows": base_rows + (row,),
+                   "cells": None, "outputs": outputs,
+                   "delay": max(outputs), "source": "equality_row_attachment"}
 
     def iter_build(self, m: int, state, d):
         """Enumerate recovered witnesses with finite residual backtracking.
@@ -391,7 +416,7 @@ class EqualityZoneAutomaton:
             "memoized_states": len(self._memo),
             "true_states": sum(self._memo.values()),
             "branch_checks": self.branch_checks,
-            "attachment_replays": self.attachment_replays,
+            "attachment_candidates": self.attachment_candidates,
             "memoized_build_results": len(self._build_memo),
             "algorithm": "direct_memoized_spectral_recursion",
             "polynomial_worst_case_claimed": False,
