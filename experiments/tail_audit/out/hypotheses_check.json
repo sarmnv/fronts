@@ -1,0 +1,469 @@
+{
+ "plus2_fail": [],
+ "lower_fail": [],
+ "root_dW_eq_m": 4564,
+ "root_dW_ne_m": [],
+ "nonroot": [
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 2,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 2,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 2,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "0",
+    "1/2",
+    "1/2",
+    "2",
+    "1/2",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 3,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/2",
+    "1/2",
+    "1",
+    "0",
+    "1/4",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "1/2",
+   "dU0": 1,
+   "m_old_Dm1": 4,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "1/4",
+    "0",
+    "1",
+    "1/4",
+    "2",
+    "5"
+   ],
+   "D": "7",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 1,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  },
+  {
+   "profile": [
+    "1/4",
+    "0",
+    "1/4",
+    "0",
+    "1",
+    "2",
+    "2",
+    "5"
+   ],
+   "D": "8",
+   "margin": "3/4",
+   "dU0": 2,
+   "m_old_Dm1": 3,
+   "root_witness_gain1": true,
+   "root_witness_gain2": true
+  }
+ ],
+ "n_root": 4564,
+ "n_nonroot": 19,
+ "domain": {
+  "hold": 90,
+  "fail_below": 502,
+  "fail_at_above": 0,
+  "lower_hold": 90,
+  "lower_fail": 342,
+  "lower_na": 160
+ },
+ "fails_below_examples": [
+  {
+   "profile": [
+    "1/2",
+    "1/4",
+    "1",
+    "1/2",
+    "0",
+    "1"
+   ],
+   "D": "5",
+   "m_new": 4,
+   "m_old": 3,
+   "margin": "-1/2"
+  },
+  {
+   "profile": [
+    "1/2",
+    "1/4",
+    "1",
+    "1/2",
+    "0",
+    "1"
+   ],
+   "D": "9/2",
+   "m_new": 4,
+   "m_old": 4,
+   "margin": "-1"
+  },
+  {
+   "profile": [
+    "1/2",
+    "1/4",
+    "1",
+    "1/2",
+    "0",
+    "1"
+   ],
+   "D": "4",
+   "m_new": 3,
+   "m_old": 3,
+   "margin": "-3/2"
+  },
+  {
+   "profile": [
+    "1/2",
+    "1/4",
+    "1",
+    "1/2",
+    "0",
+    "1"
+   ],
+   "D": "7/2",
+   "m_new": 3,
+   "m_old": 3,
+   "margin": "-2"
+  },
+  {
+   "profile": [
+    "1",
+    "2",
+    "0",
+    "2",
+    "1",
+    "2",
+    "1/2",
+    "2"
+   ],
+   "D": "8",
+   "m_new": 6,
+   "m_old": 6,
+   "margin": "-1"
+  },
+  {
+   "profile": [
+    "1",
+    "2",
+    "0",
+    "2",
+    "1",
+    "2",
+    "1/2",
+    "2"
+   ],
+   "D": "7",
+   "m_new": 5,
+   "m_old": 5,
+   "margin": "-2"
+  },
+  {
+   "profile": [
+    "1",
+    "2",
+    "0",
+    "2",
+    "1",
+    "2",
+    "1/2",
+    "2"
+   ],
+   "D": "6",
+   "m_new": 4,
+   "m_old": 4,
+   "margin": "-3"
+  },
+  {
+   "profile": [
+    "1",
+    "2",
+    "0",
+    "2",
+    "1",
+    "2",
+    "1/2",
+    "2"
+   ],
+   "D": "5",
+   "m_new": 3,
+   "m_old": 3,
+   "margin": "-4"
+  }
+ ]
+}
