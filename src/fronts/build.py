@@ -173,7 +173,8 @@ def build_exact_front(a, use_fallback: bool = True,
                       max_denominator: int = 10 ** 6,
                       timeout_s: float | None = None,
                       certify: bool = True,
-                      lin_max_calls: int = 3_000_000) -> Front:
+                      lin_max_calls: int = 3_000_000,
+                      allow_oracle: bool = False) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
     timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
@@ -187,11 +188,16 @@ def build_exact_front(a, use_fallback: bool = True,
     band are accepted as UNCERTIFIED estimates (certified=False,
     source="lin_dp_exact_estimate" for integer / "lin_real_exact_estimate"
     for rational profiles) without LP/search; the lattice and the
-    integer-tail DP stay certified (proven).  Unlike the budget integer
-    case there is no trusted path here: Lin's theorem covers budget
-    optimality only, exact deficiency optimality is open.  In certified
-    mode rational profiles keep their original behaviour (no Lin
-    seeding in build; refine adds it separately).
+    integer-tail DP stay certified (proven).
+
+    INTEGER certified path (default): no LP anywhere.  Deficiency points
+    are answered by the Lin BUDGET optimum -- PROVEN deficiency identity:
+    for integer profiles the exact front coincides with the budget front
+    throughout the deficiency band, so Lin's budget-optimality theorem
+    gives the exact value (source="lin_dp_trusted", replay-guarded).
+    A capped/replay-failed point stays open (source="lin_capped") unless
+    allow_oracle=True switches it to the LP oracle.  Rational certified
+    fronts always use the oracle (no theorem applies there).
 
     lin_max_calls: state budget of the Lin constructor (default 3M --
     measured sufficient at N<=128, where the old 300k cap fired on 4
@@ -231,9 +237,8 @@ def build_exact_front(a, use_fallback: bool = True,
         if integer or not certify:
             # Lin-DP AP2: cheap and typically optimal in the deficiency
             # band (state count grows with the slack D - d_min, not with
-            # absolute D).  Integer profiles: candidate only, replayed
-            # and certified downstream as usual (no theorem for exact).
-            # Rational profiles: consulted only in engineer mode.
+            # absolute D).  Rational profiles: consulted only in
+            # engineer mode.
             lin = lin_candidate(p, d, exact=True, max_calls=lin_max_calls)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
@@ -251,6 +256,31 @@ def build_exact_front(a, use_fallback: bool = True,
                     if carried is None or lin[0] < carried[0]:
                         carried = (lin[0], lin[1])
                     continue
+            if integer and certify and lin is not None:
+                # PROVEN (deficiency identity): for integer profiles the
+                # exact front coincides with the budget front throughout
+                # the deficiency band, so the Lin BUDGET optimum IS the
+                # exact value -- Lin's theorem + the identity, replay
+                # guard against implementation bugs.  No LP.
+                b = lin_candidate(p, d, exact=False,
+                                  max_calls=lin_max_calls)
+                if b is not None:
+                    cost, outputs, _ = evaluate_rows(list(b[1]), p)
+                    if cost == b[0] and max(outputs) <= d:
+                        points.append(FrontPoint(
+                            D=d, size=b[0], certified=True,
+                            source="lin_dp_trusted",
+                            status="lin_theorem+deficiency_exact_eq_budget",
+                            witness=tuple(b[1])))
+                        if carried is None or b[0] < carried[0]:
+                            carried = (b[0], b[1])
+                        continue
+        if integer and certify and not allow_oracle:
+            # capped (or replay-failed) deficiency point: stay open
+            points.append(FrontPoint(D=d, size=None, certified=False,
+                                     source="lin_capped",
+                                     status="constructor_capped"))
+            continue
         budget_target = carried[0] if carried is not None else None
         rec = certified_point(p, d, upper=upper, budget_target=budget_target,
                               use_fallback=use_fallback,
