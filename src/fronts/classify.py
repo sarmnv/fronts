@@ -52,10 +52,30 @@ class ZoneMap:
 
 
 def _spectrum_sets(a, spec: Spectrum | None = None
-                   ) -> tuple[Spectrum, list[Fraction], list[Fraction]]:
-    """(spec, C_last sorted, residual = C_crit \\ C_last sorted)."""
+                   ) -> tuple[object, list[Fraction], list[Fraction]]:
+    """(spec, C_last sorted, residual = C_crit \\ C_last sorted).
+
+    Default spec: the bitset word-RAM DP (spectrum.bitset_dp) -- 60x
+    faster than the critical-spectrum implementation at N=64 with the
+    same sets.  Semantics note: the returned object's ``.spectrum`` is
+    C_last (full-width prefix levels); the outer bracket C_crit is
+    returned separately and also attached as ``.crit_spectrum``.
+    """
     if spec is None:
-        spec = Spectrum(a)
+        from .spectrum.bitset_dp import BitsetSpectrum
+        spec = BitsetSpectrum(a, keep_prefixes=True)
+        n = spec.n
+        c_last = sorted(spec._levels(spec.table[(0, n - 1)]))
+        crit = set()
+        for y in range(n):
+            crit |= spec._levels(spec.table[(0, y)])
+        # mirror the critical Spectrum semantics: the outer bracket
+        # excludes levels below d_min (they are not claimed achievable)
+        crit = sorted(d for d in crit if d >= spec.d_min)
+        spec.crit_spectrum = crit
+        c_last_set = set(c_last)
+        residual = [d for d in crit if d not in c_last_set]
+        return spec, c_last, residual
     n = spec.n
     c_last = sorted({d for v in range(n) for d in spec.C[v][0][n - 1]})
     c_last_set = set(c_last)

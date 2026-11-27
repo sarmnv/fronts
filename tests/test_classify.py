@@ -84,3 +84,25 @@ def test_integer_fast_path_matches_critical_dp():
         assert zm_fast.residual == zm_dp.residual
     # rational profiles take the DP path
     assert integer_delays((Fraction(1, 2),) * 8) is None
+
+
+def test_bitset_spectrum_matches_critical_dp():
+    """classify's default spectrum path (bitset word-RAM DP) must agree
+    with the critical-spectrum implementation on sets and residuals."""
+    from fronts.classify import _spectrum_sets
+    from fronts.spectrum.critical_dp import Spectrum
+
+    battery = [
+        [0, Fraction(1, 2), 1, Fraction(3, 2), 2],
+        [0, 0, Fraction(1, 2), 2, 1, 0, 3, Fraction(3, 2)],
+        [Fraction(1, 3), Fraction(2, 3), Fraction(1, 3), 0, 1],
+        [0, Fraction(1, 2)] * 6,
+        [3, 1, Fraction(1, 2), 0, 2, Fraction(5, 2), 1, 0],
+    ]
+    for a in battery:
+        a = tuple(Fraction(x) for x in a)
+        bs, delays_b, res_b = _spectrum_sets(a)
+        sp, delays_s, res_s = _spectrum_sets(a, spec=Spectrum(a))
+        assert delays_b == delays_s, a
+        assert res_b == res_s, a
+        assert bs.crit_spectrum == sp.spectrum, a
