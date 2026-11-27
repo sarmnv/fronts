@@ -68,23 +68,30 @@ def cell_lp(a, delays, exact):
 
 
 def cell_lin(a, delays, integer):
-    """Lin row: budget and exact sub-values; guarantee depends on the case."""
+    """Lin row. Lin-DP is a GENERAL solver (queriable at any D); the
+    pipeline only spends it in the deficiency band because the zone
+    algorithms answer elsewhere cheaper.  Here it is measured in every
+    zone: budget value, exact value, and whether the call capped out.
+    Guarantee: integer budget is optimal by Lin's theorem (replay-guarded),
+    integer exact and everything real is an uncertified estimate."""
     if not delays:
         return "0"
-    nb = ne = 0
+    nb = ne = cap = 0
     t0 = time.monotonic()
     for d in delays:
         b = lin_candidate(a, d, exact=False, max_calls=300_000)
-        if b is not None:
+        if b is None:
+            cap += 1
+        else:
             nb += 1
         e = lin_candidate(a, d, exact=True, max_calls=300_000)
         if e is not None:
             ne += 1
     dt = time.monotonic() - t0
+    c = f" cap={cap}" if cap else ""
     if integer:
-        # budget: optimal by Lin's theorem (replay-guarded); exact: candidate
-        return f"{nb}/{len(delays)} budget ok, {ne}/{len(delays)} exact~ {dt:.2f}s"
-    return f"{nb}/{len(delays)} budget~, {ne}/{len(delays)} exact~ {dt:.2f}s"
+        return f"{nb}/{len(delays)} budget ok, {ne}/{len(delays)} exact~ {dt:.2f}s{c}"
+    return f"{nb}/{len(delays)} budget~, {ne}/{len(delays)} exact~ {dt:.2f}s{c}"
 
 
 def cell_tail(a, delays, integer):
@@ -113,8 +120,7 @@ def evaluate(a, name, integer):
     table = {}
     table["lp_exact"] = [cell_lp(a, by_zone[z], exact=True) for z in ZONES]
     table["lp_budget"] = [cell_lp(a, by_zone[z], exact=False) for z in ZONES]
-    table["lin"] = [cell_lin(a, by_zone["deficiency"], integer),
-                    "--", "--", "--"]
+    table["lin"] = [cell_lin(a, by_zone[z], integer) for z in ZONES]
     table["tail"] = ["--", "--", "--",
                      cell_tail(a, by_zone["tail"], integer)]
     table["lattice"] = ["--",
