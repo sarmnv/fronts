@@ -218,5 +218,50 @@
   "auto_agrees": true,
   "front_s": 0.164,
   "front_pts": 25
+ },
+ {
+  "n": 64,
+  "profile": "uniform",
+  "direct_s": 0.27,
+  "auto_s": null,
+  "pushdown_s": null,
+  "front_s": 8.27,
+  "front_pts": 56
+ },
+ {
+  "n": 64,
+  "profile": "rand",
+  "direct_s": 0.27,
+  "auto_s": null,
+  "pushdown_s": null,
+  "front_s": 2.42,
+  "front_pts": 56
+ },
+ {
+  "n": 64,
+  "profile": "late",
+  "direct_s": 0.25,
+  "auto_s": null,
+  "pushdown_s": null,
+  "front_s": 25.06,
+  "front_pts": 55
+ },
+ {
+  "n": 64,
+  "profile": "ramp",
+  "direct_s": 0.18,
+  "auto_s": null,
+  "pushdown_s": null,
+  "front_s": 5.1,
+  "front_pts": 55
+ },
+ {
+  "n": 64,
+  "profile": "hump",
+  "direct_s": 0.24,
+  "auto_s": null,
+  "pushdown_s": null,
+  "front_s": 1.41,
+  "front_pts": 55
  }
 ]
