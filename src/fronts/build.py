@@ -109,13 +109,31 @@ def equality_front(a) -> list[FrontPoint]:
     return out
 
 
-def tail_front(a) -> list[FrontPoint]:
-    """All strict-tail points via the tree DP (no witnesses)."""
+def tail_front(a, with_witnesses: bool = False) -> list[FrontPoint]:
+    """All strict-tail points via the tree DP.
+
+    with_witnesses=True (integer profiles): attach the R(x,c) network of the
+    proven family, replay-verified and size-checked against the tree DP
+    (source="integer_tail_Rxc").  Rational profiles keep witness=None --
+    network recovery for the real tail is the open-normalization piece.
+    """
     from .tail_exact import exact_tail_front
 
-    return [FrontPoint(D=F(d), size=s, certified=True, source="tail_dp",
-                       status="tail_tree_dp")
-            for d, s in exact_tail_front(tuple(F(x) for x in a))]
+    p = tuple(F(x) for x in a)
+    pts = exact_tail_front(p)
+    witnesses = None
+    if with_witnesses and all(x.denominator == 1 for x in p):
+        from .tail_exact.witness import integer_tail_witnesses
+        witnesses = integer_tail_witnesses(p, front=dict(pts))
+    out = []
+    for d, s in pts:
+        w, src, st = None, "tail_dp", "tail_tree_dp"
+        if witnesses is not None:
+            w = witnesses[F(d)]["rows"]
+            src, st = "integer_tail_Rxc", "tail_tree_dp+rxc_replay"
+        out.append(FrontPoint(D=F(d), size=s, certified=True, source=src,
+                              status=st, witness=w))
+    return out
 
 
 # --------------------------------------------------------------- item 6
@@ -178,7 +196,8 @@ def build_exact_front(a, use_fallback: bool = True,
                       timeout_s: float | None = None,
                       certify: bool = True,
                       lin_max_calls: int = 3_000_000,
-                      allow_oracle: bool = False) -> Front:
+                      allow_oracle: bool = False,
+                      with_witnesses: bool = False) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
     timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
@@ -206,6 +225,12 @@ def build_exact_front(a, use_fallback: bool = True,
     lin_max_calls: state budget of the Lin constructor (default 3M --
     measured sufficient at N<=128, where the old 300k cap fired on 4
     of 15 deficiency points; a hard point costs ~6-36s and <=300MB).
+
+    with_witnesses=True: integer tail points additionally carry the
+    R(x,c) network of the proven family (source="integer_tail_Rxc",
+    replay-verified, sizes checked against the tree DP); the lattice and
+    the Lin points already carry theirs.  Rational tails keep
+    witness=None (real-tail network recovery is the open piece).
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
@@ -224,7 +249,7 @@ def build_exact_front(a, use_fallback: bool = True,
         zm = classify(p, spec=spec)
     points: list[FrontPoint] = []
     points.extend(equality_front(p))
-    points.extend(tail_front(p))
+    points.extend(tail_front(p, with_witnesses=with_witnesses))
     covered = {pt.D for pt in points}
     rejected = 0
     # The exact front is NOT monotone (the tail zigzags even in the

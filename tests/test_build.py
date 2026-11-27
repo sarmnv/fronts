@@ -169,3 +169,28 @@ def test_front_point_carries_mode():
     assert all(p.mode == "budget" for p in fb.points)
     fe2, _ = fronts.refine_front(fe)
     assert all(p.mode == "exact" for p in fe2.points)
+
+
+def test_integer_tail_witnesses_rxc():
+    """R(x,c) networks: every integer tail point carries a replayed network."""
+    from fronts.cellmap.model import evaluate_rows
+
+    battery = [
+        [0, 1, 2, 3, 3, 2, 1, 0],
+        [0, 0, 0, 0, 0, 0, 3, 3],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3],
+        [0, 1, 2, 3, 4, 4, 4, 3, 2, 1, 0, 0],
+    ]
+    for a in battery:
+        f = fronts.build_exact_front(a, with_witnesses=True)
+        tails = [p for p in f.points if p.source == "integer_tail_Rxc"]
+        assert tails, f"no R(x,c) points for {a}"
+        for p in tails:
+            assert p.witness is not None
+            cost, outs, _ = evaluate_rows(list(p.witness), a)
+            assert cost == p.size
+            assert max(outs) == p.D          # exact-delay witness
+        # без флага свидетелей нет, значения те же
+        f0 = fronts.build_exact_front(a)
+        assert {(p.D, p.size) for p in f0.points} \
+            == {(p.D, p.size) for p in f.points}
