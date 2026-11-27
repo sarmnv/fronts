@@ -68,7 +68,9 @@ def aggregate_record(rec: dict) -> dict:
         else:
             rows[z]["general"] += 1
     n = len(rec["points"])
-    return {"n": len(rec["profile"]), "kind": rec["kind"], "points": n,
+    is_int = all("/" not in x for x in rec["profile"])
+    return {"n": len(rec["profile"]), "kind": rec["kind"],
+            "integer": is_int, "points": n,
             "zones": rows,
             "coverage_specialized": sum(r["specialized"] for r in rows.values()),
             "coverage_general": sum(r["general"] for r in rows.values()),
@@ -100,13 +102,19 @@ def mode_db():
         a = aggregate_record(rec)
         a["file"] = str(fn.relative_to(ROOT))
         aggs.append(a)
-    exact = summarize([a for a in aggs if a["kind"] == "exact"])
-    budget = summarize([a for a in aggs if a["kind"] == "budget"])
+    quads = {}
+    for kind in ("exact", "budget"):
+        for integ in (True, False):
+            quads[(kind, integ)] = summarize(
+                [a for a in aggs
+                 if a["kind"] == kind and a["integer"] == integ])
     OUT.mkdir(exist_ok=True)
     (OUT / "zonal_coverage_db.json").write_text(json.dumps(
-        {"exact": exact, "budget": budget, "records": aggs}, indent=1))
-    for kind, s in (("exact", exact), ("budget", budget)):
-        print(f"[{kind}] records={s['records']} points={s['points']} "
+        {f"{k}_{'int' if i else 'rat'}": v for (k, i), v in quads.items()}
+        | {"records": aggs}, indent=1))
+    for (kind, integ), s in quads.items():
+        print(f"[{kind} x {'integer' if integ else 'rational'}] "
+              f"records={s['records']} points={s['points']} "
               f"closed={s['closed']} "
               f"specialized_share={s['specialized_share_of_closed']}")
         for z in ZONES:

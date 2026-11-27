@@ -1,16 +1,44 @@
 {
- "exact": {
-  "records": 65,
-  "points": 1312,
-  "closed": 1296,
+ "exact_int": {
+  "records": 12,
+  "points": 107,
+  "closed": 107,
   "zones": {
    "deficiency": {
     "specialized": 0,
-    "general": 92,
+    "general": 4,
     "open": 0
    },
    "equality_lattice": {
-    "specialized": 529,
+    "specialized": 87,
+    "general": 0,
+    "open": 0
+   },
+   "equality_intermediate": {
+    "specialized": 0,
+    "general": 0,
+    "open": 0
+   },
+   "tail": {
+    "specialized": 16,
+    "general": 0,
+    "open": 0
+   }
+  },
+  "specialized_share_of_closed": 0.9626
+ },
+ "exact_rat": {
+  "records": 53,
+  "points": 1205,
+  "closed": 1189,
+  "zones": {
+   "deficiency": {
+    "specialized": 0,
+    "general": 88,
+    "open": 0
+   },
+   "equality_lattice": {
+    "specialized": 442,
     "general": 0,
     "open": 0
    },
@@ -20,25 +48,25 @@
     "open": 16
    },
    "tail": {
-    "specialized": 192,
+    "specialized": 176,
     "general": 0,
     "open": 0
    }
   },
-  "specialized_share_of_closed": 0.5563
+  "specialized_share_of_closed": 0.5198
  },
- "budget": {
-  "records": 57,
-  "points": 533,
-  "closed": 533,
+ "budget_int": {
+  "records": 10,
+  "points": 68,
+  "closed": 68,
   "zones": {
    "deficiency": {
     "specialized": 0,
-    "general": 69,
+    "general": 3,
     "open": 0
    },
    "equality_lattice": {
-    "specialized": 464,
+    "specialized": 65,
     "general": 0,
     "open": 0
    },
@@ -53,12 +81,41 @@
     "open": 0
    }
   },
-  "specialized_share_of_closed": 0.8705
+  "specialized_share_of_closed": 0.9559
+ },
+ "budget_rat": {
+  "records": 47,
+  "points": 465,
+  "closed": 465,
+  "zones": {
+   "deficiency": {
+    "specialized": 0,
+    "general": 66,
+    "open": 0
+   },
+   "equality_lattice": {
+    "specialized": 399,
+    "general": 0,
+    "open": 0
+   },
+   "equality_intermediate": {
+    "specialized": 0,
+    "general": 0,
+    "open": 0
+   },
+   "tail": {
+    "specialized": 0,
+    "general": 0,
+    "open": 0
+   }
+  },
+  "specialized_share_of_closed": 0.8581
  },
  "records": [
   {
    "n": 4,
    "kind": "budget",
+   "integer": false,
    "points": 1,
    "zones": {
     "deficiency": {
@@ -90,6 +147,7 @@
   {
    "n": 5,
    "kind": "budget",
+   "integer": true,
    "points": 1,
    "zones": {
     "deficiency": {
@@ -121,6 +179,7 @@
   {
    "n": 6,
    "kind": "budget",
+   "integer": false,
    "points": 2,
    "zones": {
     "deficiency": {
@@ -152,6 +211,7 @@
   {
    "n": 6,
    "kind": "budget",
+   "integer": false,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -183,6 +243,7 @@
   {
    "n": 6,
    "kind": "budget",
+   "integer": true,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -214,6 +275,7 @@
   {
    "n": 7,
    "kind": "budget",
+   "integer": true,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -245,6 +307,7 @@
   {
    "n": 7,
    "kind": "budget",
+   "integer": false,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -276,6 +339,7 @@
   {
    "n": 7,
    "kind": "budget",
+   "integer": false,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -307,6 +371,7 @@
   {
    "n": 8,
    "kind": "budget",
+   "integer": false,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -338,6 +403,7 @@
   {
    "n": 8,
    "kind": "budget",
+   "integer": false,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -369,6 +435,7 @@
   {
    "n": 8,
    "kind": "budget",
+   "integer": false,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -400,6 +467,7 @@
   {
    "n": 8,
    "kind": "budget",
+   "integer": true,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -431,6 +499,7 @@
   {
    "n": 9,
    "kind": "budget",
+   "integer": false,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -462,6 +531,7 @@
   {
    "n": 9,
    "kind": "budget",
+   "integer": false,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -493,6 +563,7 @@
   {
    "n": 9,
    "kind": "budget",
+   "integer": true,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -524,6 +595,7 @@
   {
    "n": 10,
    "kind": "budget",
+   "integer": false,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -555,6 +627,7 @@
   {
    "n": 10,
    "kind": "budget",
+   "integer": true,
    "points": 6,
    "zones": {
     "deficiency": {
@@ -586,6 +659,7 @@
   {
    "n": 10,
    "kind": "budget",
+   "integer": false,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -617,6 +691,7 @@
   {
    "n": 11,
    "kind": "budget",
+   "integer": false,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -648,6 +723,7 @@
   {
    "n": 11,
    "kind": "budget",
+   "integer": false,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -679,6 +755,7 @@
   {
    "n": 11,
    "kind": "budget",
+   "integer": true,
    "points": 7,
    "zones": {
     "deficiency": {
@@ -710,6 +787,7 @@
   {
    "n": 12,
    "kind": "budget",
+   "integer": true,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -741,6 +819,7 @@
   {
    "n": 12,
    "kind": "budget",
+   "integer": false,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -772,6 +851,7 @@
   {
    "n": 12,
    "kind": "budget",
+   "integer": false,
    "points": 7,
    "zones": {
     "deficiency": {
@@ -803,6 +883,7 @@
   {
    "n": 14,
    "kind": "budget",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -834,6 +915,7 @@
   {
    "n": 14,
    "kind": "budget",
+   "integer": true,
    "points": 10,
    "zones": {
     "deficiency": {
@@ -865,6 +947,7 @@
   {
    "n": 14,
    "kind": "budget",
+   "integer": false,
    "points": 6,
    "zones": {
     "deficiency": {
@@ -896,6 +979,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -927,6 +1011,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -958,6 +1043,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 19,
    "zones": {
     "deficiency": {
@@ -989,6 +1075,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 14,
    "zones": {
     "deficiency": {
@@ -1020,6 +1107,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1051,6 +1139,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1082,6 +1171,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1113,6 +1203,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1144,6 +1235,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 14,
    "zones": {
     "deficiency": {
@@ -1175,6 +1267,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1206,6 +1299,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1237,6 +1331,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1268,6 +1363,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 10,
    "zones": {
     "deficiency": {
@@ -1299,6 +1395,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1330,6 +1427,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1361,6 +1459,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 14,
    "zones": {
     "deficiency": {
@@ -1392,6 +1491,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1423,6 +1523,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 12,
    "zones": {
     "deficiency": {
@@ -1454,6 +1555,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1485,6 +1587,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -1516,6 +1619,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1547,6 +1651,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -1578,6 +1683,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1609,6 +1715,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 18,
    "zones": {
     "deficiency": {
@@ -1640,6 +1747,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -1671,6 +1779,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1702,6 +1811,7 @@
   {
    "n": 16,
    "kind": "budget",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -1733,6 +1843,7 @@
   {
    "n": 24,
    "kind": "budget",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -1764,6 +1875,7 @@
   {
    "n": 24,
    "kind": "budget",
+   "integer": false,
    "points": 19,
    "zones": {
     "deficiency": {
@@ -1795,6 +1907,7 @@
   {
    "n": 24,
    "kind": "budget",
+   "integer": true,
    "points": 19,
    "zones": {
     "deficiency": {
@@ -1826,6 +1939,7 @@
   {
    "n": 4,
    "kind": "exact",
+   "integer": false,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -1857,6 +1971,7 @@
   {
    "n": 5,
    "kind": "exact",
+   "integer": true,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -1888,6 +2003,7 @@
   {
    "n": 6,
    "kind": "exact",
+   "integer": false,
    "points": 9,
    "zones": {
     "deficiency": {
@@ -1919,6 +2035,7 @@
   {
    "n": 6,
    "kind": "exact",
+   "integer": false,
    "points": 7,
    "zones": {
     "deficiency": {
@@ -1950,6 +2067,7 @@
   {
    "n": 6,
    "kind": "exact",
+   "integer": false,
    "points": 6,
    "zones": {
     "deficiency": {
@@ -1981,6 +2099,7 @@
   {
    "n": 6,
    "kind": "exact",
+   "integer": true,
    "points": 3,
    "zones": {
     "deficiency": {
@@ -2012,6 +2131,7 @@
   {
    "n": 7,
    "kind": "exact",
+   "integer": false,
    "points": 9,
    "zones": {
     "deficiency": {
@@ -2043,6 +2163,7 @@
   {
    "n": 7,
    "kind": "exact",
+   "integer": false,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -2074,6 +2195,7 @@
   {
    "n": 7,
    "kind": "exact",
+   "integer": true,
    "points": 4,
    "zones": {
     "deficiency": {
@@ -2105,6 +2227,7 @@
   {
    "n": 8,
    "kind": "exact",
+   "integer": false,
    "points": 11,
    "zones": {
     "deficiency": {
@@ -2136,6 +2259,7 @@
   {
    "n": 8,
    "kind": "exact",
+   "integer": false,
    "points": 9,
    "zones": {
     "deficiency": {
@@ -2167,6 +2291,7 @@
   {
    "n": 8,
    "kind": "exact",
+   "integer": true,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -2198,6 +2323,7 @@
   {
    "n": 8,
    "kind": "exact",
+   "integer": false,
    "points": 9,
    "zones": {
     "deficiency": {
@@ -2229,6 +2355,7 @@
   {
    "n": 8,
    "kind": "exact",
+   "integer": false,
    "points": 6,
    "zones": {
     "deficiency": {
@@ -2260,6 +2387,7 @@
   {
    "n": 9,
    "kind": "exact",
+   "integer": false,
    "points": 7,
    "zones": {
     "deficiency": {
@@ -2291,6 +2419,7 @@
   {
    "n": 9,
    "kind": "exact",
+   "integer": true,
    "points": 5,
    "zones": {
     "deficiency": {
@@ -2322,6 +2451,7 @@
   {
    "n": 9,
    "kind": "exact",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -2353,6 +2483,7 @@
   {
    "n": 10,
    "kind": "exact",
+   "integer": true,
    "points": 6,
    "zones": {
     "deficiency": {
@@ -2384,6 +2515,7 @@
   {
    "n": 10,
    "kind": "exact",
+   "integer": false,
    "points": 15,
    "zones": {
     "deficiency": {
@@ -2415,6 +2547,7 @@
   {
    "n": 10,
    "kind": "exact",
+   "integer": false,
    "points": 13,
    "zones": {
     "deficiency": {
@@ -2446,6 +2579,7 @@
   {
    "n": 11,
    "kind": "exact",
+   "integer": true,
    "points": 7,
    "zones": {
     "deficiency": {
@@ -2477,6 +2611,7 @@
   {
    "n": 11,
    "kind": "exact",
+   "integer": false,
    "points": 17,
    "zones": {
     "deficiency": {
@@ -2508,6 +2643,7 @@
   {
    "n": 11,
    "kind": "exact",
+   "integer": false,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -2539,6 +2675,7 @@
   {
    "n": 12,
    "kind": "exact",
+   "integer": true,
    "points": 8,
    "zones": {
     "deficiency": {
@@ -2570,6 +2707,7 @@
   {
    "n": 12,
    "kind": "exact",
+   "integer": false,
    "points": 19,
    "zones": {
     "deficiency": {
@@ -2601,6 +2739,7 @@
   {
    "n": 12,
    "kind": "exact",
+   "integer": false,
    "points": 15,
    "zones": {
     "deficiency": {
@@ -2632,6 +2771,7 @@
   {
    "n": 14,
    "kind": "exact",
+   "integer": false,
    "points": 21,
    "zones": {
     "deficiency": {
@@ -2663,6 +2803,7 @@
   {
    "n": 14,
    "kind": "exact",
+   "integer": true,
    "points": 10,
    "zones": {
     "deficiency": {
@@ -2694,6 +2835,7 @@
   {
    "n": 14,
    "kind": "exact",
+   "integer": false,
    "points": 23,
    "zones": {
     "deficiency": {
@@ -2725,6 +2867,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -2756,6 +2899,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -2787,6 +2931,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -2818,6 +2963,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -2849,6 +2995,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": true,
    "points": 14,
    "zones": {
     "deficiency": {
@@ -2880,6 +3027,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 23,
    "zones": {
     "deficiency": {
@@ -2911,6 +3059,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 71,
    "zones": {
     "deficiency": {
@@ -2942,6 +3091,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 87,
    "zones": {
     "deficiency": {
@@ -2973,6 +3123,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3004,6 +3155,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3035,6 +3187,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 77,
    "zones": {
     "deficiency": {
@@ -3066,6 +3219,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3097,6 +3251,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3128,6 +3283,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3159,6 +3315,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3190,6 +3347,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3221,6 +3379,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3252,6 +3411,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3283,6 +3443,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3314,6 +3475,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3345,6 +3507,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 23,
    "zones": {
     "deficiency": {
@@ -3376,6 +3539,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3407,6 +3571,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3438,6 +3603,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3469,6 +3635,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 25,
    "zones": {
     "deficiency": {
@@ -3500,6 +3667,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3531,6 +3699,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3562,6 +3731,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3593,6 +3763,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3624,6 +3795,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 23,
    "zones": {
     "deficiency": {
@@ -3655,6 +3827,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3686,6 +3859,7 @@
   {
    "n": 16,
    "kind": "exact",
+   "integer": false,
    "points": 24,
    "zones": {
     "deficiency": {
@@ -3717,6 +3891,7 @@
   {
    "n": 24,
    "kind": "exact",
+   "integer": true,
    "points": 22,
    "zones": {
     "deficiency": {
@@ -3748,6 +3923,7 @@
   {
    "n": 24,
    "kind": "exact",
+   "integer": false,
    "points": 21,
    "zones": {
     "deficiency": {
@@ -3779,6 +3955,7 @@
   {
    "n": 24,
    "kind": "exact",
+   "integer": false,
    "points": 43,
    "zones": {
     "deficiency": {
@@ -3810,6 +3987,7 @@
   {
    "n": 24,
    "kind": "exact",
+   "integer": true,
    "points": 19,
    "zones": {
     "deficiency": {
