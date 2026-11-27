@@ -38,6 +38,19 @@ def profiles_for(n, rng):
                           for i in range(n))
     yield "late+½", tuple(Fr(0) for _ in range(3 * n // 4)) \
         + (Fr(7, 2),) * (n - 3 * n // 4)
+    # разнообразные знаменатели: числитель 0..20, знаменатель 1..16
+    yield "randq", tuple(Fr(rng.randint(0, 20), rng.randint(1, 16))
+                         for _ in range(n))
+    # широкая зона равенства (bell) + смешанные дроби на каждой позиции
+    yield "bellq", tuple(Fr(min(i, n - 1 - i, 4))
+                         + Fr(rng.randint(0, 5),
+                              rng.choice([3, 4, 7, 9, 16]))
+                         for i in range(n))
+    # округление "вещественных": равномерные реалы на сетке 1/16
+    # со случайными числителями, форма -- двухуровневый профиль
+    yield "real16", tuple(Fr(rng.randint(0, 20), 16) if i % 2
+                          else Fr(rng.randint(0, 4), 1)
+                          for i in range(n))
 
 
 def _json_safe(v):
