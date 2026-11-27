@@ -128,18 +128,18 @@
   },
   {
    "D": "514/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 23,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 23,
-   "upper": 26,
+   "upper": 23,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -150,7 +150,7 @@
     6145,
     10241,
     18433,
-    59777
+    34817
    ]
   },
   {
@@ -209,29 +209,29 @@
   },
   {
    "D": "561/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 22,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 22,
-   "upper": 26,
+   "upper": 22,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
     257,
-    513,
-    1537,
-    2561,
-    4609,
-    8705,
-    16897,
-    62337
+    769,
+    1025,
+    3073,
+    5121,
+    9217,
+    17409,
+    33793
    ]
   },
   {
@@ -290,18 +290,18 @@
   },
   {
    "D": "608/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 21,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 21,
-   "upper": 26,
+   "upper": 21,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -312,7 +312,7 @@
     5121,
     9217,
     17409,
-    63361
+    33793
    ]
   },
   {
@@ -371,18 +371,18 @@
   },
   {
    "D": "655/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 20,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 20,
-   "upper": 26,
+   "upper": 20,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -393,7 +393,7 @@
     6145,
     10241,
     18433,
-    61377
+    34817
    ]
   },
   {
@@ -452,18 +452,18 @@
   },
   {
    "D": "702/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 19,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 19,
-   "upper": 26,
+   "upper": 19,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -474,7 +474,7 @@
     4097,
     12289,
     20481,
-    65473
+    36865
    ]
   },
   {
@@ -533,18 +533,18 @@
   },
   {
    "D": "749/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 18,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 18,
-   "upper": 26,
+   "upper": 18,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -555,7 +555,7 @@
     4097,
     8193,
     24577,
-    65505
+    40961
    ]
   },
   {
@@ -614,18 +614,18 @@
   },
   {
    "D": "796/47",
-   "size": null,
-   "certified": false,
-   "source": "open",
-   "status": "timeout",
+   "size": 17,
+   "certified": true,
+   "source": "lp_certified",
+   "status": "certified_without_search",
    "lower": 17,
-   "upper": 26,
+   "upper": 17,
    "witness": [
     1,
     3,
     5,
     9,
-    17,
+    25,
     33,
     65,
     129,
@@ -636,7 +636,7 @@
     4097,
     8193,
     16385,
-    65521
+    49153
    ]
   },
   {
