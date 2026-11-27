@@ -209,18 +209,26 @@ def render(panels):
 
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+    global TIMEOUT
+    if len(sys.argv) > 2:
+        TIMEOUT = float(sys.argv[2])
     rng = __import__("random").Random(7)
+    # Zone-diverse shapes: uniform/late have an EMPTY deficiency band at
+    # N>=12 (D_eq == d_min there); head/bell raise D_eq above d_min.
     int_profiles = {
-        "uniform": (0,) * n,
-        "rand":    tuple(rng.choice([0, 1, 2, 3]) for _ in range(n)),
-        "late":    (0,) * (3 * n // 4) + (3,) * (n // 4),
+        "head":       (4,) + (0,) * (n - 1),
+        "rand_dense": (3, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 2)[:n]
+                      if n <= 12 else tuple(rng.choice([0, 1, 2, 3])
+                                            for _ in range(n)),
+        "bell":       tuple(min(i, n - 1 - i, 4) for i in range(n)),
     }
     rat_profiles = {
-        "uniform+½": tuple(Fr(1, 2) for _ in range(n)),
-        "rand+½mix": tuple(Fr(x) + (Fr(1, 2) if i % 2 else 0)
-                           for i, x in enumerate(int_profiles["rand"])),
-        "late+½":    tuple(Fr(0) for _ in range(3 * n // 4))
-                     + (Fr(7, 2),) * (n // 4),
+        "head+½":     (Fr(9, 2),) + (Fr(0),) * (n - 1),
+        "rand+½mix":  tuple(Fr(x) + (Fr(1, 2) if i % 2 else 0)
+                            for i, x in enumerate(int_profiles["rand_dense"])),
+        "bell+½":     tuple(Fr(min(i, n - 1 - i, 4))
+                            + (Fr(1, 2) if i % 3 == 0 else 0)
+                            for i in range(n)),
     }
     panels, dump = [], {}
     for title, profs, integer in (
