@@ -49,6 +49,10 @@ class FrontPoint:
                                 # fallback | open | residual_rejected
     status: str = ""
     witness: tuple[int, ...] | None = None
+    mode: str = ""              # "exact" | "budget"; set by the builder so a
+                                # point record carries its own replay predicate
+                                # (exact: D(M)=D, budget: D(M)<=D) even outside
+                                # its parent Front
     # certified bracket for unresolved points (open / timeout):
     # ceil(LP lower bound) <= s(D) <= upper; upper is None when no
     # feasible witness was found before the search stopped.
@@ -307,6 +311,8 @@ def build_exact_front(a, use_fallback: bool = True,
         else:
             points.append(pt)
     points.sort(key=lambda pt: pt.D)
+    for pt in points:
+        pt.mode = "exact"
     return Front(profile=p, kind="exact", points=points,
                  thresholds=_thresholds_dict(p),
                  info={"residual_rejected": rejected,
@@ -415,6 +421,9 @@ def refine_front(front: Front, timeout_s: float | None = None,
             # keep the point open with its stored bracket and move on --
             # a lost proof attempt, never a wrong answer
             continue
+    for pt in front.points:
+        if not pt.mode:
+            pt.mode = front.kind
     return front, closed
 
 
@@ -546,5 +555,7 @@ def build_budget_front(a, use_fallback: bool = True,
             raise RuntimeError("chain terminal is not the cascade")
         info["witness_at_or_after_d_ripple"] = tuple(cascade["rows"])
     points.sort(key=lambda pt: pt.D)
+    for pt in points:
+        pt.mode = "budget"
     return Front(profile=p, kind="budget", points=points,
                  thresholds=_thresholds_dict(p), info=info)

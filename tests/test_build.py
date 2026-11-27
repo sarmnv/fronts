@@ -158,3 +158,14 @@ def test_plot_open_band_and_sources(tmp_path):
     fronts.plot_front(front, path=out1)
     fronts.plot_front(front, path=out2, show_sources=True)
     assert out1.stat().st_size > 0 and out2.stat().st_size > 0
+
+
+def test_front_point_carries_mode():
+    """Per-point mode: the unified record knows its own replay predicate."""
+    a = [0, 1, 2, 0, 1, 0, 2, 1]
+    fe = fronts.build_exact_front(a)
+    fb = fronts.build_budget_front(a)
+    assert all(p.mode == "exact" for p in fe.points)
+    assert all(p.mode == "budget" for p in fb.points)
+    fe2, _ = fronts.refine_front(fe)
+    assert all(p.mode == "exact" for p in fe2.points)
