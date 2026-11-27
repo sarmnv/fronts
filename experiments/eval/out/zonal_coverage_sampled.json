@@ -1,0 +1,2252 @@
+{
+ "summary": {
+  "records": 60,
+  "points": 1161,
+  "closed": 1131,
+  "zones": {
+   "deficiency": {
+    "specialized": 0,
+    "general": 82,
+    "open": 7
+   },
+   "equality_lattice": {
+    "specialized": 525,
+    "general": 0,
+    "open": 0
+   },
+   "equality_intermediate": {
+    "specialized": 0,
+    "general": 433,
+    "open": 23
+   },
+   "tail": {
+    "specialized": 91,
+    "general": 0,
+    "open": 0
+   }
+  },
+  "specialized_share_of_closed": 0.5447
+ },
+ "records": [
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 6,
+   "open": 0,
+   "widths": {
+    "w_def": "0",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 6.0,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 6.5,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 5.3,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.8,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.4,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 6.1,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 4.9,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.7,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.7,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 17,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 5.3,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 7.0,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 6.5,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.4,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 17,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 7.5,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 4.8,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 7,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "0",
+    "w_eq": "7",
+    "w_tail": "1/2"
+   },
+   "sec": 6.4,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 6,
+   "open": 0,
+   "widths": {
+    "w_def": "0",
+    "w_eq": "6",
+    "w_tail": "3/2"
+   },
+   "sec": 5.4,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 5.8,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 4.9,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 6.0,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 5,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "5",
+    "w_tail": "3/2"
+   },
+   "sec": 5.1,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1/2"
+   },
+   "sec": 6.0,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 5.1,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 4,
+     "open": 2
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 5,
+   "open": 2,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 103.4,
+   "open_after": 2
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 4.7,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 17,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "3/2"
+   },
+   "sec": 6.0,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 7.7,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 16,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 7,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 6.3,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 17,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 8,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 6.7,
+   "open_after": 0
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 6,
+   "open": 0,
+   "widths": {
+    "w_def": "0",
+    "w_eq": "6",
+    "w_tail": "1"
+   },
+   "sec": 4.2,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 1
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 9,
+   "open": 2,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 172.6,
+   "open_after": 2
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 213.4,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 194.7,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 1,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 10.4,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 177.0,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 115.3,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 11,
+   "open": 1,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1/2"
+   },
+   "sec": 145.9,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 195.4,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 3,
+     "open": 7
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 4,
+   "open": 7,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 282.8,
+   "open_after": 7
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 11,
+   "open": 1,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1/2"
+   },
+   "sec": 167.5,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 10,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "9",
+    "w_tail": "3/2"
+   },
+   "sec": 97.2,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 168.9,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 153.6,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 131.6,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 11,
+   "open": 1,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1/2"
+   },
+   "sec": 151.5,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 7
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 4,
+   "open": 7,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 284.9,
+   "open_after": 7
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 186.3,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 10,
+   "open": 1,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 160.3,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 8,
+     "open": 2
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 9,
+   "open": 3,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 244.2,
+   "open_after": 3
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 1
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 11,
+   "open": 1,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1/2"
+   },
+   "sec": 173.3,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 10,
+   "open": 0,
+   "widths": {
+    "w_def": "0",
+    "w_eq": "10",
+    "w_tail": "1"
+   },
+   "sec": 122.0,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 128.6,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 10,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "9",
+    "w_tail": "3/2"
+   },
+   "sec": 82.0,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 12,
+   "open": 0,
+   "widths": {
+    "w_def": "3/2",
+    "w_eq": "9",
+    "w_tail": "1/2"
+   },
+   "sec": 177.0,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 10,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "9",
+    "w_tail": "3/2"
+   },
+   "sec": 100.1,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 8,
+     "open": 1
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 10,
+   "open": 1,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 174.3,
+   "open_after": 1
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 200.7,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1",
+    "w_eq": "9",
+    "w_tail": "1"
+   },
+   "sec": 114.6,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 173.7,
+   "open_after": 0
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 7,
+     "open": 3
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 8,
+   "open": 3,
+   "widths": {
+    "w_def": "1/2",
+    "w_eq": "10",
+    "w_tail": "1/2"
+   },
+   "sec": 239.9,
+   "open_after": 3
+  }
+ ]
+}
