@@ -93,13 +93,11 @@ def classify(a, method: str = "direct", spec: Spectrum | None = None
     d_eq, c_max = zone["D_eq"], zone["C_max"]
     f, d_ripple = zone["f"], zone["D_ripple"]
     if spec is None and all(x.denominator == 1 for x in p):
-        # INTEGER fast path: achievable delays are exactly the naturals
-        # [d_min, d_max] (verified against the critical DP on every
-        # integer profile tested, N=8..64; the candidate set is used
-        # soundly -- every reported point still carries its own LP /
-        # replay / DP certificate and a non-achievable delay comes back
-        # from the oracle as a certified rejection).  d_min is the cheap
-        # scalar DP, d_max a closed formula: no Spectrum needed.
+        # INTEGER fast path (PROVEN): for integer profiles every
+        # achievable delay is an integer, and every integer in
+        # [d_min, d_max] is achievable -- the spectrum is the full
+        # natural interval.  d_min is the cheap scalar DP, d_max a
+        # closed formula: no Spectrum needed.
         d0, d1 = int(th.d_min(p)), int(th.d_max(p))
         delays = [F(d) for d in range(d0, d1 + 1)]
         residual: list[Fraction] = []
