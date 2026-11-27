@@ -1,0 +1,3842 @@
+{
+ "exact": {
+  "records": 65,
+  "points": 1312,
+  "closed": 1296,
+  "zones": {
+   "deficiency": {
+    "specialized": 0,
+    "general": 92,
+    "open": 0
+   },
+   "equality_lattice": {
+    "specialized": 529,
+    "general": 0,
+    "open": 0
+   },
+   "equality_intermediate": {
+    "specialized": 0,
+    "general": 483,
+    "open": 16
+   },
+   "tail": {
+    "specialized": 192,
+    "general": 0,
+    "open": 0
+   }
+  },
+  "specialized_share_of_closed": 0.5563
+ },
+ "budget": {
+  "records": 57,
+  "points": 533,
+  "closed": 533,
+  "zones": {
+   "deficiency": {
+    "specialized": 0,
+    "general": 69,
+    "open": 0
+   },
+   "equality_lattice": {
+    "specialized": 464,
+    "general": 0,
+    "open": 0
+   },
+   "equality_intermediate": {
+    "specialized": 0,
+    "general": 0,
+    "open": 0
+   },
+   "tail": {
+    "specialized": 0,
+    "general": 0,
+    "open": 0
+   }
+  },
+  "specialized_share_of_closed": 0.8705
+ },
+ "records": [
+  {
+   "n": 4,
+   "kind": "budget",
+   "points": 1,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 1,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n04/3ed342bdb355778e.json"
+  },
+  {
+   "n": 5,
+   "kind": "budget",
+   "points": 1,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 1,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n05/5b400ccbfda79669.json"
+  },
+  {
+   "n": 6,
+   "kind": "budget",
+   "points": 2,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 2,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n06/2ba0d316e09ac056.json"
+  },
+  {
+   "n": 6,
+   "kind": "budget",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n06/9963c2e4c5e8de06.json"
+  },
+  {
+   "n": 6,
+   "kind": "budget",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n06/b9bf59870225726d.json"
+  },
+  {
+   "n": 7,
+   "kind": "budget",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n07/89531af90070fa8c.json"
+  },
+  {
+   "n": 7,
+   "kind": "budget",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n07/9ab7c7d6738393bd.json"
+  },
+  {
+   "n": 7,
+   "kind": "budget",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 2,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n07/b0a93a082efadaa3.json"
+  },
+  {
+   "n": 8,
+   "kind": "budget",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n08/03f6077ad4393ec6.json"
+  },
+  {
+   "n": 8,
+   "kind": "budget",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n08/5f3c4ded7379cf7c.json"
+  },
+  {
+   "n": 8,
+   "kind": "budget",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n08/ad6d1ee3c34aaae0.json"
+  },
+  {
+   "n": 8,
+   "kind": "budget",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n08/d00e71bd6d9b4196.json"
+  },
+  {
+   "n": 9,
+   "kind": "budget",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n09/379923227f636f3c.json"
+  },
+  {
+   "n": 9,
+   "kind": "budget",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n09/9748971cf8caf018.json"
+  },
+  {
+   "n": 9,
+   "kind": "budget",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 5,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n09/c148dd7c05907262.json"
+  },
+  {
+   "n": 10,
+   "kind": "budget",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n10/359aeb9bf75ef4b3.json"
+  },
+  {
+   "n": 10,
+   "kind": "budget",
+   "points": 6,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n10/adb93df47042f923.json"
+  },
+  {
+   "n": 10,
+   "kind": "budget",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n10/f69f978479dffb9b.json"
+  },
+  {
+   "n": 11,
+   "kind": "budget",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n11/0ed6cdddf3a34974.json"
+  },
+  {
+   "n": 11,
+   "kind": "budget",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n11/4e31f1cfac10b203.json"
+  },
+  {
+   "n": 11,
+   "kind": "budget",
+   "points": 7,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n11/9e5e9adb76145b20.json"
+  },
+  {
+   "n": 12,
+   "kind": "budget",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n12/c73e52402f76dc28.json"
+  },
+  {
+   "n": 12,
+   "kind": "budget",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 5,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n12/d2252cf1d87609e6.json"
+  },
+  {
+   "n": 12,
+   "kind": "budget",
+   "points": 7,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n12/e64c798d66e3c90a.json"
+  },
+  {
+   "n": 14,
+   "kind": "budget",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n14/1ae944c8eed44aaf.json"
+  },
+  {
+   "n": 14,
+   "kind": "budget",
+   "points": 10,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n14/d13acc7f2a072fcb.json"
+  },
+  {
+   "n": 14,
+   "kind": "budget",
+   "points": 6,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n14/dd7efb4e8cd40021.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/05310e2fe38ccc25.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/118b5ce519ec86bc.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 19,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 7,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 7,
+   "open": 0,
+   "file": "db/budget/n16/16fabde305d18658.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 14,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/budget/n16/1f3c7b10d318a613.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/budget/n16/21a7036268504b76.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/3013bb6fc1481384.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n16/41b2decf23288c95.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/602cbf33cfd0c155.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 14,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/budget/n16/63cbe07a4979bce6.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/6d682337e857b526.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/78cf8f9e4beab2f5.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/8031258bf2877cab.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 10,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n16/8097a2294ad95981.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/854e29f7ab3878d9.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/85af0ac5c769e1cf.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 14,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/903b14b3d51388bc.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/943050a9d87d30c2.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 12,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/a60dafd5b4bd7f77.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/a935479a4cdeac17.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/b6a3527f9bf7c349.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/c91f37c35cfa66d7.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/cd9dc2c5778d6403.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/budget/n16/d2228806f1d2258c.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 18,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 6,
+   "open": 0,
+   "file": "db/budget/n16/d5a9ca399c2423a7.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n16/d68b331a7aa8fa97.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/dd2d828f0b56f99e.json"
+  },
+  {
+   "n": 16,
+   "kind": "budget",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/budget/n16/e9fb715e10c5221b.json"
+  },
+  {
+   "n": 24,
+   "kind": "budget",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n24/3e5d2b7c5f2a33f3.json"
+  },
+  {
+   "n": 24,
+   "kind": "budget",
+   "points": 19,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 19,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 19,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/budget/n24/b0cc2347a14edff0.json"
+  },
+  {
+   "n": 24,
+   "kind": "budget",
+   "points": 19,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 18,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 18,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/budget/n24/b8cd1a14acb874fd.json"
+  },
+  {
+   "n": 4,
+   "kind": "exact",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n04/88b5a362f9f8ad1f.json"
+  },
+  {
+   "n": 5,
+   "kind": "exact",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n05/6be3afcbe5ba15e6.json"
+  },
+  {
+   "n": 6,
+   "kind": "exact",
+   "points": 9,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 4,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 6,
+   "open": 0,
+   "file": "db/exact/n06/90f91d0a585f8f8c.json"
+  },
+  {
+   "n": 6,
+   "kind": "exact",
+   "points": 7,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n06/9873849682859f5a.json"
+  },
+  {
+   "n": 6,
+   "kind": "exact",
+   "points": 6,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/exact/n06/a96dcc7c17be6065.json"
+  },
+  {
+   "n": 6,
+   "kind": "exact",
+   "points": 3,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 3,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n06/d506720ff91391cd.json"
+  },
+  {
+   "n": 7,
+   "kind": "exact",
+   "points": 9,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/exact/n07/8cbf6eafeefb4b34.json"
+  },
+  {
+   "n": 7,
+   "kind": "exact",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 5,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/exact/n07/d04aa58ad0b814be.json"
+  },
+  {
+   "n": 7,
+   "kind": "exact",
+   "points": 4,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n07/e753cc7923e756de.json"
+  },
+  {
+   "n": 8,
+   "kind": "exact",
+   "points": 11,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/exact/n08/06a5540ffb4312c0.json"
+  },
+  {
+   "n": 8,
+   "kind": "exact",
+   "points": 9,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/exact/n08/4d654bd4ed971460.json"
+  },
+  {
+   "n": 8,
+   "kind": "exact",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 4,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n08/72ea62fa134f3a84.json"
+  },
+  {
+   "n": 8,
+   "kind": "exact",
+   "points": 9,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 2,
+   "open": 0,
+   "file": "db/exact/n08/c104a733643147fb.json"
+  },
+  {
+   "n": 8,
+   "kind": "exact",
+   "points": 6,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n08/f1735b81beeaa6a3.json"
+  },
+  {
+   "n": 9,
+   "kind": "exact",
+   "points": 7,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n09/35cd2f188e02be66.json"
+  },
+  {
+   "n": 9,
+   "kind": "exact",
+   "points": 5,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 5,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n09/7357fc7a99d3baa3.json"
+  },
+  {
+   "n": 9,
+   "kind": "exact",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 10,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/exact/n09/c877375958bfadb5.json"
+  },
+  {
+   "n": 10,
+   "kind": "exact",
+   "points": 6,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 6,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n10/03120b4aa2e8d79a.json"
+  },
+  {
+   "n": 10,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 3,
+   "open": 0,
+   "file": "db/exact/n10/5254a4a512f02a7a.json"
+  },
+  {
+   "n": 10,
+   "kind": "exact",
+   "points": 13,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 4,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 6,
+   "open": 0,
+   "file": "db/exact/n10/ac701166f4f32bf0.json"
+  },
+  {
+   "n": 11,
+   "kind": "exact",
+   "points": 7,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 7,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n11/5a59f2dcf8124821.json"
+  },
+  {
+   "n": 11,
+   "kind": "exact",
+   "points": 17,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 4,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 4,
+   "open": 0,
+   "file": "db/exact/n11/84fd80c8182d5da7.json"
+  },
+  {
+   "n": 11,
+   "kind": "exact",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n11/bf46443d8b8268f0.json"
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 8,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 8,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n12/00aa2f8f6c664fe2.json"
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 19,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 4,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 15,
+   "coverage_general": 4,
+   "open": 0,
+   "file": "db/exact/n12/d25dab6b4eedc5d9.json"
+  },
+  {
+   "n": 12,
+   "kind": "exact",
+   "points": 15,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 5,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 6,
+   "open": 0,
+   "file": "db/exact/n12/d51e45e9f5f85053.json"
+  },
+  {
+   "n": 14,
+   "kind": "exact",
+   "points": 21,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 8,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n14/6bd37d106ed7df3e.json"
+  },
+  {
+   "n": 14,
+   "kind": "exact",
+   "points": 10,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 9,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n14/d0d743c52ac43f0b.json"
+  },
+  {
+   "n": 14,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 6,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 5,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 18,
+   "coverage_general": 5,
+   "open": 0,
+   "file": "db/exact/n14/d3ab93c932549b8f.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/00872eb3408aa699.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/00ca0176ef381892.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/02d624f8b9ac3a4c.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 15,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n16/19d004d2f445767d.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 14,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n16/2982221ebe9cb85a.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/4141c54414e425ad.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 71,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 7,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 51,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 58,
+   "open": 0,
+   "file": "db/exact/n16/41d8f89746995a13.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 87,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 11,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 63,
+     "open": 1
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 74,
+   "open": 1,
+   "file": "db/exact/n16/47831946f60a94ce.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 15,
+   "coverage_general": 9,
+   "open": 0,
+   "file": "db/exact/n16/4847f0885462908b.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/5bf09b153c1a5ac8.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 77,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 6,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 54,
+     "open": 4
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 60,
+   "open": 4,
+   "file": "db/exact/n16/5c131bf19abe66a2.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 1
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 1,
+   "file": "db/exact/n16/5fc1a90799385ef9.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 11,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/6b9a464646df0233.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 12,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 11,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/6c85775c78cd70ea.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/714ad7645c6101c1.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/7993e8c85968045d.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/7caa41432ef9dd37.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 13,
+   "open": 0,
+   "file": "db/exact/n16/805c4437056a5a49.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/8153139512932bb8.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 7,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 15,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n16/937d0bdeafdb092f.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/cc04bb04ded4a4b2.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 11,
+   "coverage_general": 13,
+   "open": 0,
+   "file": "db/exact/n16/cc5681e62c90d90f.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 3,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 7,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 7,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 15,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n16/d68d5682648a8efa.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/d6f5ee9583955e88.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 25,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/e0894e973bd95cab.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 9,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 8,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 5,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 14,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n16/ef5977c163ada3f0.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/f222fec3aca8d2b5.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/f4daa149466a6b95.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/f942e39096d91867.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 23,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 10,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 9,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 3,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 10,
+   "open": 0,
+   "file": "db/exact/n16/fc90748eb85339d6.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 13,
+   "coverage_general": 11,
+   "open": 0,
+   "file": "db/exact/n16/fee81f0d3f1e3d90.json"
+  },
+  {
+   "n": 16,
+   "kind": "exact",
+   "points": 24,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 2,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 10,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 1,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 12,
+   "coverage_general": 12,
+   "open": 0,
+   "file": "db/exact/n16/ffbdec96dda09789.json"
+  },
+  {
+   "n": 24,
+   "kind": "exact",
+   "points": 22,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 14,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 8,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 22,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n24/4aa8500925076b5d.json"
+  },
+  {
+   "n": 24,
+   "kind": "exact",
+   "points": 21,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 19,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 2,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 21,
+   "coverage_general": 0,
+   "open": 0,
+   "file": "db/exact/n24/5a74244e2ca985bb.json"
+  },
+  {
+   "n": 24,
+   "kind": "exact",
+   "points": 43,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 11,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 10
+    },
+    "tail": {
+     "specialized": 22,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 33,
+   "coverage_general": 0,
+   "open": 10,
+   "file": "db/exact/n24/a2f6828c4ca121cf.json"
+  },
+  {
+   "n": 24,
+   "kind": "exact",
+   "points": 19,
+   "zones": {
+    "deficiency": {
+     "specialized": 0,
+     "general": 1,
+     "open": 0
+    },
+    "equality_lattice": {
+     "specialized": 18,
+     "general": 0,
+     "open": 0
+    },
+    "equality_intermediate": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    },
+    "tail": {
+     "specialized": 0,
+     "general": 0,
+     "open": 0
+    }
+   },
+   "coverage_specialized": 18,
+   "coverage_general": 1,
+   "open": 0,
+   "file": "db/exact/n24/eb1e16f7ec9de9a9.json"
+  }
+ ]
+}
