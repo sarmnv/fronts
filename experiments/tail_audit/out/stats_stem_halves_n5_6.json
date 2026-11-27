@@ -1,0 +1,20 @@
+[
+ {
+  "n": 5,
+  "mode": "exhaustive",
+  "profiles": 1024,
+  "networks_per_profile": 43,
+  "mismatches": 502,
+  "targeted_DR_rows": 8576,
+  "sec": 1.1
+ },
+ {
+  "n": 6,
+  "mode": "exhaustive",
+  "profiles": 4096,
+  "networks_per_profile": 471,
+  "mismatches": 2378,
+  "targeted_DR_rows": 673434,
+  "sec": 58.3
+ }
+]

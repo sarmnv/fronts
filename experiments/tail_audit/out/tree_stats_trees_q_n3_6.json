@@ -1,0 +1,38 @@
+[
+ {
+  "n": 3,
+  "mode": "exhaustive",
+  "profiles": 125,
+  "trees": 2,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 0.0
+ },
+ {
+  "n": 4,
+  "mode": "exhaustive",
+  "profiles": 625,
+  "trees": 5,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 0.1
+ },
+ {
+  "n": 5,
+  "mode": "exhaustive",
+  "profiles": 3125,
+  "trees": 14,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 1.0
+ },
+ {
+  "n": 6,
+  "mode": "sample",
+  "profiles": 400,
+  "trees": 42,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 0.4
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "n": 8,
+  "mode": "sample",
+  "profiles": 500,
+  "trees": 429,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 5.7
+ },
+ {
+  "n": 9,
+  "mode": "sample",
+  "profiles": 500,
+  "trees": 1430,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 21.0
+ },
+ {
+  "n": 10,
+  "mode": "sample",
+  "profiles": 500,
+  "trees": 4862,
+  "certificates": 0,
+  "E_trunk_false_rows": 0,
+  "sec": 78.5
+ }
+]
