@@ -208,16 +208,19 @@ def render(panels):
 
 
 def main():
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+    rng = __import__("random").Random(7)
     int_profiles = {
-        "uniform": (0,) * 8,
-        "rand":    (0, 1, 2, 0, 1, 0, 2, 1),
-        "late":    (0,) * 6 + (3,) * 2,
+        "uniform": (0,) * n,
+        "rand":    tuple(rng.choice([0, 1, 2, 3]) for _ in range(n)),
+        "late":    (0,) * (3 * n // 4) + (3,) * (n // 4),
     }
     rat_profiles = {
-        "uniform+½": tuple(Fr(1, 2) for _ in range(8)),
+        "uniform+½": tuple(Fr(1, 2) for _ in range(n)),
         "rand+½mix": tuple(Fr(x) + (Fr(1, 2) if i % 2 else 0)
-                           for i, x in enumerate((0, 1, 2, 0, 1, 0, 2, 1))),
-        "late+½":    tuple(Fr(0) for _ in range(6)) + (Fr(7, 2),) * 2,
+                           for i, x in enumerate(int_profiles["rand"])),
+        "late+½":    tuple(Fr(0) for _ in range(3 * n // 4))
+                     + (Fr(7, 2),) * (n // 4),
     }
     panels, dump = [], {}
     for title, profs, integer in (
@@ -234,11 +237,12 @@ def main():
         panels.append((title, rows))
     md = render(panels)
     print("\n" + md)
-    with open("/home/work/DSE/fronts/experiments/eval/method_zone_table.md", "w") as fh:
-        fh.write("# Method x zone table (N=8)\n\n" + md)
-    with open("/home/work/DSE/fronts/experiments/eval/method_zone_table.json", "w") as fh:
-        json.dump(dump, fh, ensure_ascii=False, indent=1)
-    print("\nsaved: experiments/eval/method_zone_table.{md,json}")
+    base = f"/home/work/DSE/fronts/experiments/eval/method_zone_table_N{n}"
+    with open(base + ".md", "w") as fh:
+        fh.write(f"# Method x zone table (N={n})\n\n" + md)
+    with open(base + ".json", "w") as fh:
+        json.dump({"N": n, **dump}, fh, ensure_ascii=False, indent=1)
+    print(f"\nsaved: experiments/eval/method_zone_table_N{n}.{{md,json}}")
 
 
 if __name__ == "__main__":
