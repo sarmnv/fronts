@@ -172,7 +172,8 @@ def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
 def build_exact_front(a, use_fallback: bool = True,
                       max_denominator: int = 10 ** 6,
                       timeout_s: float | None = None,
-                      certify: bool = True) -> Front:
+                      certify: bool = True,
+                      lin_max_calls: int = 3_000_000) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
     timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
@@ -191,6 +192,10 @@ def build_exact_front(a, use_fallback: bool = True,
     optimality only, exact deficiency optimality is open.  In certified
     mode rational profiles keep their original behaviour (no Lin
     seeding in build; refine adds it separately).
+
+    lin_max_calls: state budget of the Lin constructor (default 3M --
+    measured sufficient at N<=128, where the old 300k cap fired on 4
+    of 15 deficiency points; a hard point costs ~6-36s and <=300MB).
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
@@ -229,7 +234,7 @@ def build_exact_front(a, use_fallback: bool = True,
             # absolute D).  Integer profiles: candidate only, replayed
             # and certified downstream as usual (no theorem for exact).
             # Rational profiles: consulted only in engineer mode.
-            lin = lin_candidate(p, d, exact=True, max_calls=300_000)
+            lin = lin_candidate(p, d, exact=True, max_calls=lin_max_calls)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
             if not certify and lin is not None:
@@ -387,7 +392,8 @@ def build_budget_front(a, use_fallback: bool = True,
                        timeout_s: float | None = None,
                        trust_lin: bool = True,
                        certify: bool = True,
-                       allow_oracle: bool = True) -> Front:
+                       allow_oracle: bool = True,
+                       lin_max_calls: int = 3_000_000) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
 
     trust_lin: for INTEGER profiles accept Lin-DP budget values as
@@ -433,7 +439,7 @@ def build_budget_front(a, use_fallback: bool = True,
             break
         upper = incumbent
         if integer or not certify:
-            lin = lin_candidate(p, d, exact=False, max_calls=300_000)
+            lin = lin_candidate(p, d, exact=False, max_calls=lin_max_calls)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
             if lin is not None:
