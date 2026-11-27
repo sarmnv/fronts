@@ -198,8 +198,8 @@ def build_exact_front(a, use_fallback: bool = True,
 
     p = tuple(F(x) for x in a)
     integer = all(x.denominator == 1 for x in p)
-    zm = classify(p)
     spec = Spectrum(p)
+    zm = classify(p, spec=spec)
     points: list[FrontPoint] = []
     points.extend(equality_front(p))
     points.extend(tail_front(p))

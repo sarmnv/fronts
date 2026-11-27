@@ -51,9 +51,11 @@ class ZoneMap:
         return [d for d in self.delays if self.labels[d] == zone]
 
 
-def _spectrum_sets(a) -> tuple[Spectrum, list[Fraction], list[Fraction]]:
+def _spectrum_sets(a, spec: Spectrum | None = None
+                   ) -> tuple[Spectrum, list[Fraction], list[Fraction]]:
     """(spec, C_last sorted, residual = C_crit \\ C_last sorted)."""
-    spec = Spectrum(a)
+    if spec is None:
+        spec = Spectrum(a)
     n = spec.n
     c_last = sorted({d for v in range(n) for d in spec.C[v][0][n - 1]})
     c_last_set = set(c_last)
@@ -79,13 +81,18 @@ def witness(a, D):
     return Spectrum(tuple(F(x) for x in a)).witness(F(D))
 
 
-def classify(a, method: str = "direct") -> ZoneMap:
-    """Zone markup of the certified spectrum (thresholds + labels)."""
+def classify(a, method: str = "direct", spec: Spectrum | None = None
+             ) -> ZoneMap:
+    """Zone markup of the certified spectrum (thresholds + labels).
+
+    spec: optional precomputed Spectrum, shared by the caller to avoid
+    paying the (super-polynomial in N) critical DP more than once.
+    """
     p = tuple(F(x) for x in a)
     zone = th.equality_zone(p, with_witnesses=False, method=method)
     d_eq, c_max = zone["D_eq"], zone["C_max"]
     f, d_ripple = zone["f"], zone["D_ripple"]
-    _, delays, residual = _spectrum_sets(p)
+    _, delays, residual = _spectrum_sets(p, spec)
     d_min = min(delays) if delays else th.d_min(p)
     d_max = th.d_max(p)
     k = c_max - (len(p) - 1)
