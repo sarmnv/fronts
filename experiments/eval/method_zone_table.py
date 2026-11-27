@@ -15,11 +15,13 @@ Cell legend:
 Methods:
   lp_exact    certified_point      -- general exact oracle (all zones)
   lp_budget   certified_budget_point -- general budget oracle (all zones)
-  lin_dp      integer Lin-DP       -- deficiency only; budget value is
-                                      optimal (Lin theorem), exact value
-                                      is an uncertified candidate
-  lin_real    real Lin-DP          -- deficiency only; all values are
-                                      uncertified estimates
+  lin_dp      ORIGINAL integer Lin-DP (Lin et al., DAC 2024): general
+              solver, measured in all zones; budget value optimal by
+              theorem, exact value is an uncertified candidate;
+              INAPPLICABLE to rational profiles (--)
+  lin_real    real-rational Lin-DP (OUR generalization to Fraction
+              levels): general solver, measured in all zones on both
+              profile kinds; every value is an uncertified estimate
   tail        exact_tail_front     -- strict tail only; proven for
                                       integer profiles, the real case is
                                       the OPEN tail formula (estimate)
@@ -34,7 +36,6 @@ sys.path.insert(0, "/home/work/DSE/fronts/src")
 from fronts.classify import classify
 from fronts.build import equality_front
 from fronts.charge_lp.exact_front import certified_point, certified_budget_point
-from fronts.constructors.real_lin import lin_candidate
 from fronts.tail_exact import exact_tail_front
 
 CERTIFIED = {"certified_without_critical", "certified_without_search",
@@ -67,30 +68,89 @@ def cell_lp(a, delays, exact):
     return f"{cert + est}/{len(delays)}{mark} {dt:.2f}s"
 
 
-def cell_lin(a, delays, integer):
-    """Lin row. Lin-DP is a GENERAL solver (queriable at any D); the
-    pipeline only spends it in the deficiency band because the zone
-    algorithms answer elsewhere cheaper.  Here it is measured in every
-    zone: budget value, exact value, and whether the call capped out.
-    Guarantee: integer budget is optimal by Lin's theorem (replay-guarded),
-    integer exact and everything real is an uncertified estimate."""
+def _real_lin_value(a, D, exact, max_calls=300_000):
+    """Force the REAL-rational Lin solver (our generalization), even on
+    integer profiles -- lin_candidate() would dispatch those to the
+    original integer Lin-DP, which is a different algorithm."""
+    from fronts.constructors.lin_exact import exact_lin_candidate
+    from fronts.constructors.real_lin import RealLinSolver, _reconstruct, \
+        cells_to_cellmap, INF
+    from fronts.cellmap.model import F, evaluate_rows, legalize
+
+    a = tuple(F(x) for x in a)
+    D = F(D)
+    if exact:
+        return exact_lin_candidate(a, D, max_calls=max_calls)
+    solver = RealLinSolver(a, max_calls=max_calls)
+    try:
+        best = solver.solve(len(a), D, (D,), offset=0)
+        if best >= INF:
+            return None
+        cells = _reconstruct(solver, len(a), D, offset=0)
+        M = cells_to_cellmap(len(a), cells)
+    except Exception:
+        return None
+    rows = [sum(1 << u for u in range(len(a)) if M[v][u])
+            for v in range(len(a))]
+    for x in range(len(a)):
+        rows[x] |= 1 | (1 << x)
+    rows = legalize(rows)
+    try:
+        cost, outputs, _ = evaluate_rows(rows, a)
+    except ValueError:
+        return None
+    if max(outputs) > D:
+        return None
+    return cost, tuple(rows)
+
+
+def cell_lin_dp(a, delays):
+    """Original INTEGER Lin-DP (Lin et al. DAC 2024).  General solver,
+    queriable at any D; the pipeline only spends it in the deficiency
+    band because zone algorithms answer elsewhere cheaper.  Budget value
+    is size-optimal by Lin's theorem (replay-guarded); the exact-delay
+    value is an uncertified candidate (no exactness theorem)."""
+    if not delays:
+        return "0"
+    from fronts.constructors.lin_dp import lin_int_candidate
+    nb = ne = cap = 0
+    t0 = time.monotonic()
+    for d in delays:
+        try:
+            b = lin_int_candidate(a, d, exact=False, max_calls=300_000)
+            e = lin_int_candidate(a, d, exact=True, max_calls=300_000)
+        except ValueError:
+            return "n/a"          # fractional input: algorithm inapplicable
+        if b is None:
+            cap += 1
+        else:
+            nb += 1
+        if e is not None:
+            ne += 1
+    dt = time.monotonic() - t0
+    c = f" cap={cap}" if cap else ""
+    return f"{nb}/{len(delays)} budget ok, {ne}/{len(delays)} exact~ {dt:.2f}s{c}"
+
+
+def cell_lin_real(a, delays):
+    """Real-rational Lin-DP (OUR generalization of AP2 to Fraction
+    levels; Theorem-1 pruning unproved over the reals).  Applicable to
+    integer profiles too, but every value is an uncertified estimate."""
     if not delays:
         return "0"
     nb = ne = cap = 0
     t0 = time.monotonic()
     for d in delays:
-        b = lin_candidate(a, d, exact=False, max_calls=300_000)
+        b = _real_lin_value(a, d, exact=False)
         if b is None:
             cap += 1
         else:
             nb += 1
-        e = lin_candidate(a, d, exact=True, max_calls=300_000)
+        e = _real_lin_value(a, d, exact=True)
         if e is not None:
             ne += 1
     dt = time.monotonic() - t0
     c = f" cap={cap}" if cap else ""
-    if integer:
-        return f"{nb}/{len(delays)} budget ok, {ne}/{len(delays)} exact~ {dt:.2f}s{c}"
     return f"{nb}/{len(delays)} budget~, {ne}/{len(delays)} exact~ {dt:.2f}s{c}"
 
 
@@ -120,7 +180,11 @@ def evaluate(a, name, integer):
     table = {}
     table["lp_exact"] = [cell_lp(a, by_zone[z], exact=True) for z in ZONES]
     table["lp_budget"] = [cell_lp(a, by_zone[z], exact=False) for z in ZONES]
-    table["lin"] = [cell_lin(a, by_zone[z], integer) for z in ZONES]
+    # lin_dp (original integer algorithm) is inapplicable to rational
+    # profiles; lin_real (our real-rational generalization) runs on both
+    table["lin_dp"] = ([cell_lin_dp(a, by_zone[z]) for z in ZONES]
+                       if integer else ["--"] * 4)
+    table["lin_real"] = [cell_lin_real(a, by_zone[z]) for z in ZONES]
     table["tail"] = ["--", "--", "--",
                      cell_tail(a, by_zone["tail"], integer)]
     table["lattice"] = ["--",
