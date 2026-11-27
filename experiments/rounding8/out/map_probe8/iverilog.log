@@ -1,0 +1,2 @@
+ALL PASS
+tb.v:16: $finish called at 65536000 (1ps)
