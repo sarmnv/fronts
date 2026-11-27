@@ -12,7 +12,6 @@ import math
 from fractions import Fraction
 
 from fronts.cellmap.model import F, ceil_fraction, evaluate_rows
-from fronts.spectrum.critical_dp import Spectrum
 from .rational_replay import (
     budget_lower_bound, exact_lower_bound, exact_lower_bound_pairs)
 
@@ -236,9 +235,10 @@ def exact_front(arrivals, witnesses=None, use_fallback=True):
     (e.g. from constructors). Returns list of per-delay records with status.
     """
     a = tuple(F(x) for x in arrivals)
-    spec = Spectrum(a)
+    from fronts.classify import _spectrum_sets
+    spec, _, _ = _spectrum_sets(a)
     points = []
-    for D in spec.spectrum:
+    for D in spec.crit_spectrum:
         upper = witnesses.get(D) if witnesses else None
         rec = certified_point(a, D, upper=upper, use_fallback=use_fallback)
         rec["D"] = str(D)

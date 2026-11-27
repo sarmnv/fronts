@@ -21,7 +21,6 @@ import time
 from fractions import Fraction
 
 from fronts.cellmap.model import F, evaluate_rows
-from fronts.spectrum.critical_dp import Spectrum
 
 from .exact_front import certified_budget_point
 
@@ -55,9 +54,13 @@ def budget_pareto_front(arrivals, timeout_s=900, retry_timeout_s=1800,
     a = tuple(F(x) for x in arrivals)
     n = len(a)
     if candidates is None:
-        from fronts.classify import integer_delays
+        from fronts.classify import integer_delays, _spectrum_sets
         fast = integer_delays(a)
-        candidates = fast if fast is not None else Spectrum(a).spectrum
+        if fast is not None:
+            candidates = fast
+        else:
+            spec, _, _ = _spectrum_sets(a)
+            candidates = spec.crit_spectrum
     candidates = sorted(F(c) for c in candidates)
     M = len(candidates)
     extra = dict(extra or {})

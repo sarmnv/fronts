@@ -168,14 +168,26 @@ def _oracle_point(p, d, rec, exact: bool) -> FrontPoint:
                       upper=int(rec["cost"]) if has_witness else None)
 
 
-def _closure_upper(spec, d):
-    """Pruning-closure witness for delay d as a verified (cost, rows) upper."""
+def _closure_upper(spec, d, a):
+    """Pruning-closure witness for delay d as a verified (cost, rows) upper.
+
+    Accepts a critical Spectrum (witness() returns rows) or a
+    BitsetSpectrum (witness() returns a bracket tree; the pruning-closure
+    rows are built from it).  The candidate is accepted only if the exact
+    replay attains delay d.
+    """
     try:
-        rows = spec.witness(d)
-    except (ValueError, RuntimeError):
+        if hasattr(spec, "table"):
+            from .spectrum.bitset_dp import pruning_closure_rows
+            rows = pruning_closure_rows(spec.n, spec.witness(d))
+        else:
+            rows = spec.witness(d)
+        cost, outputs, _ = evaluate_rows(list(rows), a)
+        if max(outputs) != d:
+            return None
+        return cost, rows
+    except (ValueError, RuntimeError, AssertionError):
         return None
-    cost, _, _ = evaluate_rows(list(rows), spec.a)
-    return cost, rows
 
 
 def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
@@ -234,7 +246,6 @@ def build_exact_front(a, use_fallback: bool = True,
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
-    from .spectrum.critical_dp import Spectrum
 
     p = tuple(F(x) for x in a)
     integer = all(x.denominator == 1 for x in p)
@@ -245,7 +256,8 @@ def build_exact_front(a, use_fallback: bool = True,
         spec = None
         zm = classify(p)
     else:
-        spec = Spectrum(p)
+        from .spectrum.bitset_dp import BitsetSpectrum
+        spec = BitsetSpectrum(p, keep_prefixes=True)
         zm = classify(p, spec=spec)
     points: list[FrontPoint] = []
     points.extend(equality_front(p))
@@ -262,7 +274,7 @@ def build_exact_front(a, use_fallback: bool = True,
     for d in zm.delays:
         if d in covered:
             continue
-        upper = _closure_upper(spec, d) if spec is not None else None
+        upper = _closure_upper(spec, d, p) if spec is not None else None
         if integer or not certify:
             if integer and certify:
                 # PROVEN deficiency identity: for integer profiles the

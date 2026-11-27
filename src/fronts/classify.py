@@ -51,30 +51,38 @@ class ZoneMap:
         return [d for d in self.delays if self.labels[d] == zone]
 
 
-def _spectrum_sets(a, spec: Spectrum | None = None
+def _from_bitset(spec) -> tuple[list[Fraction], list[Fraction]]:
+    """(C_last, residual) from a BitsetSpectrum, plus .crit_spectrum."""
+    n = spec.n
+    c_last = sorted(spec._levels(spec.table[(0, n - 1)]))
+    crit = set()
+    for y in range(n):
+        crit |= spec._levels(spec.table[(0, y)])
+    # mirror the critical Spectrum semantics: the outer bracket
+    # excludes levels below d_min (they are not claimed achievable)
+    crit = sorted(d for d in crit if d >= spec.d_min)
+    spec.crit_spectrum = crit
+    c_last_set = set(c_last)
+    residual = [d for d in crit if d not in c_last_set]
+    return c_last, residual
+
+
+def _spectrum_sets(a, spec=None
                    ) -> tuple[object, list[Fraction], list[Fraction]]:
     """(spec, C_last sorted, residual = C_crit \\ C_last sorted).
 
     Default spec: the bitset word-RAM DP (spectrum.bitset_dp) -- 60x
     faster than the critical-spectrum implementation at N=64 with the
-    same sets.  Semantics note: the returned object's ``.spectrum`` is
-    C_last (full-width prefix levels); the outer bracket C_crit is
-    returned separately and also attached as ``.crit_spectrum``.
+    same sets.  An explicit critical Spectrum is still accepted (has .C).
+    Semantics note: a bitset object's ``.spectrum`` is C_last (full-width
+    prefix levels); the outer bracket C_crit is attached as
+    ``.crit_spectrum``.
     """
     if spec is None:
         from .spectrum.bitset_dp import BitsetSpectrum
         spec = BitsetSpectrum(a, keep_prefixes=True)
-        n = spec.n
-        c_last = sorted(spec._levels(spec.table[(0, n - 1)]))
-        crit = set()
-        for y in range(n):
-            crit |= spec._levels(spec.table[(0, y)])
-        # mirror the critical Spectrum semantics: the outer bracket
-        # excludes levels below d_min (they are not claimed achievable)
-        crit = sorted(d for d in crit if d >= spec.d_min)
-        spec.crit_spectrum = crit
-        c_last_set = set(c_last)
-        residual = [d for d in crit if d not in c_last_set]
+    if not hasattr(spec, "C"):
+        c_last, residual = _from_bitset(spec)
         return spec, c_last, residual
     n = spec.n
     c_last = sorted({d for v in range(n) for d in spec.C[v][0][n - 1]})
