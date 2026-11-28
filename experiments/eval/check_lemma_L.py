@@ -53,7 +53,9 @@ def last_tree_cells(cells, n):
         u, x = stack.pop()
         if u == x:
             continue
-        srcs = sorted(vv for uu, vv in cells if vv == x and uu >= u)
+        srcs = sorted(uu for uu, vv in cells if vv == x and uu >= u)
+        assert srcs and srcs[0] == u and srcs[-1] == x, \
+            f"row {x} chain broken over [{u},{x}]: {srcs}"
         for i in range(len(srcs) - 1):
             yi, z = srcs[i], srcs[i + 1]
             out.add((yi, x))

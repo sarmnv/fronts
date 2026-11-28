@@ -218,7 +218,7 @@ def self_last_tree(cells, n):
         if u == x:
             continue
         # chain of row x restricted to sources >= u
-        srcs = sorted(vv for uu, vv in cells if vv == x and uu >= u)
+        srcs = sorted(uu for uu, vv in cells if vv == x and uu >= u)
         for i in range(len(srcs) - 1):
             yi, z = srcs[i], srcs[i + 1]
             out.add((yi, x))
