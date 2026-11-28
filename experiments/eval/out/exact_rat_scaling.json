@@ -1,0 +1,177 @@
+[
+ {
+  "n": 8,
+  "profile": "head_half",
+  "wall_s": 1.49,
+  "points": 7,
+  "witnessed": 7,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 6
+  },
+  "open_detail": []
+ },
+ {
+  "n": 8,
+  "profile": "bell_half",
+  "wall_s": 0.06,
+  "points": 6,
+  "witnessed": 6,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 3,
+   "real_tail_canonical": 2
+  },
+  "open_detail": []
+ },
+ {
+  "n": 8,
+  "profile": "rand_half",
+  "wall_s": 0.01,
+  "points": 6,
+  "witnessed": 6,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 1,
+   "real_tail_canonical": 5
+  },
+  "open_detail": []
+ },
+ {
+  "n": 12,
+  "profile": "head_half",
+  "wall_s": 0.59,
+  "points": 10,
+  "witnessed": 10,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 9
+  },
+  "open_detail": []
+ },
+ {
+  "n": 12,
+  "profile": "bell_half",
+  "wall_s": 0.32,
+  "points": 10,
+  "witnessed": 10,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 5,
+   "real_tail_canonical": 4
+  },
+  "open_detail": []
+ },
+ {
+  "n": 12,
+  "profile": "rand_half",
+  "wall_s": 0.04,
+  "points": 9,
+  "witnessed": 9,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 6,
+   "real_tail_canonical": 3
+  },
+  "open_detail": []
+ },
+ {
+  "n": 16,
+  "profile": "head_half",
+  "wall_s": 30.09,
+  "points": 14,
+  "witnessed": 14,
+  "open": 1,
+  "provenance": {
+   "open": 1,
+   "equality_lattice": 13
+  },
+  "open_detail": [
+   [
+    "29/2",
+    "open"
+   ]
+  ]
+ },
+ {
+  "n": 16,
+  "profile": "bell_half",
+  "wall_s": 1.63,
+  "points": 14,
+  "witnessed": 14,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 7,
+   "real_tail_canonical": 6
+  },
+  "open_detail": []
+ },
+ {
+  "n": 16,
+  "profile": "rand_half",
+  "wall_s": 0.09,
+  "points": 13,
+  "witnessed": 13,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 11,
+   "real_tail_canonical": 2
+  },
+  "open_detail": []
+ },
+ {
+  "n": 20,
+  "profile": "head_half",
+  "wall_s": 30.27,
+  "points": 17,
+  "witnessed": 17,
+  "open": 1,
+  "provenance": {
+   "open": 1,
+   "equality_lattice": 16
+  },
+  "open_detail": [
+   [
+    "29/2",
+    "open"
+   ]
+  ]
+ },
+ {
+  "n": 20,
+  "profile": "bell_half",
+  "wall_s": 30.2,
+  "points": 18,
+  "witnessed": 18,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "equality_lattice": 9,
+   "real_tail_canonical": 8
+  },
+  "open_detail": []
+ },
+ {
+  "n": 20,
+  "profile": "rand_half",
+  "wall_s": 30.23,
+  "points": 16,
+  "witnessed": 16,
+  "open": 1,
+  "provenance": {
+   "open": 1,
+   "equality_lattice": 15
+  },
+  "open_detail": [
+   [
+    "31/2",
+    "open"
+   ]
+  ]
+ }
+]

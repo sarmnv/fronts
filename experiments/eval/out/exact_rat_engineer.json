@@ -1,0 +1,173 @@
+[
+ {
+  "n": 8,
+  "profile": "head_half",
+  "wall_s": 0.011,
+  "points": 7,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 6
+  }
+ },
+ {
+  "n": 8,
+  "profile": "bell_half",
+  "wall_s": 0.011,
+  "points": 6,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 3,
+   "real_tail_canonical": 2
+  }
+ },
+ {
+  "n": 8,
+  "profile": "rand_half",
+  "wall_s": 0.008,
+  "points": 6,
+  "est": 0,
+  "prov": {
+   "equality_lattice": 1,
+   "real_tail_canonical": 5
+  }
+ },
+ {
+  "n": 12,
+  "profile": "head_half",
+  "wall_s": 0.037,
+  "points": 10,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 9
+  }
+ },
+ {
+  "n": 12,
+  "profile": "bell_half",
+  "wall_s": 0.036,
+  "points": 10,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 5,
+   "real_tail_canonical": 4
+  }
+ },
+ {
+  "n": 12,
+  "profile": "rand_half",
+  "wall_s": 0.037,
+  "points": 9,
+  "est": 0,
+  "prov": {
+   "equality_lattice": 6,
+   "real_tail_canonical": 3
+  }
+ },
+ {
+  "n": 16,
+  "profile": "head_half",
+  "wall_s": 0.131,
+  "points": 14,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 13
+  }
+ },
+ {
+  "n": 16,
+  "profile": "bell_half",
+  "wall_s": 0.085,
+  "points": 14,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 7,
+   "real_tail_canonical": 6
+  }
+ },
+ {
+  "n": 16,
+  "profile": "rand_half",
+  "wall_s": 0.087,
+  "points": 13,
+  "est": 0,
+  "prov": {
+   "equality_lattice": 11,
+   "real_tail_canonical": 2
+  }
+ },
+ {
+  "n": 20,
+  "profile": "head_half",
+  "wall_s": 0.709,
+  "points": 17,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 16
+  }
+ },
+ {
+  "n": 20,
+  "profile": "bell_half",
+  "wall_s": 0.184,
+  "points": 18,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 9,
+   "real_tail_canonical": 8
+  }
+ },
+ {
+  "n": 20,
+  "profile": "rand_half",
+  "wall_s": 0.185,
+  "points": 16,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 15
+  }
+ },
+ {
+  "n": 24,
+  "profile": "head_half",
+  "wall_s": 1.083,
+  "points": 22,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 21
+  }
+ },
+ {
+  "n": 24,
+  "profile": "bell_half",
+  "wall_s": 0.421,
+  "points": 22,
+  "est": 2,
+  "prov": {
+   "lin_real_exact_estimate": 2,
+   "equality_lattice": 10,
+   "real_tail_canonical": 10
+  }
+ },
+ {
+  "n": 24,
+  "profile": "rand_half",
+  "wall_s": 0.381,
+  "points": 22,
+  "est": 1,
+  "prov": {
+   "lin_real_exact_estimate": 1,
+   "equality_lattice": 18,
+   "real_tail_canonical": 3
+  }
+ }
+]
