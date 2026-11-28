@@ -1,0 +1,66 @@
+n8_bellq_s0: recs=0 (gap>0 trees skipped: 0) (19s)
+n8_randq_s1: recs=0 (gap>0 trees skipped: 0) (37s)
+n8_bellq_s1: recs=0 (gap>0 trees skipped: 0) (55s)
+n8_real16_s1: recs=0 (gap>0 trees skipped: 0) (72s)
+n8_bellq_s2: recs=0 (gap>0 trees skipped: 0) (90s)
+n8_real16_s2: recs=0 (gap>0 trees skipped: 0) (109s)
+n8_randq_s3: recs=0 (gap>0 trees skipped: 0) (126s)
+n8_bellq_s3: recs=0 (gap>0 trees skipped: 0) (143s)
+n8_randq_s4: recs=0 (gap>0 trees skipped: 0) (159s)
+n8_bellq_s4: recs=0 (gap>0 trees skipped: 0) (175s)
+n8_bellq_s5: recs=0 (gap>0 trees skipped: 0) (192s)
+n8_real16_s5: recs=0 (gap>0 trees skipped: 0) (208s)
+n7_bellq_s0: recs=0 (gap>0 trees skipped: 0) (209s)
+n7_real16_s0: recs=0 (gap>0 trees skipped: 0) (209s)
+n7_bellq_s1: recs=0 (gap>0 trees skipped: 0) (210s)
+n7_bellq_s2: recs=0 (gap>0 trees skipped: 0) (210s)
+n7_real16_s2: recs=0 (gap>0 trees skipped: 0) (210s)
+n7_randq_s3: recs=0 (gap>0 trees skipped: 0) (211s)
+n7_bellq_s3: recs=0 (gap>0 trees skipped: 0) (211s)
+n7_randq_s4: recs=3 (gap>0 trees skipped: 0) (211s)
+n7_bellq_s4: recs=0 (gap>0 trees skipped: 0) (212s)
+n7_randq_s5: recs=0 (gap>0 trees skipped: 0) (212s)
+n7_bellq_s5: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s0: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s1: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s2: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_real16_s2: recs=4 (gap>0 trees skipped: 0) (212s)
+n6_randq_s3: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s3: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_real16_s3: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s4: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_real16_s4: recs=3 (gap>0 trees skipped: 0) (212s)
+n6_bellq_s5: recs=0 (gap>0 trees skipped: 0) (212s)
+known_half: recs=0 (gap>0 trees skipped: 0) (212s)
+n6_bell2: recs=0 (gap>0 trees skipped: 0) (212s)
+n7_head1: recs=0 (gap>0 trees skipped: 0) (213s)
+n7_rand3: recs=0 (gap>0 trees skipped: 0) (213s)
+n7_rand5: recs=0 (gap>0 trees skipped: 0) (214s)
+n8_rand0: recs=0 (gap>0 trees skipped: 0) (230s)
+n8_head1: recs=0 (gap>0 trees skipped: 0) (247s)
+n8_bell2: recs=0 (gap>0 trees skipped: 0) (264s)
+colleague_d1prime: recs=0 (gap>0 trees skipped: 0) (281s)
+# G-step: ядра индукции одноячеечного ремонта слака
+
+Точек: 157, записей (point, T, v): 10; деревьев оптимальных сетей с gap>0 (вне постановки): 0; деревьев без критичного tagged-листа: 0. Время: 281 с.
+
+## Классы (по (T, v) с o_{{N-1}}=H, K>0)
+- normal (>= 2 хороших ячейки): 7
+- **forced (ровно одна хорошая ячейка): 2**
+- **near_bad (хорошая ячейка только вне 'естественных' строк): 1**
+- **counterexample (хорошей ячейки нет): 0**
+- цепочка unit-шагов неполная (chain_len < K): 0
+
+## (GP) импорт хорошей ячейки из левых нуль-слаковых свидетелей
+- покрыто (good cell in P \\ M_T): 10/10
+- НЕ покрыто: 0
+
+## Counterexample kernels (полный перебор, gamma exact)
+
+## Forced cells
+
+- n6_real16_s2 D=77/16 v=5 K=1 cell=[[3, 4]] GP=да
+- n6_real16_s4 D=41/8 v=5 K=1 cell=[[3, 4]] GP=да
+
+## Неполные цепочки
+
