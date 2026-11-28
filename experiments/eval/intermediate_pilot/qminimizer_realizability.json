@@ -1,0 +1,54 @@
+{
+ "task": "q-minimizer realizability (theorist task 3)",
+ "intermediate_zone_157_points": {
+  "choice_hypothesis": "among q-minimizers with min gamma exists one with gamma<=K: 157/157",
+  "selection_rules": {
+   "min_E_T": {
+    "realizable": 157,
+    "failures": 0
+   },
+   "max_d_T0": {
+    "realizable": 157,
+    "failures": 0
+   },
+   "min_gamma": {
+    "realizable": 157,
+    "failures": 0
+   },
+   "lex_K_d0": {
+    "realizable": 157,
+    "failures": 0
+   }
+  }
+ },
+ "outside_zone_control": {
+  "known_half_deficiency": {
+   "10/3": "q=s_=9",
+   "7/2": "q=s_=8",
+   "4": "q=s_=7",
+   "13/3": "q=s_=9 (формула держится даже тут)"
+  },
+  "D27_global_counterexample": {
+   "profile": [
+    25,
+    8,
+    25,
+    20,
+    22,
+    24
+   ],
+   "D": 27,
+   "s_eq": 10,
+   "q": 9,
+   "qmin": {
+    "B_T": 8,
+    "E_T": 28,
+    "K": 1,
+    "gamma": 2
+   },
+   "gamma_gt_K": true,
+   "note": "ровно как предсказано: вне зоны gamma>K, реализуемость падает, разрыв q<s_="
+  }
+ },
+ "conclusion": "Маршрут через fixed-tree augmentation для s_<=q подтверждён: гипотеза выбора и все 4 правила работают во всех 157 промежуточных точках; контроль D=27 показывает gamma>K именно там, где формула известно ложна."
+}
