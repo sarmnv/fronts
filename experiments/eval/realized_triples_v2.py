@@ -83,7 +83,8 @@ def main():
                         leaf = p[-1][0]
                         if leaf not in tagged:
                             continue
-                        d = len(p)
+                        d = len(p) - 1   # без диагональной leaf-ячейки:
+                        # d = число комбинирующих ячеек = H - b_leaf
                         realized.append({
                             "v": leaf, "x": x, "d": d,
                             "beta": beta(leaf, x, d, n),
