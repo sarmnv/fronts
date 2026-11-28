@@ -1,0 +1,62 @@
+n8_bellq_s0: 266s
+n8_randq_s1: 436s
+n8_bellq_s1: 633s
+n8_real16_s1: 792s
+n8_bellq_s2: 1006s
+n8_real16_s2: 1222s
+n8_randq_s3: 1511s
+n8_bellq_s3: 1752s
+n8_randq_s4: 1838s
+n8_bellq_s4: 1915s
+n8_bellq_s5: 2090s
+n8_real16_s5: 2211s
+n7_bellq_s0: 2216s
+n7_real16_s0: 2218s
+n7_bellq_s1: 2221s
+n7_bellq_s2: 2225s
+n7_real16_s2: 2228s
+n7_randq_s3: 2232s
+n7_bellq_s3: 2234s
+n7_randq_s4: 2235s
+n7_bellq_s4: 2237s
+n7_randq_s5: 2238s
+n7_bellq_s5: 2240s
+n6_bellq_s0: 2240s
+n6_bellq_s1: 2240s
+n6_bellq_s2: 2240s
+n6_real16_s2: 2240s
+n6_randq_s3: 2240s
+n6_bellq_s3: 2240s
+n6_real16_s3: 2241s
+n6_bellq_s4: 2241s
+n6_real16_s4: 2241s
+n6_bellq_s5: 2241s
+known_half: 2241s
+n6_bell2: 2241s
+n7_head1: 2245s
+n7_rand3: 2249s
+n7_rand5: 2254s
+n8_rand0: 2449s
+n8_head1: 2672s
+n8_bell2: 2777s
+colleague_d1prime: 2893s
+# Индукционные ядра для помеченного извлечения (T), широкий пул
+
+Точек: 157; exact-сетей (D(M,b)=H): 6043036; членов пула (v критичен не в последнем дереве): 883480; **ядер (нет безопасного удаления): 1029**; с безопасным удалением: 882451. Время: 2893 с.
+Оценки коллеги по всем допустимым удалениям пула: max dD = 2 (<=1?), max d o_{N-1} = 2 (<=1?)
+
+def-гистограмма членов пула: {"1": 50, "2": 433, "3": 1821, "4": 5449, "5": 13054, "6": 26768, "7": 48319, "8": 77294, "9": 109447, "10": 135090, "11": 142964, "12": 128079, "13": 95471, "14": 57978, "15": 27911, "16": 10246, "17": 2656, "18": 421, "19": 29}
+
+## Ядра
+- n8_bellq_s0 D=7 v=3 cells_N=13 def=4 q=10 S=price=10 B_S=10 E_S=7 subset=True ov=0.71
+- n8_bellq_s0 D=7 v=3 cells_N=14 def=5 q=10 S=price=10 B_S=10 E_S=7 subset=False ov=0.57
+- n8_bellq_s0 D=7 v=3 cells_N=13 def=4 q=10 S=price=10 B_S=10 E_S=7 subset=True ov=0.71
+- n8_bellq_s0 D=51/7 v=4 cells_N=12 def=3 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.43
+- n8_bellq_s0 D=51/7 v=4 cells_N=12 def=3 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.57
+- n8_bellq_s0 D=51/7 v=4 cells_N=11 def=2 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.71
+- n8_bellq_s0 D=51/7 v=4 cells_N=13 def=4 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.71
+- n8_bellq_s0 D=51/7 v=4 cells_N=13 def=4 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.71
+- n8_bellq_s0 D=51/7 v=4 cells_N=12 def=3 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.57
+- n8_bellq_s0 D=51/7 v=4 cells_N=13 def=4 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.57
+- n8_bellq_s0 D=51/7 v=4 cells_N=12 def=3 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.71
+- n8_bellq_s0 D=51/7 v=4 cells_N=11 def=2 q=9 S=price=9 B_S=9 E_S=7 subset=False ov=0.43
