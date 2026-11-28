@@ -105,105 +105,110 @@ def cellmask(cells, n):
 
 # ------------------------------------------------------------------ main
 
+def analyze_profile(name, a, trees_by_n):
+    """Per-profile tree-hypothesis records (see module docstring)."""
+    a = tuple(F(x) for x in a)
+    n = len(a)
+    zm = classify(a)
+    lattice = zm.equality_lattice
+    if n not in trees_by_n:
+        trees_by_n[n] = gen_trees(0, n - 1)
+
+    # exhaustive network data: (mask, cost, delay)
+    nets = []
+    by_delay = {}
+    for rows in all_networks(n):
+        cost, outputs, _ = evaluate_rows(list(rows), a)
+        d = max(outputs)
+        cells = frozenset((y, x) for x, r in enumerate(rows)
+                          for y in range(x + 1) if (r >> y) & 1)
+        nets.append((cellmask(cells, n), cost, d))
+        by_delay.setdefault(d, []).append(cost)
+
+    spec = set(zm.delays)
+    candidates = set()
+    for d_lo, d_hi in zip(lattice, lattice[1:]):
+        for v in range(n):
+            for k in range(0, n):
+                d = a[v] + k
+                if d_lo < d < d_hi:
+                    candidates.add(d)
+
+    replay_bad = 0
+    tree_data = []
+    for t in trees_by_n[n]:
+        dT = tree_level(t, a, 0, n - 1)
+        d0 = left_depth(t)
+        bT = 2 * n - 2 - d0
+        rows, cells = canonical_rows(t, n)
+        cost, outputs, _ = evaluate_rows(rows, a)
+        eT = max(outputs)
+        if cost != bT or outputs[n - 1] != dT:
+            replay_bad += 1
+        tree_data.append((dT, d0, bT, eT, cellmask(cells, n)))
+
+    reports = []
+    for D in sorted(candidates):
+        tD = [td for td in tree_data if td[0] == D]
+        tDeq = [td for td in tD if td[3] == D]
+        b_D = min((td[2] for td in tDeq), default=None)
+        reachable = D in spec
+        s_eq = min(by_delay[D]) if reachable else None
+
+        better_killed = [td for td in tD
+                         if s_eq is not None and td[2] < s_eq
+                         and td[3] > D]
+        q_old = min((td[2] + ceil_fraction(td[3] - D) for td in tD),
+                    default=None)
+        gammas = []
+        for td in tD:
+            if q_old is not None and td[2] + ceil_fraction(td[3] - D) \
+                    == q_old and td[3] > D:
+                base = td[4]
+                best_extra = None
+                for mask, cost, d in nets:
+                    if d == D and (mask & base) == base:
+                        extra = cost - td[2]
+                        if best_extra is None or extra < best_extra:
+                            best_extra = extra
+                gammas.append({"B_T": td[2], "E_T": str(td[3]),
+                               "gamma": best_extra})
+        reports.append({
+            "profile": name, "n": n, "D": str(D),
+            "reachable": reachable, "s_eq": s_eq, "b_D": b_D,
+            "n_T_D": len(tD), "n_T_D_eq": len(tDeq),
+            "q_old": q_old,
+            "r": (s_eq - (zm.c_max - int(D - zm.d_eq)))
+            if reachable else None,
+            "x": str(D - (zm.d_eq + int(D - zm.d_eq))),
+            "counter1_empty_TDeq_on_reachable":
+                reachable and not tDeq,
+            "counter2_bD_neq_s": (s_eq is not None and b_D is not None
+                                  and b_D != s_eq),
+            "killed_better_trees": [
+                {"B_T": td[2], "E_T": str(td[3])}
+                for td in better_killed],
+            "gammas_argmin_q_old": gammas,
+            "replay_bad": replay_bad,
+        })
+    return reports, len(candidates)
+
+
 def main():
     t_start = time.time()
     trees_by_n = {}
     reports = []
-    n_records = 0
     for name, a in pilot_profiles():
-        a = tuple(F(x) for x in a)
-        n = len(a)
-        zm = classify(a)
-        lattice = zm.equality_lattice
-        if n not in trees_by_n:
-            trees_by_n[n] = gen_trees(0, n - 1)
-            print(f"n={n}: {len(trees_by_n[n])} trees", flush=True)
+        recs, ncand = analyze_profile(name, a, trees_by_n)
+        reports.extend(recs)
+        print(f"{name}: candidates={ncand} "
+              f"(reachable: {sum(1 for r in recs if r['reachable'])})",
+              flush=True)
+    write_report(reports, t_start, OUT / "tree_hypothesis.jsonl",
+                 OUT / "tree_report.md")
 
-        # exhaustive network data: (mask, cost, delay)
-        nets = []
-        by_delay = {}
-        for rows in all_networks(n):
-            cost, outputs, _ = evaluate_rows(list(rows), a)
-            d = max(outputs)
-            cells = frozenset((y, x) for x, r in enumerate(rows)
-                              for y in range(x + 1) if (r >> y) & 1)
-            nets.append((cellmask(cells, n), cost, d))
-            by_delay.setdefault(d, []).append(cost)
 
-        spec = set(zm.delays)
-        candidates = set()
-        for d_lo, d_hi in zip(lattice, lattice[1:]):
-            for v in range(n):
-                for k in range(0, n):
-                    d = a[v] + k
-                    if d_lo < d < d_hi:
-                        candidates.add(d)
-
-        replay_bad = 0
-        tree_data = []
-        for t in trees_by_n[n]:
-            dT = tree_level(t, a, 0, n - 1)
-            d0 = left_depth(t)
-            bT = 2 * n - 2 - d0
-            rows, cells = canonical_rows(t, n)
-            cost, outputs, _ = evaluate_rows(rows, a)
-            eT = max(outputs)
-            if cost != bT or outputs[n - 1] != dT:
-                replay_bad += 1
-            tree_data.append((dT, d0, bT, eT, cellmask(cells, n)))
-
-        for D in sorted(candidates):
-            tD = [td for td in tree_data if td[0] == D]
-            tDeq = [td for td in tD if td[3] == D]
-            b_D = min((td[2] for td in tDeq), default=None)
-            reachable = D in spec
-            s_eq = min(by_delay[D]) if reachable else None
-
-            better_killed = [td for td in tD
-                             if s_eq is not None and td[2] < s_eq
-                             and td[3] > D]
-            q_old = min((td[2] + ceil_fraction(td[3] - D) for td in tD),
-                        default=None)
-            gammas = []
-            for td in tD:
-                if q_old is not None and td[2] + ceil_fraction(td[3] - D) \
-                        == q_old and td[3] > D:
-                    base = td[4]
-                    best_extra = None
-                    for mask, cost, d in nets:
-                        if d == D and (mask & base) == base:
-                            extra = cost - td[2]
-                            if best_extra is None or extra < best_extra:
-                                best_extra = extra
-                    gammas.append({"B_T": td[2], "E_T": str(td[3]),
-                                   "gamma": best_extra})
-            rec = {
-                "profile": name, "n": n, "D": str(D),
-                "reachable": reachable, "s_eq": s_eq, "b_D": b_D,
-                "n_T_D": len(tD), "n_T_D_eq": len(tDeq),
-                "q_old": q_old,
-                "counter1_empty_TDeq_on_reachable":
-                    reachable and not tDeq,
-                "counter2_bD_neq_s": (s_eq is not None and b_D is not None
-                                      and b_D != s_eq),
-                "killed_better_trees": [
-                    {"B_T": td[2], "E_T": str(td[3])}
-                    for td in better_killed],
-                "gammas_argmin_q_old": gammas,
-                "replay_bad": replay_bad,
-            }
-            reports.append(rec)
-            n_records += 1
-        print(f"{name}: candidates={len(candidates)} "
-              f"({sum(1 for r in reports if r['profile'] == name and r['reachable'])} "
-              f"reachable), replay_bad={replay_bad}", flush=True)
-
-    out_jsonl = OUT / "tree_hypothesis.jsonl"
-    with open(out_jsonl, "w") as fh:
-        for r in reports:
-            fh.write(json.dumps(r) + "\n")
-
-    # ------------------------------------------------------------- verdict
+def write_report(reports, t_start, jsonl_path, md_path):
     c1 = [r for r in reports if r["counter1_empty_TDeq_on_reachable"]]
     c2 = [r for r in reports if r["counter2_bD_neq_s"]]
     c3 = [r for r in reports if r["killed_better_trees"]]
@@ -241,7 +246,14 @@ def main():
             lines.append(f"- {r['profile']} D={r['D']}: B_T={g['B_T']} "
                          f"E_T={g['E_T']} -> gamma={g['gamma']} "
                          f"(s_={r['s_eq']})")
-    (OUT / "tree_report.md").write_text("\n".join(lines) + "\n")
+    lines += ["", "Распределение r по достижимым точкам:", ""]
+    from collections import Counter
+    lines.append(json.dumps(dict(sorted(
+        Counter(r["r"] for r in reach).items())), ensure_ascii=False))
+    (md_path).write_text("\n".join(lines) + "\n")
+    with open(jsonl_path, "w") as fh:
+        for r in reports:
+            fh.write(json.dumps(r) + "\n")
     print("\n".join(lines[:20]))
 
 
