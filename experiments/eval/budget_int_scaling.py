@@ -4,7 +4,7 @@ from fractions import Fraction as Fr
 from collections import Counter
 from fronts.build import build_budget_front
 
-n = 128
+n = int(sys.argv[1]) if len(sys.argv) > 1 else 128
 rng = random.Random(11)
 profiles = {
     "uniform": (0,) * n,
