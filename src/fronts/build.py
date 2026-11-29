@@ -46,7 +46,8 @@ class FrontPoint:
     size: int | None
     certified: bool
     source: str                 # equality_lattice | tail_dp | lp_certified |
-                                # fallback | open | residual_rejected
+                                # fallback | open | residual_rejected |
+                                # tree_r0_witness | lin_dp_trusted | ...
     status: str = ""
     witness: tuple[int, ...] | None = None
     mode: str = ""              # "exact" | "budget"; set by the builder so a
@@ -253,6 +254,7 @@ def build_exact_front(a, use_fallback: bool = True,
     """
     from .charge_lp.exact_front import certified_point
     from .constructors.real_lin import lin_candidate
+    from .constructors.witness_dp import r0_witness
 
     p = tuple(F(x) for x in a)
     integer = all(x.denominator == 1 for x in p)
@@ -281,6 +283,23 @@ def build_exact_front(a, use_fallback: bool = True,
     for d in zm.delays:
         if d in covered:
             continue
+        if zm.labels.get(d) == "intermediate":
+            # r=0 fast path: a canonical size-C witness (C = ceil(f-D))
+            # certifies the point by the proven Snir-type lower bound
+            # s_=(D) >= f - D_j = C plus replay; no LP / search needed.
+            # A miss is not a proof of r >= 1 -- the point then falls
+            # through to the general algorithm below.
+            w = r0_witness(p, d)
+            if w is not None:
+                rows, c_val = w
+                points.append(FrontPoint(
+                    D=d, size=c_val, certified=True,
+                    source="tree_r0_witness",
+                    status="snir_lower_bound+canonical_replay",
+                    witness=tuple(rows)))
+                if carried is None or c_val < carried[0]:
+                    carried = (c_val, rows)
+                continue
         upper = _closure_upper(spec, d, p) if spec is not None else None
         if integer or not certify:
             if integer and certify:
