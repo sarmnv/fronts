@@ -24,6 +24,7 @@ Every point carries ``certified`` and ``source``; unresolved points keep
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass, field
 from fractions import Fraction
 
@@ -59,6 +60,9 @@ class FrontPoint:
     # feasible witness was found before the search stopped.
     lower: int | None = None
     upper: int | None = None
+    # per-point wall time, seconds (None where not measurable:
+    # tail_dp points come from one batch DP run).
+    wall_s: float | None = None
 
 
 @dataclass
@@ -94,10 +98,13 @@ def _thresholds_dict(p) -> dict:
 
 def equality_front(a) -> list[FrontPoint]:
     """All equality-class points (D_j, C_max - j) with replayed witnesses."""
+    import time as _time
     p = tuple(F(x) for x in a)
+    _t0 = _time.perf_counter()
     zone = th.equality_zone(p, with_witnesses=True)
     d_eq, c_max, f = zone["D_eq"], zone["C_max"], zone["f"]
     out = []
+    _share = (_time.perf_counter() - _t0) / max(1, len(zone["chain"]))
     for j, w in enumerate(zone["chain"]):
         d = d_eq + j
         cost, outputs, _ = evaluate_rows(list(w["rows"]), p)
@@ -106,7 +113,7 @@ def equality_front(a) -> list[FrontPoint]:
         out.append(FrontPoint(D=d, size=cost, certified=True,
                               source="equality_lattice",
                               status="snir_identity+replay",
-                              witness=tuple(w["rows"])))
+                              witness=tuple(w["rows"]), wall_s=_share))
     return out
 
 
@@ -283,6 +290,12 @@ def build_exact_front(a, use_fallback: bool = True,
     for d in zm.delays:
         if d in covered:
             continue
+        _pt0 = time.perf_counter()
+        _pt_from = len(points)
+
+        def _stamp():
+            for _q in points[_pt_from:]:
+                _q.wall_s = time.perf_counter() - _pt0
         if zm.labels.get(d) == "intermediate":
             # r=0 fast path: a canonical size-C witness (C = ceil(f-D))
             # certifies the point by the proven Snir-type lower bound
@@ -299,6 +312,7 @@ def build_exact_front(a, use_fallback: bool = True,
                     witness=tuple(rows)))
                 if carried is None or c_val < carried[0]:
                     carried = (c_val, rows)
+                _stamp()
                 continue
         upper = _closure_upper(spec, d, p) if spec is not None else None
         if integer or not certify:
@@ -320,6 +334,7 @@ def build_exact_front(a, use_fallback: bool = True,
                             witness=tuple(b[1])))
                         if carried is None or b[0] < carried[0]:
                             carried = (b[0], b[1])
+                        _stamp()
                         continue
             else:
                 # rational engineer mode (and integer engineer mode):
@@ -342,12 +357,15 @@ def build_exact_front(a, use_fallback: bool = True,
                             witness=tuple(lin[1])))
                         if carried is None or lin[0] < carried[0]:
                             carried = (lin[0], lin[1])
+                        _stamp()
                         continue
         if integer and certify and not allow_oracle:
             # capped (or replay-failed) deficiency point: stay open
             points.append(FrontPoint(D=d, size=None, certified=False,
                                      source="lin_capped",
                                      status="constructor_capped"))
+            for _q in points[_pt_from:]:
+                _q.wall_s = time.perf_counter() - _pt0
             continue
         budget_target = carried[0] if carried is not None else None
         rec = certified_point(p, d, upper=upper, budget_target=budget_target,
@@ -357,12 +375,15 @@ def build_exact_front(a, use_fallback: bool = True,
         pt = _collapse_if_degenerate(_oracle_point(p, d, rec, exact=True))
         if pt.source == "residual_rejected":
             rejected += 1
+            _stamp()
             continue
         points.append(pt)
         if rec.get("rows") is not None and rec.get("cost") is not None \
                 and math.isfinite(rec["cost"]):
             if carried is None or rec["cost"] < carried[0]:
                 carried = (rec["cost"], rec["rows"])
+        for _q in points[_pt_from:]:
+            _q.wall_s = time.perf_counter() - _pt0
     # unresolved C_crit candidates outside C_last: resolve or report
     for d in zm.residual:
         rec = certified_point(p, d, use_fallback=use_fallback,
@@ -548,6 +569,12 @@ def build_budget_front(a, use_fallback: bool = True,
     for d in zm.delays:
         if d >= zm.d_eq:
             break
+        _pt0 = time.perf_counter()
+        _pt_from = len(points)
+
+        def _stamp():
+            for _q in points[_pt_from:]:
+                _q.wall_s = time.perf_counter() - _pt0
         upper = incumbent
         if integer or not certify:
             lin = lin_candidate(p, d, exact=False, max_calls=lin_max_calls)
@@ -565,6 +592,7 @@ def build_budget_front(a, use_fallback: bool = True,
                         witness=tuple(lin[1])))
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
+                    _stamp()
                     continue
                 if replay_ok and not certify:
                     # engineer mode: uncertified real-Lin estimate
@@ -575,6 +603,7 @@ def build_budget_front(a, use_fallback: bool = True,
                         witness=tuple(lin[1])))
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
+                    _stamp()
                     continue
         if not allow_oracle:
             # no LP switch: an uncomputed deficiency point stays open
@@ -582,6 +611,8 @@ def build_budget_front(a, use_fallback: bool = True,
             points.append(FrontPoint(D=d, size=None, certified=False,
                                      source="lin_capped",
                                      status="constructor_capped"))
+            for _q in points[_pt_from:]:
+                _q.wall_s = time.perf_counter() - _pt0
             continue
         rec = certified_budget_point(p, d, upper=upper,
                                      use_fallback=use_fallback,
@@ -593,12 +624,16 @@ def build_budget_front(a, use_fallback: bool = True,
                 and math.isfinite(rec["cost"]):
             if incumbent is None or rec["cost"] < incumbent[0]:
                 incumbent = (rec["cost"], rec["rows"])
+        for _q in points[_pt_from:]:
+            _q.wall_s = time.perf_counter() - _pt0
     chain = []
     if with_witnesses:
         zone_w = th.equality_zone(p, with_witnesses=True)
         chain = zone_w["chain"]
         if len(chain) != len(zm.equality_lattice):
             raise RuntimeError("witness chain does not cover the lattice")
+    _lat0 = time.perf_counter()
+    _lat_from = len(points)
     for j, d in enumerate(zm.equality_lattice):
         witness = None
         if with_witnesses:
@@ -611,6 +646,10 @@ def build_budget_front(a, use_fallback: bool = True,
                                  source="equality_lattice",
                                  status="budget_zone_formula",
                                  witness=witness))
+    if _lat_from < len(points):
+        _share = (time.perf_counter() - _lat0) / (len(points) - _lat_from)
+        for _q in points[_lat_from:]:
+            _q.wall_s = _share
     info = {"budget_at_or_after_d_ripple": n - 1}
     if with_witnesses:
         cascade = chain[-1]

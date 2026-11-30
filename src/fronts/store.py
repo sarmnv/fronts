@@ -64,6 +64,7 @@ def _front_to_json(front: Front) -> dict:
                 "witness": list(p.witness) if p.witness is not None else None,
                 "lower": p.lower,
                 "upper": p.upper,
+                "wall_s": p.wall_s,
             }
             for p in front.points
         ],
@@ -77,7 +78,8 @@ def _front_from_json(data: dict) -> Front:
                    status=p["status"],
                    witness=tuple(p["witness"]) if p["witness"] is not None
                    else None,
-                   lower=p.get("lower"), upper=p.get("upper"))
+                   lower=p.get("lower"), upper=p.get("upper"),
+                   wall_s=p.get("wall_s"))
         for p in data["points"]
     ]
     return Front(profile=tuple(Fraction(x) for x in data["profile"]),
