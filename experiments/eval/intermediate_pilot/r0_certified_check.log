@@ -1,0 +1,13 @@
+формульных точек: 276; по ширинам: {6: 2, 7: 3, 8: 2, 9: 2, 10: 5, 11: 3, 12: 9, 14: 12, 16: 238}
+[25/276] 1s fails=0
+[50/276] 7s fails=0
+[75/276] 183s fails=0
+Exception ignored in sys.unraisablehook: MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
