@@ -610,6 +610,20 @@ def const2(pair):
 
 # ---- сертификаты ----------------------------------------------------
 
+def _laminar_req(req):
+    """True, если required-интервалы попарно не пересекаются либо
+    вложены (лемма 6; пересечение без вложения отклоняется рано)."""
+    ivals = list(req.values())
+    for i in range(len(ivals)):
+        for j in range(i + 1, len(ivals)):
+            a, b = ivals[i], ivals[j]
+            lo, hi = max(a[0], b[0]), min(a[1], b[1])
+            if lo <= hi and not (a[0] >= b[0] and a[1] <= b[1]
+                                 or b[0] >= a[0] and b[1] <= a[1]):
+                return False
+    return True
+
+
 def certs_I(n):
     """Случай I: одна строка x, 0<y1<y2<z<=x<=n-2."""
     for x in range(3, n - 1):
@@ -627,6 +641,8 @@ def certs_I(n):
                         bit <<= 1
                     if y2 < z - 1:
                         req[bit] = (y2, z - 1)
+                    if not _laminar_req(req):
+                        continue
                     yield {"kind": "I", "x": x, "y1": y1, "y2": y2,
                            "z": z, "forbids": forbids, "req": req,
                            "xs": (x,), "qs": (y1 - 1,)}
@@ -658,6 +674,8 @@ def certs_II(n):
                                 bit <<= 1
                             if not cross and y2 < z2 - 1:
                                 req[bit] = (y2, z2 - 1)
+                            if not _laminar_req(req):
+                                continue
                             q2 = None if y2 - 1 == x1 else y2 - 1
                             yield {"kind": "II", "x1": x1, "y1": y1,
                                    "z1": z1, "x2": x2, "y2": y2, "z2": z2,
@@ -808,16 +826,19 @@ def build_witness_B2(b, chi_bits, dH, Csize, n, cert, target):
         for q in qs:
             if q is not None:
                 w = _root_V(states, key, 0, n - 1, qs, q)
-                if w is None or w.alpha is not None or w.beta1 is not None \
+                if w is None or w.alpha is not None \
                         or w.beta2 is not None:
+                    # P-зависимость невозможна (q < x2 < N-1);
+                    # X2-зависимость невозможна (строка q раньше x2);
+                    # X1-зависимость допустима (косвенный cross-output)
                     return None
-                Ws[q] = w.kappa
+                Ws[q] = w
         if cert["kind"] == "I":
             x, y1, y2, z = cert["x"], cert["y1"], cert["y2"], cert["z"]
             A = vals.get((z, x), (b[x], (chi_bits >> x) & 1))
             Bv = vals.get((y2, z - 1), (b[y2], (chi_bits >> y2) & 1))
             Cv = vals.get((y1, y2 - 1), (b[y1], (chi_bits >> y1) & 1))
-            Q = Ws[y1 - 1]
+            Q = Ws[y1 - 1].eval(None, (0, 0), None)
             W2 = tadd(tmax(A, Bv), 1)
             W1 = tadd(tmax(W2, Cv), 1)
             Op = tadd(tmax(W1, Q), 1)
@@ -828,7 +849,8 @@ def build_witness_B2(b, chi_bits, dH, Csize, n, cert, target):
             x2, y2, z2 = cert["x2"], cert["y2"], cert["z2"]
             A1 = vals.get((z1, x1), (b[x1], (chi_bits >> x1) & 1))
             B1 = vals.get((y1, z1 - 1), (b[y1], (chi_bits >> y1) & 1))
-            Q1 = Ws[y1 - 1]
+            Q1f = Ws[y1 - 1]
+            Q1 = Q1f.eval(None, (0, 0), (0, 0))                 if (Q1f.beta1 is None and Q1f.beta2 is None) else None
             W1 = tadd(tmax(A1, B1), 1)
             O1 = tadd(tmax(W1, Q1), 1)
             A2 = vals.get((z2, x2), (b[x2], (chi_bits >> x2) & 1))
@@ -836,10 +858,10 @@ def build_witness_B2(b, chi_bits, dH, Csize, n, cert, target):
                 B2 = W1
             else:
                 B2 = vals.get((y2, z2 - 1), (b[y2], (chi_bits >> y2) & 1))
-            if y2 - 1 == x1:
-                Q2 = O1
-            else:
-                Q2 = Ws[y2 - 1]
+            # косвенный cross-output: Q2 -- форма Ŵ[q2], подстановка O1;
+            # при q2==x1 форма равна X1 (прямой случай), при q2<x1 --
+            # константа; вырождение в базовый маркер запрещено.
+            Q2 = Ws[y2 - 1].eval(None, O1, None)
             W2 = tadd(tmax(A2, B2), 1)
             O2 = tadd(tmax(W2, Q2), 1)
             X1v, X2v = O1, O2

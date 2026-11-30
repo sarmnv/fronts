@@ -148,10 +148,9 @@ def test_oracle(n):
                             pair_ok = False
                         if not pair_ok:
                             continue
-                        (x1, y1), (x2, y2) = sorted(c1 + c2) and (
-                            min(c1, c2), max(c1, c2))
-                        # сертификатная форма
-                        (x1, y1), (x2, y2) = sorted([c1, c2])
+                        # сертификатная форма; ячейки (source, row)
+                        (y1, x1), (y2, x2) = sorted([c1, c2],
+                                                    key=lambda c: (c[1], c[0]))
                         tg2, _ = dp.tagged_replay(rows2, b, chi)
                         if x1 == x2:
                             x = x1
