@@ -1,0 +1,5 @@
+[100] 21s stats={('zonal', 'K=k'): 4548, ('nonzonal', 'K=k'): 1389} viol=0
+[200] 43s stats={('zonal', 'K=k'): 10810, ('nonzonal', 'K=k'): 4285} viol=0
+[300] 69s stats={('zonal', 'K=k'): 22570, ('nonzonal', 'K=k'): 6119} viol=0
+[400] 94s stats={('zonal', 'K=k'): 33542, ('nonzonal', 'K=k'): 7593} viol=0
+[500] 120s stats={('zonal', 'K=k'): 41126, ('nonzonal', 'K=k'): 11169} viol=0

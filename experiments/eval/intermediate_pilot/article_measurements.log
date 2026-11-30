@@ -1,0 +1,71 @@
+== Часть 1: exact x integer N=128
+exact×int N=128 uniform: 13.8s points=121 open=0
+exact×int N=128 bell: 111.0s points=121 open=0
+exact×int N=128 rand_dense: 71.9s points=121 open=0
+== Часть 3: разбиение по зонам
+zones int N=16 bell: spectrum=0.00s lattice_chain=0.00s rest=0.02s total=0.03s
+zones int N=16 rand_dense: spectrum=0.01s lattice_chain=0.00s rest=0.03s total=0.04s
+zones int N=32 bell: spectrum=0.04s lattice_chain=0.01s rest=0.33s total=0.38s
+zones int N=32 rand_dense: spectrum=0.06s lattice_chain=0.01s rest=0.29s total=0.36s
+zones int N=64 bell: spectrum=0.33s lattice_chain=0.30s rest=7.71s total=8.34s
+zones int N=64 rand_dense: spectrum=0.36s lattice_chain=0.18s rest=4.12s total=4.67s
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+zones real N=16 single_h: spectrum=0.02s lattice_chain=0.00s rest=5881.16s total=5881.19s
+== Часть 2: general LP-метод vs specialized
+general бюджет×integer uniform N=8: 0.0s certified 5/5 | specialized 0.00s
+general бюджет×integer head N=8: 0.0s certified 7/7 | specialized 0.00s
+general бюджет×integer bell N=8: 0.0s certified 6/6 | specialized 0.00s
+general бюджет×integer late N=8: 0.0s certified 6/6 | specialized 0.00s
+general бюджет×integer rand N=8: 0.0s certified 6/6 | specialized 0.00s
+general точный×integer uniform N=8: 0.0s certified 5/5 | specialized 0.00s
+general точный×integer head N=8: 0.0s certified 7/7 | specialized 0.00s
+general точный×integer bell N=8: 0.0s certified 6/6 | specialized 0.00s
+general точный×integer late N=8: 0.0s certified 6/6 | specialized 0.00s
+general точный×integer rand N=8: 0.0s certified 6/6 | specialized 0.00s
+general бюджет×rational uniform_h N=8: 0.1s certified 5/5 | specialized 0.00s
+general бюджет×rational single_h N=8: 1.4s certified 9/9 | specialized 0.00s
+general бюджет×rational single_t N=8: 1.4s certified 9/9 | specialized 0.00s
+general бюджет×rational bell_h N=8: 0.1s certified 6/6 | specialized 0.00s
+general бюджет×rational rand_h N=8: 0.0s certified 6/6 | specialized 0.00s
+general бюджет×rational first_h N=8: 1.3s certified 9/9 | specialized 0.01s
+general бюджет×rational early_h N=8: 1.4s certified 9/9 | specialized 0.01s
+general точный×rational uniform_h N=8: 0.1s certified 5/5 | specialized 0.01s
+general точный×rational single_h N=8: 1.4s certified 9/9 | specialized 0.88s
+general точный×rational single_t N=8: 1.5s certified 9/9 | specialized 0.18s
+general точный×rational bell_h N=8: 0.1s certified 6/6 | specialized 0.01s
+general точный×rational rand_h N=8: 0.0s certified 6/6 | specialized 0.01s
+general точный×rational first_h N=8: 1.2s certified 9/9 | specialized 1.34s
+general точный×rational early_h N=8: 1.3s certified 9/9 | specialized 1.45s
+general бюджет×integer uniform N=16: 0.0s certified 12/12 | specialized 0.02s
+general бюджет×integer head N=16: 0.0s certified 15/15 | specialized 0.01s
+general бюджет×integer bell N=16: 0.0s certified 12/12 | specialized 0.01s
+general бюджет×integer late N=16: 0.0s certified 13/13 | specialized 0.01s
+general бюджет×integer rand N=16: 0.0s certified 12/12 | specialized 0.02s
+general точный×integer uniform N=16: 0.0s certified 12/12 | specialized 0.02s
+general точный×integer head N=16: 0.0s certified 15/15 | specialized 0.02s
+general точный×integer bell N=16: 0.0s certified 12/12 | specialized 0.03s
+general точный×integer late N=16: 0.0s certified 13/13 | specialized 0.02s
+general точный×integer rand N=16: 0.0s certified 12/12 | specialized 0.03s
+general бюджет×rational uniform_h N=16: 10.0s certified 12/12 | specialized 0.03s
+general бюджет×rational single_h N=16: 110.9s certified 23/23 | specialized 0.03s
+general бюджет×rational single_t N=16: 110.9s certified 23/23 | specialized 0.03s
+general бюджет×rational bell_h N=16: 2.9s certified 12/12 | specialized 0.03s
+general бюджет×rational rand_h N=16: 10.0s certified 12/12 | specialized 0.03s
+general бюджет×rational first_h N=16: 26.2s certified 22/23 | specialized 0.06s
+general бюджет×rational early_h N=16: 34.5s certified 21/23 | specialized 0.04s
+general точный×rational uniform_h N=16: 10.0s certified 12/12 | specialized 16.81s
+general точный×rational single_h N=16: 110.9s certified 23/23 | specialized 316.74s
+general точный×rational single_t N=16: 110.9s certified 23/23 | specialized 316.63s
+general точный×rational bell_h N=16: 3.0s certified 12/12 | specialized 1.59s
+general точный×rational rand_h N=16: 10.0s certified 12/12 | specialized 15.79s
+general точный×rational first_h N=16: 25.9s certified 22/23 | specialized 26.20s
+general точный×rational early_h N=16: 34.4s certified 21/23 | specialized 34.42s
+general бюджет×rational single_h N=32: TIMEOUT>600s | specialized 0.23s
+general бюджет×rational uniform_h N=32: 11.2s certified 26/27 | specialized 0.23s
+general бюджет×rational bell_h N=32: 15.0s certified 26/27 | specialized 0.23s
+general точный×rational single_h N=32: TIMEOUT>600s | n/a
+general точный×rational uniform_h N=32: 11.1s certified 26/27 | specialized 30.57s
+general точный×rational bell_h N=32: 15.2s certified 26/27 | specialized 14.72s
+
+ИТОГ 7985s
