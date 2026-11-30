@@ -3,3 +3,21 @@
 [300] 69s stats={('zonal', 'K=k'): 22570, ('nonzonal', 'K=k'): 6119} viol=0
 [400] 94s stats={('zonal', 'K=k'): 33542, ('nonzonal', 'K=k'): 7593} viol=0
 [500] 120s stats={('zonal', 'K=k'): 41126, ('nonzonal', 'K=k'): 11169} viol=0
+[600] 149s stats={('zonal', 'K=k'): 56038, ('nonzonal', 'K=k'): 12661} viol=0
+[700] 177s stats={('zonal', 'K=k'): 68832, ('nonzonal', 'K=k'): 12913} viol=0
+[800] 203s stats={('zonal', 'K=k'): 77026, ('nonzonal', 'K=k'): 14953} viol=0
+[900] 228s stats={('zonal', 'K=k'): 88015, ('nonzonal', 'K=k'): 16806} viol=0
+[1000] 253s stats={('zonal', 'K=k'): 94019, ('nonzonal', 'K=k'): 19527} viol=0
+[1100] 278s stats={('zonal', 'K=k'): 99058, ('nonzonal', 'K=k'): 21143} viol=0
+[1200] 302s stats={('zonal', 'K=k'): 103595, ('nonzonal', 'K=k'): 24039} viol=0
+[1300] 330s stats={('zonal', 'K=k'): 116898, ('nonzonal', 'K=k'): 26387} viol=0
+[1400] 357s stats={('zonal', 'K=k'): 130476, ('nonzonal', 'K=k'): 27141} viol=0
+[1500] 385s stats={('zonal', 'K=k'): 141179, ('nonzonal', 'K=k'): 28129} viol=0
+[1600] 413s stats={('zonal', 'K=k'): 153616, ('nonzonal', 'K=k'): 31096} viol=0
+[1700] 440s stats={('zonal', 'K=k'): 164562, ('nonzonal', 'K=k'): 31348} viol=0
+[1800] 468s stats={('zonal', 'K=k'): 173345, ('nonzonal', 'K=k'): 34081} viol=0
+[1900] 496s stats={('zonal', 'K=k'): 182357, ('nonzonal', 'K=k'): 35968} viol=0
+[2000] 523s stats={('zonal', 'K=k'): 191505, ('nonzonal', 'K=k'): 37729} viol=0
+[2100] 551s stats={('zonal', 'K=k'): 198569, ('nonzonal', 'K=k'): 38992} viol=0
+
+ИТОГ 575s: profiles=2187 stats={('zonal', 'K=k'): 203526, ('nonzonal', 'K=k'): 39119} нарушений: 0
