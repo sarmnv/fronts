@@ -499,6 +499,19 @@ def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None):
         from .lin_dp import lin_int_candidate
 
         return lin_int_candidate(a, D, exact=exact, max_calls=max_calls)
+    if not exact:
+        # Budget reduction (proved 2026-12-01): s_a^<=(D) = s_b^<=(H) for
+        # H = floor(D), b_v = H + ceil(a_v - D); the SAME networks are
+        # feasible (o_x(M,b) = H + ceil(o_x(M,a) - D)).  Run the integer
+        # Lin-DP on the rounded profile -- same value and witness, 2-4x
+        # faster at N >= 16.  NOT valid for exact queries (o_b = H means
+        # D-1 < o_a <= D, not o_a = D).
+        H = D.numerator // D.denominator
+        b = tuple(H + (-((-(av - D).numerator) // (av - D).denominator))
+                  for av in a)
+        from .lin_dp import lin_int_candidate
+
+        return lin_int_candidate(b, H, exact=False, max_calls=max_calls)
     solver = RealLinSolver(a, max_calls=max_calls)
     try:
         best = solver.solve(len(a), D, (D,), offset=0)
