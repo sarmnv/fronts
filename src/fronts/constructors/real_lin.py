@@ -1,12 +1,22 @@
-"""Real-rational AP2 candidate constructor (Lin et al. DAC 2024 adaptation).
+"""Real-rational AP2 constructor (Lin et al. DAC 2024 adaptation).
 
 Vendored from prefixgen_refactored/experiments/arrival_shift/real_lin_dp.py
-(colleague note 2026-11-17).  The integer AP2 recurrence uses only
-comparisons, max, +1 and d-1, so it generalizes to rational input depths;
-this module mirrors LinSolver with exact Fraction levels.  The Theorem-1
-branch pruning (p_{j-1} > p_j + 1) is kept UNCHANGED, but its completeness
-over real-arrival profiles is unproved: results are CANDIDATE incumbents
-only and every returned network must pass independent replay before use.
+(colleague note 2026-11-17).  OPTIMALITY (theorist 2026-12-01): for the
+root query the Fraction recursion is value-equivalent to the INTEGER
+Lin-DP on the rounded profile -- H = floor(D), b_v = H + ceil(a_v - D).
+Indeed o_x(M,b) = H + ceil(o_x(M,a) - D) for every network (cell levels
+commute with integer shifts and with ceil), so the same networks are
+feasible and s_a^<=(D) = s_b^<=(H); the reachable states of the real
+recursion are integer shifts of the integer ones, all transitions and
+the Theorem-1 pruning agree after the shift.  Hence the real recursion
+is exactly as optimal as the integer Lin-DP; a separate real pruning
+theorem is NOT needed.  Arbitrary manual `solve` calls with a foreign
+initial p are not covered (front builders never use them).
+
+The scaled-integer fast path (unit = lcm of denominators) mirrors the
+Fraction recursion with one original depth unit = `unit` scaled units
+(fix 2026-12-01: _depth_xjm_int adds `unit`, not 1).  Candidates are
+still replay-verified by callers before use.
 """
 from __future__ import annotations
 
@@ -125,12 +135,11 @@ class RealLinSolver:
                 valid.append(j)
         return tuple(valid)
 
-    @staticmethod
-    def _depth_xjm_int(p, j):
+    def _depth_xjm_int(self, p, j):
         m = len(p) - 1
         if j == m:
             return p[j]
-        return p[j] + 1  # in scaled units; the step itself is _unit
+        return p[j] + self._unit  # one original depth unit = _unit scaled
 
     def _solve_int(self, n, d, p, offset):
         """Mirror of _solve_frac on scaled integers; level step = unit."""
@@ -404,8 +413,8 @@ def solve_p2_real(n, D, q):
     """Budget s_<= (D; a) for rational arrivals.  Returns (size, cells)."""
     solver = RealLinSolver(q)
     D = Fraction(D)
-    best = solver.solve(n, D + 1, None, 0)
-    cells = _reconstruct(solver, n, D + 1)
+    best = solver.solve(n, D, None, 0)
+    cells = _reconstruct(solver, n, D)
     return best, cells
 
 
