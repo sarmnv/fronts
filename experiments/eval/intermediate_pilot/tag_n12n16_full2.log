@@ -1,0 +1,100 @@
+точек: 266
+[1/266] n12 d25dab6b D=8 t=0.0s states=114 OK
+[2/266] n12 d25dab6b D=9 t=0.0s states=76 OK
+[3/266] n12 d25dab6b D=10 t=0.0s states=43 OK
+[4/266] n12 d25dab6b D=11 t=0.0s states=20 OK
+[5/266] n12 d51e45e9 D=8 t=0.0s states=1579 OK
+[6/266] n12 d51e45e9 D=9 t=0.0s states=1449 OK
+[7/266] n12 d51e45e9 D=10 t=0.0s states=312 OK
+[8/266] n12 d51e45e9 D=11 t=0.0s states=114 OK
+[9/266] n12 d51e45e9 D=12 t=0.0s states=24 OK
+[10/266] n16 00872eb3 D=10 t=0.8s states=101871 OK
+[11/266] n16 00872eb3 D=11 t=0.2s states=27621 OK
+[12/266] n16 00872eb3 D=12 t=0.2s states=23204 OK
+[13/266] n16 00872eb3 D=13 t=0.1s states=13865 OK
+[14/266] n16 00872eb3 D=14 t=0.1s states=8535 OK
+[15/266] n16 00872eb3 D=15 t=0.0s states=5437 OK
+[16/266] n16 00872eb3 D=16 t=0.0s states=3137 OK
+[17/266] n16 00872eb3 D=17 t=0.0s states=236 OK
+[18/266] n16 00872eb3 D=18 t=0.0s states=19 OK
+[19/266] n16 00ca0176 D=17/2 t=0.1s states=19090 OK
+[20/266] n16 00ca0176 D=19/2 t=0.1s states=7074 OK
+[21/266] n16 00ca0176 D=21/2 t=0.0s states=5185 OK
+[22/266] n16 00ca0176 D=23/2 t=0.0s states=4316 OK
+[23/266] n16 00ca0176 D=25/2 t=0.0s states=3878 OK
+[24/266] n16 00ca0176 D=27/2 t=0.0s states=2761 OK
+[25/266] n16 00ca0176 D=29/2 t=0.0s states=6579 OK
+[26/266] n16 00ca0176 D=31/2 t=1.4s states=177325 OK
+[27/266] n16 00ca0176 D=33/2 t=0.1s states=13111 OK
+[28/266] n16 00ca0176 D=35/2 t=0.0s states=811 OK
+[29/266] n16 02d624f8 D=10 t=0.2s states=26542 OK
+[30/266] n16 02d624f8 D=11 t=0.1s states=13747 OK
+[31/266] n16 02d624f8 D=12 t=0.0s states=7413 OK
+[32/266] n16 02d624f8 D=13 t=0.0s states=5009 OK
+[33/266] n16 02d624f8 D=14 t=0.0s states=4974 OK
+[34/266] n16 02d624f8 D=15 t=0.0s states=3289 OK
+[35/266] n16 02d624f8 D=16 t=1.8s states=243029 OK
+[36/266] n16 02d624f8 D=17 t=0.1s states=15541 OK
+[37/266] n16 02d624f8 D=18 t=0.0s states=884 OK
+[38/266] n16 19d004d2 D=9 t=1.0s states=131433 OK
+[39/266] n16 19d004d2 D=10 t=0.4s states=54393 OK
+[40/266] n16 19d004d2 D=11 t=0.3s states=38435 OK
+[41/266] n16 19d004d2 D=12 t=0.2s states=23212 OK
+[42/266] n16 19d004d2 D=13 t=0.1s states=13566 OK
+[43/266] n16 19d004d2 D=14 t=0.0s states=2264 OK
+[44/266] n16 19d004d2 D=15 t=0.0s states=617 OK
+[45/266] n16 19d004d2 D=16 t=0.0s states=304 OK
+[46/266] n16 19d004d2 D=17 t=0.0s states=20 OK
+[47/266] n16 4141c544 D=11/2 t=0.0s states=1732 OK
+[48/266] n16 4141c544 D=13/2 t=0.0s states=5794 OK
+[49/266] n16 4141c544 D=15/2 t=0.2s states=17112 OK
+[50/266] n16 4141c544 D=17/2 t=0.4s states=47032 OK
+[51/266] n16 4141c544 D=19/2 t=1.1s states=120663 OK
+[52/266] n16 4141c544 D=21/2 t=2.3s states=246108 OK
+[53/266] n16 4141c544 D=23/2 t=1.9s states=219166 OK
+[54/266] n16 4141c544 D=25/2 t=0.5s states=58786 OK
+[55/266] n16 4141c544 D=27/2 t=0.1s states=6859 OK
+[56/266] n16 4141c544 D=29/2 t=0.0s states=613 OK
+[57/266] n16 4847f088 D=9 t=0.5s states=78118 OK
+[58/266] n16 4847f088 D=10 t=0.2s states=22973 OK
+[59/266] n16 4847f088 D=11 t=0.1s states=15476 OK
+[60/266] n16 4847f088 D=12 t=0.1s states=12979 OK
+[61/266] n16 4847f088 D=13 t=0.1s states=7521 OK
+[62/266] n16 4847f088 D=14 t=0.0s states=3085 OK
+[63/266] n16 4847f088 D=15 t=0.0s states=518 OK
+[64/266] n16 4847f088 D=16 t=0.0s states=27 OK
+[65/266] n16 4847f088 D=17 t=0.0s states=49 OK
+[66/266] n16 5bf09b15 D=10 t=0.2s states=41011 OK
+[67/266] n16 5bf09b15 D=11 t=0.1s states=20979 OK
+[68/266] n16 5bf09b15 D=12 t=0.0s states=8408 OK
+[69/266] n16 5bf09b15 D=13 t=0.0s states=6052 OK
+[70/266] n16 5bf09b15 D=14 t=0.0s states=4221 OK
+[71/266] n16 5bf09b15 D=15 t=0.0s states=595 OK
+[72/266] n16 5bf09b15 D=16 t=0.0s states=214 OK
+[73/266] n16 5bf09b15 D=17 t=0.0s states=30 OK
+[74/266] n16 5bf09b15 D=18 t=0.0s states=59 OK
+[75/266] n16 6b9a4646 D=19/2 t=0.3s states=45125 OK
+[76/266] n16 6b9a4646 D=21/2 t=1.0s states=151517 OK
+[77/266] n16 6b9a4646 D=23/2 t=7.3s states=915064 OK
+[78/266] n16 6b9a4646 D=25/2 t=23.2s states=2513635 OK
+[79/266] n16 6b9a4646 D=27/2 t=80.8s states=6450145 OK
+[80/266] n16 6b9a4646 D=29/2 t=207.2s states=11956664 OK
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/work/DSE/fronts/experiments/eval/tag_n12n16_full.py", line 105, in <module>
+    main()
+  File "/home/work/DSE/fronts/experiments/eval/tag_n12n16_full.py", line 68, in main
+    ans, auto = r0_tagged(a, D)
+                ^^^^^^^^^^^^^^^
+MemoryError
