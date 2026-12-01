@@ -129,16 +129,18 @@ class PushdownMembership:
                 return
             if r + delta + 1 <= base and delta + 1 <= self.max_chain:
                 yield ("nop", state, ("B", m - 1, r, delta + 1))
+            # floor = delta + t + 1 is monotone in t, and epsilon + t is
+            # the constant delta + 1: bound the loop by the first guard
+            # violation instead of scanning to delta + 1
+            if delta + 1 > self.max_chain:
+                return
             for t in range(1, delta + 2):
-                epsilon = delta - t + 1
                 floor = delta + t + 1
-                if not self._valid_chain(epsilon, t, floor):
-                    continue
-                if floor > self.max_floor or epsilon + t > self.max_chain:
-                    continue
-                if r + floor <= base:
-                    target = ("F", m - 1, r, epsilon, t, floor)
-                    yield from self._push_ones_rules(state, target, t - 1)
+                if floor > self.max_floor or r + floor > base:
+                    break
+                epsilon = delta - t + 1
+                target = ("F", m - 1, r, epsilon, t, floor)
+                yield from self._push_ones_rules(state, target, t - 1)
             return
 
         if kind != "F":
@@ -149,24 +151,24 @@ class PushdownMembership:
         if floor > self.max_floor or epsilon + t > self.max_chain:
             return
         ell = self.ripple_prefix[m - 2]
+        max_gap = self.max_gap
 
         # (E0a), present only for the equality-class terminal chain.
+        # E0a removes the last floor and decreases the remaining floors
+        # by one (s_j' = s_j - 1); a pop exists only for gap <= floor - 2.
         if epsilon == 0 and r + floor <= base:
             if t == 1:
                 yield ("nop", state, ("D", m - 1, r + 1))
             else:
-                for gap in self.gaps:
-                    # E0a removes the last floor and decreases the remaining
-                    # floors by one: s_j' = s_j - 1.
-                    next_floor = floor - gap - 1
-                    if next_floor >= 1 and t - 1 >= 1:
-                        target = ("F", m - 1, r + 1, 0, t - 1, next_floor)
-                        yield ("pop", state, target, (gap,))
+                for gap in range(1, min(max_gap, floor - 2) + 1):
+                    target = ("F", m - 1, r + 1, 0, t - 1, floor - gap - 1)
+                    yield ("pop", state, target, (gap,))
 
-        # Bare-row branches i=0,...,epsilon.
+        # Bare-row branches i=0,...,epsilon.  The depth guard is monotone
+        # in i, so the first violation ends the loop.
         for i in range(epsilon + 1):
             if r + floor + i > base:
-                continue
+                break
             if t + i == 1:
                 if epsilon + 1 <= self.max_chain:
                     yield ("nop", state, ("B", m - 1, r, epsilon + 1))
@@ -174,16 +176,12 @@ class PushdownMembership:
             next_epsilon = epsilon - i + 1
             next_t = t + i - 1
             if t >= 2 and i == 0:
-                # tau^0 without its last component removes the current top gap.
-                for gap in self.gaps:
-                    next_floor = floor - gap
-                    if next_floor < 1 or t - 1 < 1:
-                        continue
-                    if not self._valid_chain(next_epsilon, next_t, next_floor):
-                        continue
-                    if next_floor > self.max_floor or next_epsilon + next_t > self.max_chain:
-                        continue
-                    target = ("F", m - 1, r, next_epsilon, next_t, next_floor)
+                # tau^0 without its last component removes the current top
+                # gap; a pop exists only for gap <= floor - 1, and with
+                # t >= 2 the remaining chain checks hold automatically
+                for gap in range(1, min(max_gap, floor - 1) + 1):
+                    target = ("F", m - 1, r, next_epsilon, next_t,
+                              floor - gap)
                     yield ("pop", state, target, (gap,))
                 continue
             next_floor = floor + i
