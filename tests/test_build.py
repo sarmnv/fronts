@@ -218,3 +218,22 @@ def test_real_tail_witnesses_canonical():
             cost, outs, _ = evaluate_rows(list(p.witness), a)
             assert cost == p.size
             assert max(outs) == p.D
+
+
+def test_deficiency_band_intermediate_filtered():
+    # полоса дефекта с постоянством s_<=: s(4) == s(13/3) == 7,
+    # точка 13/3 -- промежуточная (равенство размера с предыдущей
+    # достижимой задержкой) и фильтруется из бюджетного фронта
+    # по равенству, без LP
+    a = [Fraction(1, 2), 0, 0, 1, Fraction(1, 3), 0]
+    f = fronts.build_budget_front(a, allow_oracle=False)
+    ds = [p.D for p in f.points]
+    assert Fraction(13, 3) not in ds
+    assert Fraction(4) in ds
+    sizes = [p.size for p in f.points]
+    assert sizes == sorted(sizes, reverse=True)      # шаги строго убывают
+    assert all(s is not None for s in sizes)
+    # значения при этом верные: LP-оракул подтверждает s(4)=s(13/3)=7
+    from fronts.charge_lp.exact_front import certified_budget_point
+    rec = certified_budget_point(a, Fraction(13, 3), timeout_s=30.0)
+    assert rec.get("cost") == 7

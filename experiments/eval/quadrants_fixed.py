@@ -35,6 +35,22 @@ EXACT_RAT_HARD_LIMIT_S = 420.0
 # и может его превысить
 PER_POINT_TIMEOUT_S = 60.0
 
+# каждый построенный фронт сразу уходит в db/ (см. db/README.md):
+# замеры не должны терять посчитанное, база для этого и существует
+DB = Path("/home/work/DSE/fronts/db")
+_STORE = None
+
+
+def _save_front(f) -> None:
+    global _STORE
+    if _STORE is None:
+        from fronts.store import FrontStore
+        _STORE = FrontStore(DB)
+    try:
+        _STORE.put(f)
+    except Exception as e:  # запись в базу не должна ронять замер
+        print(f"  store.put: {type(e).__name__}: {e}", flush=True)
+
 
 def _exact_rat_child(a, timeout_s, q):
     import time as _t
@@ -65,6 +81,7 @@ def run(quad, name, a, builder):
     t0 = time.monotonic()
     f = builder(a)
     dt = time.monotonic() - t0
+    _save_front(f)
     src = Counter(p.source for p in f.points)
     row = {
         "quadrant": quad, "profile": name, "n": len(a),

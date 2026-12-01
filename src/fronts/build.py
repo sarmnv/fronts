@@ -586,6 +586,15 @@ def build_budget_front(a, use_fallback: bool = True,
     (plus value N-1 for every D >= D_ripple).  timeout_s is per point;
     the running incumbent (best budget-feasible network so far) is passed
     as the upper witness of every later query.
+
+    Deficiency-band intermediate points: s_<= is nonincreasing, so a
+    band point whose size EQUALS the size of the previous step carries
+    no new information (the function is constant across it; the previous
+    witness, being shallower, attests it).  Such points are filtered
+    from the front by size equality alone -- no extra LP query is
+    needed, the neighbor value is already computed.  Equally sized
+    consecutive achievable delays are exactly the band's constant
+    segments, so the filter loses nothing.
     """
     from .charge_lp.exact_front import certified_budget_point
     from .constructors.real_lin import lin_candidate
@@ -597,6 +606,7 @@ def build_budget_front(a, use_fallback: bool = True,
     points: list[FrontPoint] = []
     incumbent = None            # (cost, rows), replay-verified upstream
     seeded = False              # classic-constructor upper bound applied
+    last_size = None            # size of the last kept band step
     for d in zm.delays:
         if d >= zm.d_eq:
             break
@@ -631,6 +641,11 @@ def build_budget_front(a, use_fallback: bool = True,
                     # the budget reduction to the integer query
                     # (s_a^<=(D) = s_b^<=(H)) routes through the same
                     # integer Lin-DP; replay here is on the original a.
+                    if last_size is not None and lin[0] == last_size:
+                        # band intermediate point: s_<= constant across
+                        # it, the kept previous step attests this budget
+                        _stamp()
+                        continue
                     if integer:
                         _src, _st = "lin_dp_trusted", "lin_theorem+replay"
                     else:
@@ -641,17 +656,22 @@ def build_budget_front(a, use_fallback: bool = True,
                         source=_src,
                         status=_st,
                         witness=tuple(lin[1])))
+                    last_size = lin[0]
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
                     _stamp()
                     continue
                 if replay_ok and not certify:
                     # engineer mode: uncertified real-Lin estimate
+                    if last_size is not None and lin[0] == last_size:
+                        _stamp()
+                        continue
                     points.append(FrontPoint(
                         D=d, size=lin[0], certified=False,
                         source="lin_real_estimate",
                         status="uncertified_constructor",
                         witness=tuple(lin[1])))
+                    last_size = lin[0]
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])
                     _stamp()
@@ -670,7 +690,14 @@ def build_budget_front(a, use_fallback: bool = True,
                                      max_denominator=max_denominator,
                                      timeout_s=timeout_s)
         pt = _oracle_point(p, d, rec, exact=False)
+        if pt.size is not None and pt.size == last_size:
+            # band intermediate point (constant s_<= segment), see above
+            for _q in points[_pt_from:]:
+                _q.wall_s = time.perf_counter() - _pt0
+            continue
         points.append(pt)
+        if pt.size is not None:
+            last_size = pt.size
         if rec.get("rows") is not None and rec.get("cost") is not None \
                 and math.isfinite(rec["cost"]):
             if incumbent is None or rec["cost"] < incumbent[0]:

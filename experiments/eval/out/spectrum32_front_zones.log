@@ -1,0 +1,15 @@
+uniform {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (0, 0, 0, 0)}
+head {'deficiency': (1, 1, 0, 0), 'equality': (29, 29, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (0, 0, 0, 0)}
+bell {'deficiency': (1, 1, 0, 0), 'equality': (23, 23, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (3, 0, 0, 3)}
+late {'deficiency': (0, 0, 0, 0), 'equality': (25, 25, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (3, 0, 0, 3)}
+rand {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (0, 0, 0, 0)}
+uniform_h {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (0, 0, 0, 0)}
+single_h {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (25, 0, 0, 25), 'tail': (1, 0, 0, 1)}
+single_t {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (25, 0, 0, 25), 'tail': (1, 0, 0, 1)}
+bell_h {'deficiency': (1, 1, 0, 0), 'equality': (23, 23, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (3, 0, 0, 3)}
+rand_h {'deficiency': (1, 1, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (0, 0, 0, 0)}
+first_h {'deficiency': (2, 2, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (25, 0, 0, 25), 'tail': (0, 0, 0, 0)}
+early_h {'deficiency': (2, 2, 0, 0), 'equality': (26, 26, 0, 0), 'intermediate': (25, 0, 0, 25), 'tail': (0, 0, 0, 0)}
+randq {'deficiency': (18, 0, 18, 0), 'equality': (30, 30, 0, 0), 'intermediate': (218, 0, 0, 218), 'tail': (0, 0, 0, 0)}
+bellq {'deficiency': (0, 0, 0, 0), 'equality': (21, 21, 0, 0), 'intermediate': (0, 0, 0, 0), 'tail': (9, 0, 0, 9)}
+DONE
