@@ -77,7 +77,32 @@ def _as_int_arrivals(q) -> tuple[int, ...]:
 
 
 class LinSolver:
-    """Integer DP solver for P1(N, D) and P2(N, D, Q)."""
+    """Integer DP solver for P1(N, D) and P2(N, D, Q).
+
+    The m>0 AP1 branch (nontrivial constructor profile p) is verified
+    directly, not only via the P2 pipeline: experiments/eval/
+    ap1_witness.py checks AP1(14,4,[8,6,4]) and AP1(8,3,[6,4,3]) with
+    an independent replay (min-depth fanin closure over the emitted
+    cells + the fully-connected constructor G + inputs at depths
+    p_1..p_m); both satisfy depth(x_{m+1,m+n}) <= d and
+    depth(x_{1,i}) <= p0 exactly, and the reconstructed size matches
+    the DP state cost.  NOTE the replay must index input depths as
+    p_i (x_i, i = 1..m) -- p_0 is the output deadline, NOT an input
+    depth; an off-by-one there fabricates a spurious p0+2 violation.
+
+    Depth convention for the free constructor nodes (used by the DP
+    pricing and the replay):
+
+        depth(x_{j,m}) = p_j + 1   for j < m,
+        depth(x_{m,m}) = p_m       (x_{m,m} = x_m is a raw input).
+
+    The j = m case is NOT p_m + 1; the optimal branches of both
+    checked instances use j = m, so the case distinction matters.
+
+    reconstruct for a top-level m>0 state starts from the bit spans
+    (i, i), i = 1..m (the m constructor inputs); the P2 pipeline never
+    exercises that entry itself (it always starts at p=(D,), m=0).
+    """
 
     def __init__(self, q=None, max_calls: int | None = None) -> None:
         self._q = _as_int_arrivals(q) if q is not None else None
@@ -86,6 +111,10 @@ class LinSolver:
         self._calls = 0
         self._hits = 0
         self.max_calls = max_calls
+        # branch-and-bound cap for the CURRENT top-level query (set via
+        # solve_with_cap): states that cannot beat the cap are pruned.
+        # Constant within one query, so cache keys stay consistent.
+        self._cap: int | None = None
 
     @property
     def calls(self) -> int:
@@ -95,6 +124,22 @@ class LinSolver:
         if self._uniform:
             return (n, d, p)
         return (n, d, p, offset)
+
+    def solve_with_cap(self, n, d, p=None, offset=0, cap: int | None = None):
+        """solve() as branch-and-bound: totals ABOVE cap are pruned.
+        Returns the true optimum when it is <= cap, otherwise a value
+        > cap (a certified lower bound).  Sound because all step costs
+        are non-negative: any partial total > cap can never lead to a
+        root total <= cap.  Ties at exactly cap are kept so a query
+        seeded with a feasible incumbent of cost cap still certifies
+        the point when the optimum equals it.
+        """
+        old = self._cap
+        self._cap = cap
+        try:
+            return self.solve(n, d, p, offset)
+        finally:
+            self._cap = old
 
     def solve(self, n, d, p=None, offset=0) -> int:
         """Minimum size of AP1(n, d, p); P2 via constructor arrivals.
@@ -118,6 +163,7 @@ class LinSolver:
         best = INF
         choice = None
         m = len(p) - 1
+        cap = self._cap
 
         if not self._uniform and self._q is not None and n > 1:
             segment = self._q[offset:offset + n]
@@ -149,7 +195,7 @@ class LinSolver:
                     right_p = (p[0], d - 1)
                     for left_width in range(1, n):
                         lc = self.solve(left_width, d - 1, p, offset)
-                        if lc >= INF:
+                        if lc >= INF or (cap is not None and lc > cap):
                             continue
                         rc = self.solve(n - left_width, d - 1, right_p,
                                         offset + left_width)
@@ -171,13 +217,15 @@ class LinSolver:
                     best_lw = 0
                     for left_width in range(1, n):
                         lc = self.solve(left_width, d - 1, p, offset)
-                        if lc >= INF:
+                        if lc >= INF or (cap is not None and lc > cap):
                             continue
                         rc = self.solve(n - left_width, d - 1, right_p,
                                         offset + left_width)
                         if rc >= INF:
                             continue
                         total = step_cost + lc + rc
+                        if cap is not None and total > cap:
+                            continue
                         if total < best_for_j:
                             best_for_j = total
                             best_lw = left_width
@@ -194,7 +242,8 @@ class LinSolver:
             for i in range(m + 1, m + n):
                 left_width = i - m
                 left_cost = self.solve(left_width, d - 1, p, offset)
-                if left_cost >= INF:
+                if left_cost >= INF or (cap is not None
+                                        and left_cost > cap):
                     continue
                 if m == 0:
                     right_p = (p[0], d - 1)
@@ -232,11 +281,18 @@ class LinSolver:
         return self._cache[key][1]
 
     def reconstruct(self, n, d, p=None, offset=0) -> set[tuple[int, int]]:
-        """Set of prefix cells as original 1-indexed (a, b) spans."""
+        """Set of prefix cells as original 1-indexed (a, b) spans.
+
+        Only the ADDED cells are emitted (AP1 counts nodes to add; the
+        host prefix G over inputs 1..m is given).  The top-level spans
+        are the m constructor prefixes (a, m), a = 1..m.
+        """
         if p is None:
             p = (d,)
+        m = len(p) - 1
         cells: set[tuple[int, int]] = set()
-        self._reconstruct_global(n, d, p, 1, [], cells, offset)
+        spans0 = [(i, i) for i in range(1, m + 1)]
+        self._reconstruct_global(n, d, p, 1, spans0, cells, offset)
         return cells
 
     def _reconstruct_global(self, n, d, p, start, spans, cells, offset=0):
@@ -273,13 +329,18 @@ class LinSolver:
 
 
 def lin_int_candidate(a, D, exact: bool = False,
-                      max_calls: int | None = None):
+                      max_calls: int | None = None,
+                      upper: int | None = None):
     """Replay-verified integer-Lin witness for a budget/exact query, or None.
 
     Integer arrival profiles only (ValueError on fractions).  Returns
     (cost, rows) whose replayed delay satisfies the query (<= D budget,
     == D exact), or None when the DP finds nothing, exceeds its state
     budget, or the candidate does not replay to the requested delay.
+    upper: branch-and-bound bound -- totals above upper are pruned; a
+    witness is returned when the optimum is <= upper (ties kept), so an
+    incumbent of equal cost still certifies the point.  None disables
+    pruning (unconstrained optimum).
     """
     from ..cellmap.model import F, evaluate_rows
 
@@ -288,13 +349,24 @@ def lin_int_candidate(a, D, exact: bool = False,
     if D.denominator != 1:
         raise ValueError("integer Lin-DP needs an integer budget D")
     q = _as_int_arrivals(a_frac)
+    # shift normalization: o_x(M, q - c) = o_x(M, q) - c for every
+    # network (cell levels commute with the input shift by induction),
+    # so (q, D) and (q - c, D - c), c = min(q), have exactly the same
+    # feasible networks and sizes.  c shrinks the DP depth by min(q);
+    # c > D means even the cheapest input violates the budget (INF).
+    c = min(q)
+    q = tuple(v - c for v in q)
+    D_int = int(D) - c
+    if D_int < 0:
+        return None
     n = len(q)
     solver = LinSolver(q, max_calls=max_calls)
     try:
-        best = solver.solve(n, int(D), (int(D),), offset=0)
-        if best >= INF:
+        best = solver.solve_with_cap(n, D_int, (D_int,), offset=0,
+                                     cap=upper)
+        if best >= INF or (upper is not None and best > upper):
             return None
-        cells = solver.reconstruct(n, int(D), (int(D),), offset=0)
+        cells = solver.reconstruct(n, D_int, (D_int,), offset=0)
     except LinStateBudgetExceeded:
         return None
     except (ValueError, KeyError, IndexError):

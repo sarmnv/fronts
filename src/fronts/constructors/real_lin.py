@@ -480,7 +480,8 @@ def solve_p2_real(n, D, q):
     return best, cells_to_cellmap(n, cells)
 
 
-def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None):
+def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None,
+                  upper: int | None = None):
     """Replay-verified real-Lin witness for a budget/exact query, or None.
 
     Returns (cost, rows) whose replayed delay satisfies the query
@@ -488,6 +489,8 @@ def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None):
     fails, exceeds its state budget (the AP2 state space grows
     exponentially with D), or its candidate does not replay to the
     requested delay.  The candidate is NEVER trusted before replay.
+    upper: branch-and-bound bound -- totals above upper are pruned; a
+    witness is returned when the optimum is <= upper (ties kept).
     """
     from ..cellmap.model import F, evaluate_rows
 
@@ -498,7 +501,8 @@ def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None):
         # arithmetic); the real-rational solver below is our extension
         from .lin_dp import lin_int_candidate
 
-        return lin_int_candidate(a, D, exact=exact, max_calls=max_calls)
+        return lin_int_candidate(a, D, exact=exact, max_calls=max_calls,
+                                 upper=upper)
     if not exact:
         # Budget reduction (proved 2026-12-01): s_a^<=(D) = s_b^<=(H) for
         # H = floor(D), b_v = H + ceil(a_v - D); the SAME networks are
@@ -511,7 +515,8 @@ def lin_candidate(a, D, exact: bool = False, max_calls: int | None = None):
                   for av in a)
         from .lin_dp import lin_int_candidate
 
-        return lin_int_candidate(b, H, exact=False, max_calls=max_calls)
+        return lin_int_candidate(b, H, exact=False, max_calls=max_calls,
+                                 upper=upper)
     solver = RealLinSolver(a, max_calls=max_calls)
     try:
         best = solver.solve(len(a), D, (D,), offset=0)

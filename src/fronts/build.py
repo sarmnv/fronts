@@ -205,6 +205,27 @@ def _closure_upper(spec, d, a):
         return None
 
 
+def _classic_seed(p, d, n):
+    """Cheapest classic network (replayed on p) that fits depth d.
+
+    Returns (cost, rows) or None.  Classic constructions are independent
+    of arrivals in structure; the replay on the actual profile both checks
+    the depth budget and prices the network in the front's size metric.
+    """
+    from .constructors.classic import brent_kung, kogge_stone, ripple, \
+        sklansky
+    best = None
+    for make in (brent_kung, sklansky, kogge_stone, ripple):
+        rows = make(n)
+        try:
+            cost, outputs, _ = evaluate_rows(rows, p)
+        except ValueError:
+            continue
+        if max(outputs) <= d and (best is None or cost < best[0]):
+            best = (cost, tuple(rows))
+    return best
+
+
 def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
     """lower == upper closes the point even when the search timed out:
     ceil(L) <= s(D) <= U with U == ceil(L) pins s(D) exactly."""
@@ -220,11 +241,12 @@ def _collapse_if_degenerate(pt: FrontPoint) -> FrontPoint:
 
 def build_exact_front(a, use_fallback: bool = True,
                       max_denominator: int = 10 ** 6,
-                      timeout_s: float | None = None,
+                      timeout_s: float = None,
                       certify: bool = True,
                       lin_max_calls: int = 3_000_000,
                       allow_oracle: bool = False,
-                      with_witnesses: bool = False) -> Front:
+                      with_witnesses: bool = False,
+                      trust_lin: bool = True) -> Front:
     """Full certified exact front: simple cases + general algorithm.
 
     timeout_s is a SOFT per-point wall-clock limit covering the exact-LP
@@ -248,6 +270,10 @@ def build_exact_front(a, use_fallback: bool = True,
     A capped/replay-failed point stays open (source="lin_capped") unless
     allow_oracle=True switches it to the LP oracle.  Rational certified
     fronts always use the oracle (no theorem applies there).
+
+    trust_lin=False disables the proven integer fast path (every
+    deficiency point is certified by the LP oracle instead) -- the
+    general-method baseline for comparisons.
 
     lin_max_calls: state budget of the Lin constructor (default 3M --
     measured sufficient at N<=128, where the old 300k cap fired on 4
@@ -316,14 +342,15 @@ def build_exact_front(a, use_fallback: bool = True,
                 continue
         upper = _closure_upper(spec, d, p) if spec is not None else None
         if integer or not certify:
-            if integer and certify:
+            if integer and certify and trust_lin:
                 # PROVEN deficiency identity: for integer profiles the
                 # exact front coincides with the budget front throughout
                 # the deficiency band, so only the BUDGET Lin query is
                 # needed -- Lin's theorem + the identity, replay-guarded.
                 # The expensive exact-Lin query is skipped entirely.
                 b = lin_candidate(p, d, exact=False,
-                                  max_calls=lin_max_calls)
+                                  max_calls=lin_max_calls,
+                                  upper=carried[0] if carried else None)
                 if b is not None:
                     cost, outputs, _ = evaluate_rows(list(b[1]), p)
                     if cost == b[0] and max(outputs) <= d:
@@ -569,9 +596,17 @@ def build_budget_front(a, use_fallback: bool = True,
     zm = classify(p)
     points: list[FrontPoint] = []
     incumbent = None            # (cost, rows), replay-verified upstream
+    seeded = False              # classic-constructor upper bound applied
     for d in zm.delays:
         if d >= zm.d_eq:
             break
+        if incumbent is None and not seeded:
+            # classic networks (Brent-Kung / Sklansky / Kogge-Stone) are
+            # valid budget witnesses at any depth they replay into; the
+            # cheapest feasible one seeds the branch-and-bound incumbent
+            # so the FIRST deficiency point already carries an upper.
+            seeded = True
+            incumbent = _classic_seed(p, d, n)
         _pt0 = time.perf_counter()
         _pt_from = len(points)
 
@@ -583,7 +618,8 @@ def build_budget_front(a, use_fallback: bool = True,
             # trust_lin also enters for RATIONAL certified fronts: the
             # proven budget reduction sends the query through the
             # integer Lin-DP, so the certified trusted path applies
-            lin = lin_candidate(p, d, exact=False, max_calls=lin_max_calls)
+            lin = lin_candidate(p, d, exact=False, max_calls=lin_max_calls,
+                                upper=upper[0] if upper else None)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
             if lin is not None:

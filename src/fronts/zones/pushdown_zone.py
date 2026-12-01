@@ -28,6 +28,8 @@ class PushdownMembership:
     def __init__(self, arrivals, max_gap: int | None = None):
         self.a = c._profile(arrivals)
         self.n = len(self.a)
+        if self.n == 0:
+            raise ValueError("empty profile")
 
         ell = self.a[0]
         self.ripple_prefix = [ell]
@@ -41,19 +43,29 @@ class PushdownMembership:
         self._initial_r = self.f - self.a[0]
 
         self.max_gap = self.n + 1 if max_gap is None else int(max_gap)
+        if self.max_gap < self.n + 1:
+            # a smaller cap keeps the automaton sound but can silently
+            # lose completeness; refuse instead of reporting a
+            # polynomial-worst-case claim over a truncated system
+            raise ValueError(
+                f"max_gap={max_gap} < n+1={self.n + 1}: the pushdown "
+                "system may become incomplete")
         self.gaps = tuple(range(1, self.max_gap + 1))
         self.symbols = self.gaps + (BOTTOM,)
         self.max_chain = self.n + 2
         self.max_floor = 3 * self.n + 3
 
-        self.states: set[tuple] = {FIN}
         self._state_ids: dict[tuple, int] = {FIN: 0}
         self._state_repr: list[tuple] = [FIN]
-        self._expanded_states: set[int] = set()
+        self._expanded: bytearray = bytearray(1)
         self.rules: set[tuple] = set()
         self.summaries: dict[tuple[int, int], set[int]] = {
             (0, g): {0} for g in self.symbols
         }
+        # gaps with a nonempty summary bucket per state, so nop/push/
+        # child1 propagation iterates only live (state, gap) pairs
+        # instead of scanning all symbols
+        self._active_gaps: dict[int, set[int]] = {0: set(self.symbols)}
         self._nop_index: dict[int, list[int]] = {}
         self._inc_index: dict[tuple[int, int], list[int]] = {}
         self._child1_index: dict[tuple[int, int], list[int]] = {}
@@ -62,7 +74,8 @@ class PushdownMembership:
             (0, g, 0) for g in self.symbols
         ]
         self._processed = 0
-        self._wall_s = 0.0
+        self._construct_s = 0.0
+        self._saturate_s = 0.0
 
     # ------------------------------------------------------------------
     # state/rule construction
@@ -217,7 +230,7 @@ class PushdownMembership:
             state_id = len(self._state_repr)
             self._state_ids[state] = state_id
             self._state_repr.append(state)
-            self.states.add(state)
+            self._expanded.extend(b"\x00" * (state_id + 1 - len(self._expanded)))
         return state_id
 
     def _add_rule(self, rule: tuple) -> None:
@@ -233,9 +246,9 @@ class PushdownMembership:
 
     def _add_state(self, state: tuple) -> None:
         state_id = self._id_for_state(state)
-        if state == FIN or state_id in self._expanded_states:
+        if state == FIN or self._expanded[state_id]:
             return
-        self._expanded_states.add(state_id)
+        self._expanded[state_id] = 1
         for rule in self._rules_for(state):
             self._add_rule(rule)
 
@@ -249,6 +262,7 @@ class PushdownMembership:
         if bucket is None:
             bucket = set()
             self.summaries[key] = bucket
+            self._active_gaps.setdefault(source, set()).add(gap)
         if target in bucket:
             return False
         bucket.add(target)
@@ -268,8 +282,8 @@ class PushdownMembership:
 
         if kind == "nop":
             self._nop_index.setdefault(target, []).append(source)
-            for gap in self.symbols:
-                for result in tuple(self.summaries.get((target, gap), ())):
+            for gap in self._active_gaps.get(target, ()):
+                for result in tuple(self.summaries[(target, gap)]):
                     self._add_summary(source, gap, result)
             return
 
@@ -285,8 +299,8 @@ class PushdownMembership:
             pushed = rule[3]
             self._child1_index.setdefault((target, pushed), []).append(source)
             for middle in tuple(self.summaries.get((target, pushed), ())):
-                for lower in self.symbols:
-                    for result in tuple(self.summaries.get((middle, lower), ())):
+                for lower in self._active_gaps.get(middle, ()):
+                    for result in tuple(self.summaries[(middle, lower)]):
                         self._add_summary(source, lower, result)
 
     def _process_summary(self, state: int, gap: int, target: int) -> None:
@@ -303,8 +317,8 @@ class PushdownMembership:
         if child1_rules:
             self._child1_by_mid.setdefault(target, []).append((state, gap))
             for source in child1_rules:
-                for lower in self.symbols:
-                    for result in tuple(self.summaries.get((target, lower), ())):
+                for lower in self._active_gaps.get(target, ()):
+                    for result in tuple(self.summaries[(target, lower)]):
                         self._add_summary(source, lower, result)
 
         # ``state,gap,target`` is a child2 summary: state is the intermediate
@@ -319,7 +333,7 @@ class PushdownMembership:
             state, gap, target = self._summary_queue.pop()
             self._processed += 1
             self._process_summary(state, gap, target)
-        self._wall_s += perf_counter() - t0
+        self._saturate_s += perf_counter() - t0
 
     # ------------------------------------------------------------------
     # public queries
@@ -334,7 +348,9 @@ class PushdownMembership:
             raise ValueError("size must be an integer residual r=f-d")
         start = ("D", self.n, residual.numerator)
         start_id = self._id_for_state(start)
+        t0 = perf_counter()
         self._add_state(start)
+        self._construct_s += perf_counter() - t0
         self._saturate()
         return 0 in self.summaries.get((start_id, BOTTOM), ())
 
@@ -361,12 +377,14 @@ class PushdownMembership:
     def stats(self) -> dict:
         return {
             "algorithm": "pushdown_summary_saturation",
-            "states": len(self.states),
-            "expanded_states": len(self._expanded_states),
+            "states": len(self._state_repr),
+            "expanded_states": sum(self._expanded),
             "rules": len(self.rules),
             "summaries": sum(len(v) for v in self.summaries.values()),
             "iterations": self._processed,
-            "wall_s": round(self._wall_s, 6),
+            "construction_wall_s": round(self._construct_s, 6),
+            "saturation_wall_s": round(self._saturate_s, 6),
+            "wall_s": round(self._construct_s + self._saturate_s, 6),
             "max_gap": self.max_gap,
             "polynomial_worst_case_claimed": True,
         }

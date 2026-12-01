@@ -92,3 +92,41 @@ def test_int_lin_matches_certified_db():
             assert cand[0] <= size, (file, D)
         checked += 1
     assert checked > 20
+
+
+def test_branch_and_bound_cap():
+    # upper=bound: cap=opt+1 и cap=opt дают тот же оптимум (равенство
+    # сохраняется -- сид равной стоимости должен сертифицировать точку),
+    # cap=opt-1 отсекает всё (None).
+    from fronts.constructors.lin_dp import LinSolver
+    for q in (None, (0, 2, 1, 0, 3, 0, 1, 2)):
+        s = LinSolver(q)
+        opt = s.solve(8, 8, (8,), 0)
+        assert opt < 10 ** 17
+        s2 = LinSolver(q)
+        assert s2.solve_with_cap(8, 8, (8,), 0, cap=opt + 1) == opt
+        s3 = LinSolver(q)
+        assert s3.solve_with_cap(8, 8, (8,), 0, cap=opt) == opt
+        s4 = LinSolver(q)
+        assert s4.solve_with_cap(8, 8, (8,), 0, cap=opt - 1) > opt - 1
+    # через публичный API: оптимум <= upper возвращается, > upper -- None
+    a = [Fraction(0)] * 7 + [Fraction(3)]
+    full = lin_int_candidate(a, 9)
+    assert full is not None
+    assert lin_int_candidate(a, 9, upper=full[0])[0] == full[0]
+    assert lin_int_candidate(a, 9, upper=full[0] - 1) is None
+    # неперехваченный вопрос: cap не портит witness (реплей внутри)
+    from fronts.cellmap.model import evaluate_rows
+    cost, outputs, _ = evaluate_rows(list(full[1]), a)
+    assert cost == full[0] and max(outputs) <= 9
+
+
+def test_shift_normalization_equivalence():
+    # сдвиг всех приходов и D на константу не меняет ответ и свидетеля
+    base = [Fraction(4)] + [Fraction(0)] * 7
+    for D in (7, 8, 9):
+        r0 = lin_int_candidate(base, D)
+        r1 = lin_int_candidate([x + 10 for x in base], D + 10)
+        assert (r0 is None) == (r1 is None)
+        if r0 is not None:
+            assert r0[0] == r1[0]
