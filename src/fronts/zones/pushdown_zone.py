@@ -12,6 +12,7 @@ kept in the direct equality-zone automaton and can be attached to the certified
 """
 from __future__ import annotations
 
+from collections import deque
 from fractions import Fraction
 from time import perf_counter
 
@@ -70,12 +71,16 @@ class PushdownMembership:
         self._inc_index: dict[tuple[int, int], list[int]] = {}
         self._child1_index: dict[tuple[int, int], list[int]] = {}
         self._child1_by_mid: dict[int, list[tuple[int, int]]] = {}
-        self._summary_queue: list[tuple[int, int, int]] = [
+        self._summary_queue: deque[tuple[int, int, int]] = deque(
             (0, g, 0) for g in self.symbols
-        ]
+        )
         self._processed = 0
         self._construct_s = 0.0
         self._saturate_s = 0.0
+        # queue order only affects how fast the fixpoint answers the
+        # current query (saturation is confluent); FIFO spreads the
+        # initial summaries level by level, LIFO dives depth-first
+        self._fifo = True
 
     # ------------------------------------------------------------------
     # state/rule construction
@@ -325,12 +330,22 @@ class PushdownMembership:
             for source in self._child1_index.get((child1, pushed), ()):
                 self._add_summary(source, gap, target)
 
-    def _saturate(self) -> None:
+    def _saturate(self, start_id: int | None = None) -> None:
+        """Run the queue to exhaustion -- or stop as soon as the current
+        membership query is answered (``start_id`` reaches FIN via
+        BOTTOM).  Unprocessed entries stay queued for later queries.
+        """
         t0 = perf_counter()
-        while self._summary_queue:
-            state, gap, target = self._summary_queue.pop()
+        queue = self._summary_queue
+        summaries_get = self.summaries.get
+        stop = start_id is not None
+        popleft = queue.popleft if self._fifo else queue.pop
+        while queue:
+            state, gap, target = popleft()
             self._processed += 1
             self._process_summary(state, gap, target)
+            if stop and 0 in summaries_get((start_id, BOTTOM), ()):
+                break
         self._saturate_s += perf_counter() - t0
 
     # ------------------------------------------------------------------
@@ -349,7 +364,7 @@ class PushdownMembership:
         t0 = perf_counter()
         self._add_state(start)
         self._construct_s += perf_counter() - t0
-        self._saturate()
+        self._saturate(start_id)
         return 0 in self.summaries.get((start_id, BOTTOM), ())
 
     def member_delay(self, delay) -> bool:
