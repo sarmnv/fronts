@@ -27,6 +27,12 @@ Rational-профили (квадранты бюджет/точный × rationa
                                    tree_r0_witness
   early_h    (1/2, 1/2, 0, ...) -- пара (0,1): известное исключение
                                    min-правила, контраст к first_h
+
+Дополнительно (2026-12-01) -- действительно дробные профили с
+разными числителями и знаменателями (1..128), а не только +1/2:
+  randq      rand + num/den      -- generic, у каждого входа своя
+                                   несократимая дробь
+  bellq      bell + num/den      -- колокол с разнородными дробями
 """
 import random
 from fractions import Fraction as Fr
@@ -46,6 +52,11 @@ def integer_profiles(n: int) -> dict:
 def rational_profiles(n: int) -> dict:
     base = integer_profiles(n)
     half = Fr(1, 2)
+    qrng = random.Random(2000 + n)
+
+    def frac():
+        return Fr(qrng.randint(1, 127), qrng.randint(2, 128))
+
     return {
         "uniform_h": tuple(v + half for v in base["uniform"]),
         "single_h":  (Fr(0),) * (n - 1) + (half,),
@@ -54,4 +65,6 @@ def rational_profiles(n: int) -> dict:
         "rand_h":    tuple(v + half for v in base["rand"]),
         "first_h":   (half,) + (Fr(0),) * (n - 1),
         "early_h":   (half, half) + (Fr(0),) * (n - 2),
+        "randq":     tuple(v + frac() for v in base["rand"]),
+        "bellq":     tuple(v + frac() for v in base["bell"]),
     }

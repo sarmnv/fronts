@@ -1,0 +1,29 @@
+N= 16 uniform         0.264s C_max=25
+N= 16 head            1.843s C_max=28
+N= 16 bell            0.025s C_max=22
+N= 16 late            0.227s C_max=24
+N= 16 rand            0.384s C_max=25
+N= 16 uniform_h       0.255s C_max=25
+N= 16 single_h        0.242s C_max=25
+N= 16 single_t        0.264s C_max=25
+N= 16 bell_h          0.025s C_max=22
+N= 16 rand_h          0.378s C_max=25
+N= 16 first_h         0.255s C_max=25
+N= 16 early_h         0.266s C_max=25
+N= 16 randq           0.132s C_max=24
+N= 16 bellq           1.858s C_max=17
+N= 32 uniform      TIMEOUT>30s
+N= 32 head         TIMEOUT>30s
+N= 32 bell         TIMEOUT>30s
+N= 32 late         TIMEOUT>30s
+N= 32 rand         TIMEOUT>30s
+N= 32 uniform_h    TIMEOUT>30s
+N= 32 single_h     TIMEOUT>30s
+N= 32 single_t     TIMEOUT>30s
+N= 32 bell_h       TIMEOUT>30s
+N= 32 rand_h       TIMEOUT>30s
+N= 32 first_h      TIMEOUT>30s
+N= 32 early_h      TIMEOUT>30s
+N= 32 randq        TIMEOUT>30s
+N= 32 bellq        TIMEOUT>30s
+PUSHDOWN_DONE

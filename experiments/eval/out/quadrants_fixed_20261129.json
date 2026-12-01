@@ -1,0 +1,1893 @@
+[
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "uniform",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 5,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "uniform",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 5,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "head",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 7,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "head",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 7,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "bell",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 0.0,
+  "points": 4,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 3
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "bell",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 3,
+   "tail_dp": 2
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "late",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.0,
+  "points": 3,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 3
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "late",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 3,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "rand",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "rand",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "uniform_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.01,
+  "points": 5,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 1
+  },
+  "wall_s": 0.88,
+  "points": 9,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "equality_lattice": 4,
+   "fallback": 3,
+   "tail_dp": 1
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_t",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 1
+  },
+  "wall_s": 0.18,
+  "points": 9,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "equality_lattice": 4,
+   "fallback": 3,
+   "tail_dp": 1
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "bell_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 0.01,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "equality_lattice": 3,
+   "tail_dp": 2
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "rand_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.01,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "uniform",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.02,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "uniform",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.02,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "head",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 14,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.01,
+  "points": 15,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 14
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "head",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 14,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.02,
+  "points": 15,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 14
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "bell",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 8,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.01,
+  "points": 9,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 8
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "bell",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 8,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.03,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 8,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "late",
+  "n": 16,
+  "zones": {
+   "deficiency": 0,
+   "equality": 10,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.01,
+  "points": 10,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 10
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "late",
+  "n": 16,
+  "zones": {
+   "deficiency": 0,
+   "equality": 10,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.02,
+  "points": 13,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 10,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "rand",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.02,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "rand",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.03,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "uniform_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 16.81,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 1
+  },
+  "wall_s": 316.74,
+  "points": 23,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 11,
+   "lp_certified": 10,
+   "tail_dp": 1
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_t",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 1
+  },
+  "wall_s": 316.63,
+  "points": 23,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 11,
+   "lp_certified": 10,
+   "tail_dp": 1
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "bell_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 8,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 1.59,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 8,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "rand_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 15.79,
+  "points": 12,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "fallback": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "uniform",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.1,
+  "points": 27,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "uniform",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.16,
+  "points": 27,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "head",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 29,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.09,
+  "points": 30,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 29
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "head",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 29,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.14,
+  "points": 30,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 29
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "bell",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 23,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.17,
+  "points": 24,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 23
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "bell",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 23,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.35,
+  "points": 27,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 23,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "late",
+  "n": 32,
+  "zones": {
+   "deficiency": 0,
+   "equality": 25,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.09,
+  "points": 25,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 25
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "late",
+  "n": 32,
+  "zones": {
+   "deficiency": 0,
+   "equality": 25,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.28,
+  "points": 28,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 25,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "rand",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.21,
+  "points": 27,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "rand",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.28,
+  "points": 27,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "uniform_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 30.57,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "open": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_h",
+  "n": 32,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: r>=1 intermediate, single LP solve hours at N>=32"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_t",
+  "n": 32,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: r>=1 intermediate, single LP solve hours at N>=32"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "bell_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 23,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 14.72,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "open": 1,
+   "equality_lattice": 23,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "rand_h",
+  "n": 32,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "uniform",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 56,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 1.06,
+  "points": 58,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 2,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "uniform",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 56,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 1.57,
+  "points": 58,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 2,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "head",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 60,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.68,
+  "points": 61,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 60
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "head",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 60,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 1.03,
+  "points": 61,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 60
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "bell",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 53,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 4.96,
+  "points": 55,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 2,
+   "equality_lattice": 53
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "bell",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 53,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 8.57,
+  "points": 58,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 2,
+   "equality_lattice": 53,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "late",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 55,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 1.29,
+  "points": 56,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 55
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "late",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 55,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 4.89,
+  "points": 59,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 55,
+   "tail_dp": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7integer",
+  "profile": "rand",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 55,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 1.56,
+  "points": 56,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 55
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7integer",
+  "profile": "rand",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 55,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 4.85,
+  "points": 58,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lin_dp_trusted": 1,
+   "equality_lattice": 55,
+   "tail_dp": 2
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "uniform_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "single_t",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "bell_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "rand_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "first_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 2,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 0
+  },
+  "wall_s": 1.34,
+  "points": 9,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "fallback": 1,
+   "equality_lattice": 4,
+   "tree_r0_witness": 3
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "early_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 2,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 0
+  },
+  "wall_s": 1.45,
+  "points": 9,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "lp_certified": 1,
+   "fallback": 2,
+   "equality_lattice": 4,
+   "tree_r0_witness": 2
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "first_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 2,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 0
+  },
+  "wall_s": 26.2,
+  "points": 23,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lp_certified": 1,
+   "open": 1,
+   "equality_lattice": 11,
+   "tree_r0_witness": 10
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "early_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 2,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 0
+  },
+  "wall_s": 34.42,
+  "points": 23,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lp_certified": 1,
+   "open": 2,
+   "equality_lattice": 11,
+   "tree_r0_witness": 9
+  }
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "first_h",
+  "n": 32,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "early_h",
+  "n": 32,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "first_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0442\u043e\u0447\u043d\u044b\u0439\u00d7rational",
+  "profile": "early_h",
+  "n": 64,
+  "zones": null,
+  "wall_s": null,
+  "points": null,
+  "complete": false,
+  "open": null,
+  "provenance": {},
+  "note": "LP-bound: front exceeds hard limit 120s (atomic LP solve)"
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "uniform_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 5,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 1
+  },
+  "wall_s": 0.0,
+  "points": 5,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_t",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 1
+  },
+  "wall_s": 0.0,
+  "points": 5,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "bell_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 1,
+   "equality": 3,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 0.0,
+  "points": 4,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 3
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "rand_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 0,
+   "equality": 6,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": true,
+  "open": 0,
+  "provenance": {
+   "equality_lattice": 6
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "first_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 2,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "early_h",
+  "n": 8,
+  "zones": {
+   "deficiency": 2,
+   "equality": 4,
+   "intermediate": 3,
+   "tail": 0
+  },
+  "wall_s": 0.0,
+  "points": 6,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 4
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "uniform_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.03,
+  "points": 12,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 1
+  },
+  "wall_s": 0.03,
+  "points": 12,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_t",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 1
+  },
+  "wall_s": 0.03,
+  "points": 12,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "bell_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 8,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.03,
+  "points": 9,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 8
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "rand_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 1,
+   "equality": 11,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.04,
+  "points": 12,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "first_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 2,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 0
+  },
+  "wall_s": 0.03,
+  "points": 13,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "early_h",
+  "n": 16,
+  "zones": {
+   "deficiency": 2,
+   "equality": 11,
+   "intermediate": 10,
+   "tail": 0
+  },
+  "wall_s": 0.03,
+  "points": 13,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 11
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "uniform_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.2,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 25,
+   "tail": 1
+  },
+  "wall_s": 0.23,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_t",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 25,
+   "tail": 1
+  },
+  "wall_s": 0.2,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "bell_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 23,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 0.3,
+  "points": 24,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 23
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "rand_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 1,
+   "equality": 26,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 0.39,
+  "points": 27,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "first_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 2,
+   "equality": 26,
+   "intermediate": 25,
+   "tail": 0
+  },
+  "wall_s": 0.24,
+  "points": 28,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "early_h",
+  "n": 32,
+  "zones": {
+   "deficiency": 2,
+   "equality": 26,
+   "intermediate": 25,
+   "tail": 0
+  },
+  "wall_s": 0.24,
+  "points": 28,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 26
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "uniform_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 56,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 2.02,
+  "points": 58,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 3,
+   "equality": 56,
+   "intermediate": 55,
+   "tail": 1
+  },
+  "wall_s": 2.26,
+  "points": 59,
+  "complete": false,
+  "open": 3,
+  "provenance": {
+   "lin_real_estimate": 3,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_t",
+  "n": 64,
+  "zones": {
+   "deficiency": 3,
+   "equality": 56,
+   "intermediate": 55,
+   "tail": 1
+  },
+  "wall_s": 2.26,
+  "points": 59,
+  "complete": false,
+  "open": 3,
+  "provenance": {
+   "lin_real_estimate": 3,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "bell_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 2,
+   "equality": 53,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 6.19,
+  "points": 55,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 53
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "rand_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 1,
+   "equality": 55,
+   "intermediate": 0,
+   "tail": 2
+  },
+  "wall_s": 2.64,
+  "points": 56,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 55
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "first_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 4,
+   "equality": 56,
+   "intermediate": 55,
+   "tail": 0
+  },
+  "wall_s": 3.17,
+  "points": 60,
+  "complete": false,
+  "open": 4,
+  "provenance": {
+   "lin_real_estimate": 4,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "early_h",
+  "n": 64,
+  "zones": {
+   "deficiency": 4,
+   "equality": 56,
+   "intermediate": 55,
+   "tail": 0
+  },
+  "wall_s": 3.1,
+  "points": 60,
+  "complete": false,
+  "open": 4,
+  "provenance": {
+   "lin_real_estimate": 4,
+   "equality_lattice": 56
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "uniform_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 2,
+   "equality": 119,
+   "intermediate": 0,
+   "tail": 0
+  },
+  "wall_s": 14.98,
+  "points": 121,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 119
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 3,
+   "equality": 119,
+   "intermediate": 118,
+   "tail": 1
+  },
+  "wall_s": 18.34,
+  "points": 122,
+  "complete": false,
+  "open": 3,
+  "provenance": {
+   "lin_real_estimate": 3,
+   "equality_lattice": 119
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "single_t",
+  "n": 128,
+  "zones": {
+   "deficiency": 3,
+   "equality": 119,
+   "intermediate": 118,
+   "tail": 1
+  },
+  "wall_s": 18.51,
+  "points": 122,
+  "complete": false,
+  "open": 3,
+  "provenance": {
+   "lin_real_estimate": 3,
+   "equality_lattice": 119
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "bell_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 2,
+   "equality": 116,
+   "intermediate": 0,
+   "tail": 3
+  },
+  "wall_s": 59.11,
+  "points": 118,
+  "complete": false,
+  "open": 2,
+  "provenance": {
+   "lin_real_estimate": 2,
+   "equality_lattice": 116
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "rand_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 1,
+   "equality": 119,
+   "intermediate": 0,
+   "tail": 1
+  },
+  "wall_s": 19.41,
+  "points": 120,
+  "complete": false,
+  "open": 1,
+  "provenance": {
+   "lin_real_estimate": 1,
+   "equality_lattice": 119
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "first_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 4,
+   "equality": 119,
+   "intermediate": 118,
+   "tail": 0
+  },
+  "wall_s": 24.78,
+  "points": 123,
+  "complete": false,
+  "open": 4,
+  "provenance": {
+   "lin_real_estimate": 4,
+   "equality_lattice": 119
+  }
+ },
+ {
+  "quadrant": "\u0431\u044e\u0434\u0436\u0435\u0442\u00d7rational",
+  "profile": "early_h",
+  "n": 128,
+  "zones": {
+   "deficiency": 4,
+   "equality": 119,
+   "intermediate": 118,
+   "tail": 0
+  },
+  "wall_s": 25.26,
+  "points": 123,
+  "complete": false,
+  "open": 4,
+  "provenance": {
+   "lin_real_estimate": 4,
+   "equality_lattice": 119
+  }
+ }
+]
