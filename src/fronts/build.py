@@ -579,7 +579,10 @@ def build_budget_front(a, use_fallback: bool = True,
             for _q in points[_pt_from:]:
                 _q.wall_s = time.perf_counter() - _pt0
         upper = incumbent
-        if integer or not certify:
+        if integer or not certify or trust_lin:
+            # trust_lin also enters for RATIONAL certified fronts: the
+            # proven budget reduction sends the query through the
+            # integer Lin-DP, so the certified trusted path applies
             lin = lin_candidate(p, d, exact=False, max_calls=lin_max_calls)
             if lin is not None and (upper is None or lin[0] < upper[0]):
                 upper = lin
