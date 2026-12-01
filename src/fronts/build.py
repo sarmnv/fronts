@@ -521,13 +521,16 @@ def build_budget_front(a, use_fallback: bool = True,
                        with_witnesses: bool = False) -> Front:
     """Budget step function: oracle left of D_eq, formula from D_eq on.
 
-    trust_lin: for INTEGER profiles accept Lin-DP budget values as
-    certified without the LP/fallback oracle (Lin's optimality theorem
-    for integer budget fronts); the returned rows are replay-verified
-    here as a guard against implementation bugs.  Provenance is still
-    per-point: such points carry source="lin_dp_trusted" so coverage
-    and audits can separate theorem-backed from oracle-certified
-    points.  Falls back to the oracle whenever the Lin solver caps out
+    trust_lin: accept Lin-DP budget values as certified without the
+    LP/fallback oracle; the returned rows are replay-verified here as a
+    guard against implementation bugs.  For integer profiles this is
+    Lin's optimality theorem for integer budget fronts
+    (source="lin_dp_trusted").  For rational profiles the budget
+    reduction to the integer query (s_a^<=(D) = s_b^<=(H)) sends the
+    same request through the integer Lin-DP, so the point is certified
+    on identical grounds (source="lin_real_via_int_trusted").  Both
+    caveats (P2 optimality of Lin-DP for non-uniform profiles) are the
+    same.  Falls back to the oracle whenever the Lin solver caps out
     (returns None).
 
     certify=False (engineer mode, non-integer profiles only): take the
@@ -583,12 +586,21 @@ def build_budget_front(a, use_fallback: bool = True,
             if lin is not None:
                 cost, outputs, _ = evaluate_rows(list(lin[1]), p)
                 replay_ok = cost == lin[0] and max(outputs) <= d
-                if replay_ok and integer and trust_lin:
-                    # theorem-backed fast path: no LP, no search
+                if replay_ok and trust_lin and certify:
+                    # theorem-backed fast path: no LP, no search.
+                    # Integer: Lin budget theorem + replay.  Rational:
+                    # the budget reduction to the integer query
+                    # (s_a^<=(D) = s_b^<=(H)) routes through the same
+                    # integer Lin-DP; replay here is on the original a.
+                    if integer:
+                        _src, _st = "lin_dp_trusted", "lin_theorem+replay"
+                    else:
+                        _src = "lin_real_via_int_trusted"
+                        _st = "int_reduction+lin_theorem+replay"
                     points.append(FrontPoint(
                         D=d, size=lin[0], certified=True,
-                        source="lin_dp_trusted",
-                        status="lin_theorem+replay",
+                        source=_src,
+                        status=_st,
                         witness=tuple(lin[1])))
                     if incumbent is None or lin[0] < incumbent[0]:
                         incumbent = (lin[0], lin[1])

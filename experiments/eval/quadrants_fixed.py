@@ -12,6 +12,7 @@
 Результаты: experiments/eval/out/quadrants_fixed.json + таблица в stdout.
 """
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -23,11 +24,16 @@ from fronts.build import build_budget_front, build_exact_front
 from fronts.classify import classify
 from fixed_profiles import integer_profiles, rational_profiles
 
-OUT = Path("/home/work/DSE/fronts/experiments/eval/out")
+OUT = Path(os.environ.get(
+    "QUADRANTS_OUT", "/home/work/DSE/fronts/experiments/eval/out"))
 
 # жёсткий wall-clock лимит на один фронт точный×rational (сек);
 # LP-solve атомарен и мягкий per-point таймаут внутри него не действует
-EXACT_RAT_HARD_LIMIT_S = 120.0
+EXACT_RAT_HARD_LIMIT_S = 420.0
+
+# мягкий per-point лимит (сек) для всех фронтов; LP-solve атомарен
+# и может его превысить
+PER_POINT_TIMEOUT_S = 60.0
 
 
 def _exact_rat_child(a, timeout_s, q):
@@ -41,7 +47,7 @@ def build_exact_rat_limited(a):
     """Фронт точный×rational с жёстким лимитом; None при превышении."""
     import multiprocessing as mp
     q = mp.Queue()
-    proc = mp.Process(target=_exact_rat_child, args=(a, 10.0, q))
+    proc = mp.Process(target=_exact_rat_child, args=(a, PER_POINT_TIMEOUT_S, q))
     proc.start()
     proc.join(EXACT_RAT_HARD_LIMIT_S)
     if proc.is_alive():
@@ -91,8 +97,11 @@ def main():
         for name, a in integer_profiles(n).items():
             for quad, builder in (
                 ("бюджет×integer",
-                 lambda a: build_budget_front(a, allow_oracle=False)),
-                ("точный×integer", lambda a: build_exact_front(a)),
+                 lambda a: build_budget_front(a, allow_oracle=False,
+                                              timeout_s=PER_POINT_TIMEOUT_S)),
+                ("точный×integer",
+                 lambda a: build_exact_front(a,
+                                             timeout_s=PER_POINT_TIMEOUT_S)),
             ):
                 if quad_filter and quad != quad_filter:
                     continue
@@ -105,7 +114,8 @@ def main():
                 if key not in done:
                     rows.append(run("бюджет×rational", name, a,
                                     lambda a: build_budget_front(
-                                        a, certify=False, allow_oracle=False)))
+                                        a, certify=True, allow_oracle=False,
+                                        timeout_s=PER_POINT_TIMEOUT_S)))
                     out_path.write_text(json.dumps(rows, indent=1))
             if not quad_filter or quad_filter == "точный×rational":
                 key = ("точный×rational", name, n)
