@@ -446,8 +446,8 @@ def build_witness_B(b, chi_bits, H, C, n):
 def dp_r1_witness(b, chi_bits, H):
     """Полный поиск r=1: (A) затем (B). None <=> свидетеля нет (r >= 2)."""
     n = len(b)
-    f = int(equality_zone(tuple(Fraction(v) for v in b),
-                          with_witnesses=False)["f"])
+    f = equality_zone(tuple(Fraction(v) for v in b),
+                      with_witnesses=False)["f"]
     C = f - H
     w = build_witness_A(b, chi_bits, H, C, n)
     if w is not None:
@@ -461,8 +461,8 @@ def build_witness_k(b, chi_bits, H, r, k, g):
     """Теорема 9, фиксированные (r,k,g): поиск свидетеля размера C+r
     с |X| = k и gap = g.  k in {0,1} (k=2 -- two-cell DP, §6.12)."""
     n = len(b)
-    f = int(equality_zone(tuple(Fraction(v) for v in b),
-                          with_witnesses=False)["f"])
+    f = equality_zone(tuple(Fraction(v) for v in b),
+                      with_witnesses=False)["f"]
     C = f - H
     dH = H - g
     if k == 0:
@@ -518,8 +518,8 @@ def dp_k_witness(b, chi_bits, H, r):
     """Теорема 9: перебор k in {0,1,2} и 0<=g<=min(r-k,r-1).
     None <=> нет оптимума размера C+r с |X|<=2."""
     n = len(b)
-    f = int(equality_zone(tuple(Fraction(v) for v in b),
-                          with_witnesses=False)["f"])
+    f = equality_zone(tuple(Fraction(v) for v in b),
+                      with_witnesses=False)["f"]
     C = f - H
     for k in (0, 1, 2):
         if k > r:

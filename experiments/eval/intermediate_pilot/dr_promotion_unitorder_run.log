@@ -1,0 +1,7 @@
+promotion selftest OK
+unitorder selftest OK
+[7.1] {'total': 705, 'ab_01': 525, 'two_step': 525, 'two_via_T_leftK': 525, 'ab_10': 180, 'not_applicable': 89, 'one_step': 91}
+[7.1] записей без promotion длины <=2: 0
+[7.2] {'skipped_no_repair': 20, 'repairs': 122, 'unit_order': 122}
+[7.2] (K, d_local, d_global) по топологическому порядку: {(2, -1, -1): 244}
+elapsed 1s

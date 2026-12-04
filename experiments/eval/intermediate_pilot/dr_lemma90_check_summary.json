@@ -1,0 +1,1503 @@
+{
+ "A_profiles": 21840,
+ "A_mismatches": [],
+ "A_mismatch_count": 0,
+ "B_PENT": 989,
+ "B_stats": {
+  "cut_retreat_1": 393,
+  "suffix_change": 572,
+  "suffix_change_same_P": 572,
+  "K_changed": 424,
+  "cut_retreat_2": 24,
+  "cap_only_fixed_prefix": 12,
+  "cap_only_total": 12
+ },
+ "B_bad": [
+  {
+   "b": [
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    1,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    2,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 4,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 3,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 9,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    3,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 4,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    1,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    0,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    1,
+    0
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 5,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 4,
+     "K": 1,
+     "same_P": false
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    0,
+    0,
+    1,
+    2
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 10,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 0,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    2,
+    3,
+    1,
+    0,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 11,
+   "ell": 5,
+   "K": 1,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  },
+  {
+   "b": [
+    0,
+    3,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "H": 5,
+   "v": 6,
+   "q_v": 12,
+   "ell": 5,
+   "K": 2,
+   "cap_only": false,
+   "partners": [
+    {
+     "ell": 5,
+     "K": 1,
+     "same_P": true
+    },
+    {
+     "ell": 5,
+     "K": 2,
+     "same_P": true
+    }
+   ],
+   "why": "K_changed"
+  }
+ ],
+ "C_stats": {
+  "checks": 30944,
+  "witness_replayed": 14783
+ },
+ "C_bad": [],
+ "elapsed_s": 14.1,
+ "B_stats_Kpreserving": {
+  "Kpres_suffix_change": 533,
+  "Kpres_suffix_same_P": 533,
+  "Kpres_cut_retreat_1": 432,
+  "Kpres_cut_retreat_2": 24,
+  "NO_Kpreserving_partner": 0,
+  "note": "классификация по K-сохраняющим партнёрам; у 424 PENT есть также K-меняющие партнёры, поэтому утверждение 'K сохраняется' читать экзистенциально"
+ }
+}

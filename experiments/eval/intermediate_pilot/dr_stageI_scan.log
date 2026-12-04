@@ -1,0 +1,7 @@
+4096/16384 (1s) active=21438 viol=0
+8192/16384 (2s) active=43348 viol=0
+12288/16384 (3s) active=66036 viol=0
+16384/16384 (4s) active=88133 viol=0
+stats: {'zonal_H': 59224, 'active': 88133, 'aligned_ok': 32318}
+нарушений: 0
+elapsed 4s

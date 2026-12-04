@@ -1,0 +1,57 @@
+{
+ "locked_total": 39523,
+ "violations": 0,
+ "stats": {
+  "pred0": 36147,
+  "pred0_k0": 36147,
+  "pred0_C1": 20794,
+  "pred0_C2": 15353,
+  "pred2": 705,
+  "pred2_k0": 705,
+  "pred2_C2": 180,
+  "pred2_rho1": 705,
+  "pred2_C1": 525,
+  "pred1": 2671,
+  "pred1_k1": 2671,
+  "pred1_C1": 2671,
+  "pred1_active!": 0,
+  "pred1_W_ok": 2671
+ },
+ "elapsed_s": 6.1,
+ "pivot_structure": {
+  "pred2_leaf_C1_525": {
+   "rot_T_W": 1,
+   "rot_U_W": 2,
+   "note": "W — одно вращение самого locked-дерева T"
+  },
+  "pred2_cherry_C2_180": {
+   "rot_T_W": 2,
+   "rot_U_W": 1,
+   "note": "W — одно вращение от U=direct_lift(T)"
+  },
+  "pred2_common": {
+   "U_one_deficient": "705/705",
+   "W_outputs_le_T_pointwise": "705/705"
+  },
+  "pred1_structure": {
+   "d_W_v_eq_d_T_v": "2671/2671 (вынужденно: оба = H-b_v)",
+   "W_comb_k": {
+    "0": 9,
+    "2": 1822,
+    "4": 840
+   },
+   "rot_W_T": {
+    "2": 840,
+    "3": 1831
+   },
+   "rot_W_first_zd": {
+    "0": 849,
+    "3": 1822
+   },
+   "W_path_cells": {
+    "0": 849,
+    "1": 1822
+   }
+  }
+ }
+}

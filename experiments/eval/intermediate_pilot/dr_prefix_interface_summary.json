@@ -1,0 +1,66 @@
+{
+ "stats": {
+  "zonal_H": 74007,
+  "active_classes": 103988,
+  "active_no_Kpos": 82339,
+  "classes_Kpos": 21649,
+  "min_COMPATIBLE": 61088,
+  "min_COMPATIBLE_Kpos": 34167,
+  "CLASS_PAIR_FOUND": 21649,
+  "min_COMPATIBLE_Kzero": 26921,
+  "min_PREFIX_EXISTS_NO_INTERFACE": 989,
+  "min_PREFIX_EXISTS_NO_INTERFACE_Kpos": 989,
+  "pent_reason_INVALID": 1177,
+  "pent_invalid_cross_1": 1027,
+  "pent_reason_+CAP": 61,
+  "pent_invalid_cross_2": 150
+ },
+ "witnesses_total": 989,
+ "witnesses_selected": 25,
+ "classes_total": 21649,
+ "regression_6_119": {
+  "class_record": [
+   {
+    "b": [
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
+    "H": 4,
+    "v": 5,
+    "C": 9,
+    "q_v": 10,
+    "class_status": "CLASS_PAIR_FOUND",
+    "min_statuses": [
+     "PREFIX_EXISTS_NO_INTERFACE",
+     "COMPATIBLE"
+    ],
+    "min_K": [
+     1,
+     1
+    ]
+   }
+  ],
+  "witnesses": [
+   {
+    "T_rows": [
+     "0x1",
+     "0x3",
+     "0x5",
+     "0x9",
+     "0x11",
+     "0x31",
+     "0x59"
+    ],
+    "status": "PREFIX_EXISTS_NO_INTERFACE",
+    "ell": 5,
+    "aligned_prefix_count": 1
+   }
+  ]
+ },
+ "elapsed_s": 6.5
+}

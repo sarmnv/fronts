@@ -6,3 +6,12 @@ __pycache__/
 build/
 dist/
 .venv/
+
+# большие вычислительные данные (не для git; регенерируются скриптами)
+experiments/eval/intermediate_pilot/dr_locked_bign_violations.jsonl
+experiments/eval/intermediate_pilot/dr_locked_extraction_atlas.jsonl
+experiments/eval/intermediate_pilot/dr_locked_extraction_atlas.tmp
+experiments/eval/intermediate_pilot/dr_one_junction_fails.jsonl
+experiments/eval/intermediate_pilot/dr_locked_classification.jsonl
+experiments/eval/intermediate_pilot/r1_bruteforce.jsonl
+experiments/eval/intermediate_pilot/dr_search.jsonl

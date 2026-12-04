@@ -1,0 +1,4313 @@
+[
+ {
+  "file": "06a5540ffb4312c0.json",
+  "D": "11/2",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 25,
+   "cut_output": 3,
+   "cut_window": 0,
+   "subsets": 37,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "06a5540ffb4312c0.json",
+  "D": "6",
+  "n": 8,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 15,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1"
+  ]
+ },
+ {
+  "file": "06a5540ffb4312c0.json",
+  "D": "13/2",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 5,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 12,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "06a5540ffb4312c0.json",
+  "D": "7",
+  "n": 8,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 13,
+   "cut_valid": 14,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 30,
+   "dead_final": 3
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "06a5540ffb4312c0.json",
+  "D": "15/2",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 7,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "4d654bd4ed971460.json",
+  "D": "5",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 25,
+   "cut_output": 3,
+   "cut_window": 0,
+   "subsets": 37,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "4d654bd4ed971460.json",
+  "D": "11/2",
+  "n": 8,
+  "r": 1,
+  "source": "lp_certified",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 58,
+   "cut_valid": 178,
+   "cut_output": 63,
+   "cut_window": 0,
+   "subsets": 304,
+   "dead_final": 5
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "4d654bd4ed971460.json",
+  "D": "6",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 5,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 12,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "4d654bd4ed971460.json",
+  "D": "13/2",
+  "n": 8,
+  "r": 1,
+  "source": "lp_certified",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 43,
+   "cut_valid": 81,
+   "cut_output": 11,
+   "cut_window": 0,
+   "subsets": 148,
+   "dead_final": 13
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "4d654bd4ed971460.json",
+  "D": "7",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 7,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "72ea62fa134f3a84.json",
+  "D": "3",
+  "n": 8,
+  "r": 1,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 17,
+   "cut_valid": 79,
+   "cut_output": 47,
+   "cut_window": 0,
+   "subsets": 143,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x31",
+   "0x51",
+   "0xd1"
+  ]
+ },
+ {
+  "file": "72ea62fa134f3a84.json",
+  "D": "4",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 9,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 16,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x51",
+   "0x91"
+  ]
+ },
+ {
+  "file": "72ea62fa134f3a84.json",
+  "D": "5",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 15,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1"
+  ]
+ },
+ {
+  "file": "72ea62fa134f3a84.json",
+  "D": "6",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 5,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 12,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "72ea62fa134f3a84.json",
+  "D": "7",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 7,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "c104a733643147fb.json",
+  "D": "5",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 25,
+   "cut_output": 3,
+   "cut_window": 0,
+   "subsets": 37,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "c104a733643147fb.json",
+  "D": "11/2",
+  "n": 8,
+  "r": 1,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 58,
+   "cut_valid": 178,
+   "cut_output": 63,
+   "cut_window": 0,
+   "subsets": 304,
+   "dead_final": 5
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "c104a733643147fb.json",
+  "D": "6",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 5,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 12,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "c104a733643147fb.json",
+  "D": "13/2",
+  "n": 8,
+  "r": 1,
+  "source": "lp_certified",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 43,
+   "cut_valid": 81,
+   "cut_output": 11,
+   "cut_window": 0,
+   "subsets": 148,
+   "dead_final": 13
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "c104a733643147fb.json",
+  "D": "7",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 7,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "f1735b81beeaa6a3.json",
+  "D": "8",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 15,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1"
+  ]
+ },
+ {
+  "file": "f1735b81beeaa6a3.json",
+  "D": "9",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 5,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 12,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1"
+  ]
+ },
+ {
+  "file": "f1735b81beeaa6a3.json",
+  "D": "10",
+  "n": 8,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 7,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 7,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81"
+  ]
+ },
+ {
+  "file": "35cd2f188e02be66.json",
+  "D": "6",
+  "n": 9,
+  "r": 1,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 90,
+   "cut_output": 20,
+   "cut_window": 0,
+   "subsets": 120,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x39",
+   "0x41",
+   "0xc1",
+   "0x1c1"
+  ]
+ },
+ {
+  "file": "35cd2f188e02be66.json",
+  "D": "7",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 14,
+   "cut_valid": 60,
+   "cut_output": 10,
+   "cut_window": 0,
+   "subsets": 84,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1",
+   "0x141"
+  ]
+ },
+ {
+  "file": "35cd2f188e02be66.json",
+  "D": "8",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 10,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141"
+  ]
+ },
+ {
+  "file": "35cd2f188e02be66.json",
+  "D": "9",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 6,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 14,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181"
+  ]
+ },
+ {
+  "file": "35cd2f188e02be66.json",
+  "D": "10",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 8,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101"
+  ]
+ },
+ {
+  "file": "7357fc7a99d3baa3.json",
+  "D": "4",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 17,
+   "cut_valid": 64,
+   "cut_output": 17,
+   "cut_window": 0,
+   "subsets": 98,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x39",
+   "0x41",
+   "0xc1",
+   "0x141"
+  ]
+ },
+ {
+  "file": "7357fc7a99d3baa3.json",
+  "D": "5",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 12,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 20,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x121"
+  ]
+ },
+ {
+  "file": "7357fc7a99d3baa3.json",
+  "D": "6",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 10,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141"
+  ]
+ },
+ {
+  "file": "7357fc7a99d3baa3.json",
+  "D": "7",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 6,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 14,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181"
+  ]
+ },
+ {
+  "file": "7357fc7a99d3baa3.json",
+  "D": "8",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 8,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "6",
+  "n": 9,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 28,
+   "cut_valid": 138,
+   "cut_output": 30,
+   "cut_window": 0,
+   "subsets": 196,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x61",
+   "0x81",
+   "0x181"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "13/2",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 10,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "7",
+  "n": 9,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 12,
+   "cut_valid": 38,
+   "cut_output": 2,
+   "cut_window": 0,
+   "subsets": 54,
+   "dead_final": 2
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x101"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "15/2",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 6,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 14,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "8",
+  "n": 9,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 18,
+   "cut_valid": 20,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 42,
+   "dead_final": 4
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101"
+  ]
+ },
+ {
+  "file": "c877375958bfadb5.json",
+  "D": "17/2",
+  "n": 9,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 8,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 8,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "4",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 26,
+   "cut_valid": 145,
+   "cut_output": 44,
+   "cut_window": 0,
+   "subsets": 215,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x39",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "5",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 16,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 25,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x121",
+   "0x221"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "6",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 15,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 24,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "7",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 12,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 21,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "8",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 7,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 16,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301"
+  ]
+ },
+ {
+  "file": "03120b4aa2e8d79a.json",
+  "D": "9",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 9,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "13/2",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 29,
+   "cut_valid": 202,
+   "cut_output": 30,
+   "cut_window": 0,
+   "subsets": 261,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1",
+   "0x101",
+   "0x301"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "7",
+  "n": 10,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 15,
+   "cut_valid": 88,
+   "cut_output": 10,
+   "cut_window": 0,
+   "subsets": 113,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0x81",
+   "0x181",
+   "0x281"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "15/2",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 12,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 21,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "8",
+  "n": 10,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 32,
+   "cut_output": 1,
+   "cut_window": 0,
+   "subsets": 44,
+   "dead_final": 1
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x1c1",
+   "0x201"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "17/2",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 7,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 16,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "9",
+  "n": 10,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 24,
+   "cut_valid": 27,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 56,
+   "dead_final": 5
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "5254a4a512f02a7a.json",
+  "D": "19/2",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 9,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "7",
+  "n": 10,
+  "r": 6,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 129,
+   "cut_output": 41,
+   "cut_window": 0,
+   "subsets": 179,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 21,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x29",
+   "0x69",
+   "0xa9",
+   "0x1a9",
+   "0x2a9"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "15/2",
+  "n": 10,
+  "r": 5,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 106,
+   "cut_output": 27,
+   "cut_window": 0,
+   "subsets": 142,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 20,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x29",
+   "0x69",
+   "0xa9",
+   "0x129",
+   "0x329"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "8",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 32,
+   "cut_valid": 151,
+   "cut_output": 45,
+   "cut_window": 0,
+   "subsets": 228,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x39",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "17/2",
+  "n": 10,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 73,
+   "cut_valid": 324,
+   "cut_output": 112,
+   "cut_window": 0,
+   "subsets": 511,
+   "dead_final": 2
+  },
+  "wall_s": 0.001,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x129",
+   "0x201"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "9",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 16,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 25,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x121",
+   "0x221"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "19/2",
+  "n": 10,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 19,
+   "cut_valid": 81,
+   "cut_output": 11,
+   "cut_window": 0,
+   "subsets": 115,
+   "dead_final": 4
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xb9",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "10",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 15,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 24,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "21/2",
+  "n": 10,
+  "r": 2,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 42,
+   "cut_valid": 589,
+   "cut_output": 25,
+   "cut_window": 0,
+   "subsets": 732,
+   "dead_final": 76
+  },
+  "wall_s": 0.001,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xfd",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "11",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 12,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 21,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "23/2",
+  "n": 10,
+  "r": 4,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 76,
+   "cut_valid": 2421,
+   "cut_output": 10,
+   "cut_window": 0,
+   "subsets": 2829,
+   "dead_final": 322
+  },
+  "wall_s": 0.003,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xff",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "12",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 7,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 16,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 12,
+   "max_bp": 13,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301"
+  ]
+ },
+ {
+  "file": "ac701166f4f32bf0.json",
+  "D": "13",
+  "n": 10,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 9,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 9,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 13,
+   "max_bp": 14,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "4",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 158,
+   "cut_valid": 1035,
+   "cut_output": 367,
+   "cut_window": 0,
+   "subsets": 1560,
+   "dead_final": 0
+  },
+  "wall_s": 0.002,
+  "replay": {
+   "valid": true,
+   "size": 16,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x69",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "5",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 21,
+   "cut_valid": 137,
+   "cut_output": 20,
+   "cut_window": 0,
+   "subsets": 178,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xb1",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "6",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 20,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 30,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241",
+   "0x441"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "7",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 18,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 28,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "8",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 14,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 24,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "9",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601"
+  ]
+ },
+ {
+  "file": "5a59f2dcf8124821.json",
+  "D": "10",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 10,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "7",
+  "n": 11,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 191,
+   "cut_valid": 1264,
+   "cut_output": 235,
+   "cut_window": 0,
+   "subsets": 1690,
+   "dead_final": 0
+  },
+  "wall_s": 0.002,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x61",
+   "0x81",
+   "0x181",
+   "0x201",
+   "0x601"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "15/2",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 16,
+   "cut_valid": 123,
+   "cut_output": 10,
+   "cut_window": 0,
+   "subsets": 149,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "8",
+  "n": 11,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 18,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 28,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "17/2",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 14,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 24,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "9",
+  "n": 11,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 17,
+   "cut_valid": 81,
+   "cut_output": 2,
+   "cut_window": 0,
+   "subsets": 104,
+   "dead_final": 4
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x1c1",
+   "0x201",
+   "0x401"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "19/2",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "10",
+  "n": 11,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 31,
+   "cut_valid": 35,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 72,
+   "dead_final": 6
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401"
+  ]
+ },
+ {
+  "file": "84fd80c8182d5da7.json",
+  "D": "21/2",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 10,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "9",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 144,
+   "cut_valid": 741,
+   "cut_output": 239,
+   "cut_window": 0,
+   "subsets": 1124,
+   "dead_final": 0
+  },
+  "wall_s": 0.001,
+  "replay": {
+   "valid": true,
+   "size": 17,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x2d",
+   "0x41",
+   "0xc5",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "10",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 18,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 28,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 16,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x51",
+   "0x91",
+   "0x111",
+   "0x211",
+   "0x411"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "11",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 20,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 30,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x121",
+   "0x221",
+   "0x421"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "12",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 20,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 30,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 12,
+   "max_bp": 13,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241",
+   "0x441"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "13",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 18,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 28,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 13,
+   "max_bp": 14,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "14",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 14,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 24,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 14,
+   "max_bp": 15,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "15",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 8,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 18,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 15,
+   "max_bp": 16,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601"
+  ]
+ },
+ {
+  "file": "bf46443d8b8268f0.json",
+  "D": "16",
+  "n": 11,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 10,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 10,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 16,
+   "max_bp": 17,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "4",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 1844,
+   "cut_valid": 11035,
+   "cut_output": 4090,
+   "cut_window": 0,
+   "subsets": 16969,
+   "dead_final": 0
+  },
+  "wall_s": 0.019,
+  "replay": {
+   "valid": true,
+   "size": 18,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xd1",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "5",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 37,
+   "cut_valid": 344,
+   "cut_output": 55,
+   "cut_window": 0,
+   "subsets": 436,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 17,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xb1",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "6",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 25,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 36,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 16,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xc1",
+   "0x141",
+   "0x241",
+   "0x441",
+   "0x841"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "7",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 24,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 35,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481",
+   "0x881"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "8",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 21,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 32,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "9",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 16,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 27,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601",
+   "0xa01"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "10",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 9,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 20,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0xc01"
+  ]
+ },
+ {
+  "file": "00aa2f8f6c664fe2.json",
+  "D": "11",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 11,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "15/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 192,
+   "cut_valid": 1770,
+   "cut_output": 235,
+   "cut_window": 0,
+   "subsets": 2197,
+   "dead_final": 0
+  },
+  "wall_s": 0.002,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0xc1",
+   "0x101",
+   "0x301",
+   "0x401",
+   "0xc01"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "8",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 18,
+   "cut_valid": 188,
+   "cut_output": 17,
+   "cut_window": 0,
+   "subsets": 223,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x1c1",
+   "0x201",
+   "0x601",
+   "0xa01"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "17/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 21,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 32,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "9",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 22,
+   "cut_valid": 209,
+   "cut_output": 9,
+   "cut_window": 0,
+   "subsets": 243,
+   "dead_final": 3
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x201",
+   "0x681",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "19/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 16,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 27,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601",
+   "0xa01"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "10",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 29,
+   "cut_valid": 150,
+   "cut_output": 3,
+   "cut_window": 0,
+   "subsets": 190,
+   "dead_final": 8
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x1c1",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "21/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 9,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 20,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0xc01"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "11",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 39,
+   "cut_valid": 44,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 90,
+   "dead_final": 7
+  },
+  "wall_s": 0.001,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d25dab6b4eedc5d9.json",
+  "D": "23/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 11,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "7",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 449,
+   "cut_valid": 4575,
+   "cut_output": 1258,
+   "cut_window": 0,
+   "subsets": 6282,
+   "dead_final": 0
+  },
+  "wall_s": 0.006,
+  "replay": {
+   "valid": true,
+   "size": 17,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "15/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 36,
+   "cut_valid": 675,
+   "cut_output": 88,
+   "cut_window": 0,
+   "subsets": 799,
+   "dead_final": 0
+  },
+  "wall_s": 0.001,
+  "replay": {
+   "valid": true,
+   "size": 16,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x61",
+   "0xa1",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "8",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 28,
+   "cut_valid": 336,
+   "cut_output": 44,
+   "cut_window": 0,
+   "subsets": 408,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 16,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xe1",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "17/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 21,
+   "cut_valid": 188,
+   "cut_output": 17,
+   "cut_window": 0,
+   "subsets": 226,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x1c1",
+   "0x201",
+   "0x601",
+   "0xa01"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "9",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 24,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 35,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 15,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x281",
+   "0x481",
+   "0x881"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "19/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 21,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 32,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 9,
+   "max_bp": 10,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x301",
+   "0x501",
+   "0x901"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "10",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 33,
+   "cut_valid": 263,
+   "cut_output": 11,
+   "cut_window": 0,
+   "subsets": 316,
+   "dead_final": 9
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 14,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x181",
+   "0x2c1",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "21/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 16,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 27,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 10,
+   "max_bp": 11,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x601",
+   "0xa01"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "11",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 46,
+   "cut_valid": 198,
+   "cut_output": 4,
+   "cut_window": 0,
+   "subsets": 261,
+   "dead_final": 13
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 13,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0xe1",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "23/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 9,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 20,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 11,
+   "max_bp": 12,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0xc01"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "12",
+  "n": 12,
+  "r": 0,
+  "source": "fallback",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 32,
+   "cut_valid": 42,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 80,
+   "dead_final": 6
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 12,
+   "size_eq_Q": true,
+   "max_b": 12,
+   "max_bp": 13,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ },
+ {
+  "file": "d51e45e9f5f85053.json",
+  "D": "25/2",
+  "n": 12,
+  "r": 0,
+  "source": "equality_lattice",
+  "status": "RECOVERED",
+  "counters": {
+   "nodes": 11,
+   "cut_valid": 0,
+   "cut_output": 0,
+   "cut_window": 0,
+   "subsets": 11,
+   "dead_final": 0
+  },
+  "wall_s": 0.0,
+  "replay": {
+   "valid": true,
+   "size": 11,
+   "size_eq_Q": true,
+   "max_b": 12,
+   "max_bp": 13,
+   "accepted": true
+  },
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41",
+   "0x81",
+   "0x101",
+   "0x201",
+   "0x401",
+   "0x801"
+  ]
+ }
+]

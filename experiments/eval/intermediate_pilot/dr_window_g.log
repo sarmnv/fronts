@@ -1,0 +1,5 @@
+mode=g входов=1104 statuses={'RECOVERED': 1104}
+счётчики суммарно: {'nodes': 16189, 'cut_budget': 0, 'cut_demand': 0, 'cut_output': 833, 'cut_valid': 6200, 'subsets': 23222, 'solutions': 1104, 'budget_excluded': 64881865}
+сгенерировано subsets: 23222; окном исключено: 0; бюджетом исключено: 64881865
+доля сгенерированных: 0.000358
+elapsed 0s

@@ -1,0 +1,14 @@
+{
+ "lemma89": {
+  "rotations": 190,
+  "pointwise_ok": 190,
+  "profiles_checked": 2328640
+ },
+ "lemma89_violations": [],
+ "chain": {
+  "minimizers": 62077,
+  "chains": 376426
+ },
+ "chain_fails": [],
+ "elapsed_s": 40.0
+}

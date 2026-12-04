@@ -1,0 +1,9 @@
+multirow corrections для 419
+100/419 (0s)
+200/419 (0s)
+300/419 (0s)
+400/419 (0s)
+statuses: {'SPLICED_MULTIROW': 374, 'UNKNOWN': 45}
+kinds: {'move': 349, 'two_replace_last2': 25}
+certs: 374 374 374 / 374
+elapsed 0s

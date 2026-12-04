@@ -1,0 +1,30 @@
+N=2: classes=20 selO_FAIL=0 selLex_FAIL=0 mins_fails=0 (0s)
+N=3: classes=148 selO_FAIL=0 selLex_FAIL=0 mins_fails=0 (0s)
+N=4: classes=1101 selO_FAIL=0 selLex_FAIL=0 mins_fails=0 (0s)
+N=5: classes=7522 selO_FAIL=0 selLex_FAIL=0 mins_fails=3 (0s)
+N=6: classes=47999 selO_FAIL=12 selLex_FAIL=12 mins_fails=240 (1s)
+N=7: classes=290544 selO_FAIL=431 selLex_FAIL=431 mins_fails=5107 (10s)
+{
+ "stats": {
+  "classes": 290544,
+  "inactive": 186556,
+  "mins": 616430,
+  "mins_works": 611323,
+  "selO_ok": 290113,
+  "selLex_ok": 290113,
+  "any_ok": 290120,
+  "active": 103988,
+  "margin_ok": 39983,
+  "mins_fails": 5107,
+  "fail_excess_branch": 9934,
+  "selO_FAIL": 431,
+  "selLex_FAIL": 431,
+  "any_FAIL": 424,
+  "fail_margin_exhaustion": 126,
+  "margin_fail": 126
+ },
+ "violations": 431,
+ "repair_pairs_total": 0,
+ "rewrite_pairs_total": 742935,
+ "elapsed_s": 11.5
+}

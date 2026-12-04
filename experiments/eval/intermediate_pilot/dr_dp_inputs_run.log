@@ -1,0 +1,4 @@
+inputs: 1104/1104, missing: 0
+soundness stats: {'found_inputs': 1104}
+non-rounded записей: 91; у них chi=[] и tagged_ok=null (условие не применяется: профиль целочисленный, D целое)
+elapsed 1s

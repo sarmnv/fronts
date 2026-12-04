@@ -1,0 +1,27 @@
+# Макроструктура 39 многошаговых DEx-путей
+
+- записей: 39
+- регулярный путь строго лучше кратчайшего (лексикографически): 6
+- распределение стоимостей регулярных путей (uncovered, losses, max defect, len):
+  - 19x (2, 1, 1, 2)
+  - 4x (2, 2, 1, 3)
+  - 8x (2, 2, 1, 4)
+  - 4x (3, 2, 1, 3)
+  - 2x (4, 2, 1, 4)
+  - 2x (4, 3, 1, 5)
+- путей, полностью покрытых леммами 21/22: 0
+- паттерны разметки регулярных путей:
+  - 19x UNRESOLVED -> SIDE_DROP
+  - 8x UNRESOLVED -> PREPARES_L -> R_CERT -> L_CERT
+  - 4x UNRESOLVED -> UNRESOLVED -> SIDE_DROP
+  - 4x UNRESOLVED -> UNRESOLVED -> R_CERT
+  - 2x UNRESOLVED -> SIDE_DROP -> UNRESOLVED -> SIDE_DROP
+  - 2x UNRESOLVED -> UNRESOLVED -> R_CERT -> UNRESOLVED -> SIDE_DROP
+- паттерны разметки кратчайших путей:
+  - 19x UNRESOLVED -> SIDE_DROP
+  - 8x UNRESOLVED -> UNRESOLVED -> SIDE_DROP
+  - 4x UNRESOLVED -> UNRESOLVED -> R_CERT
+  - 4x UNRESOLVED -> PREPARES_L -> R_CERT -> L_CERT
+  - 2x UNRESOLVED -> UNRESOLVED -> SIDE_DROP -> SIDE_DROP
+  - 2x UNRESOLVED -> UNRESOLVED -> R_CERT -> UNRESOLVED -> SIDE_DROP
+- время: 6s

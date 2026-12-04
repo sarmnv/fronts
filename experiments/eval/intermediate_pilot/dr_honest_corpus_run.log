@@ -1,0 +1,33 @@
+100/1041 (0s)
+200/1041 (7s)
+300/1041 (31s)
+400/1041 (73s)
+500/1041 (102s)
+600/1041 (135s)
+700/1041 (167s)
+800/1041 (205s)
+900/1041 (241s)
+1000/1041 (283s)
+statuses: {'RECOVERED': 1026, 'UNKNOWN_STATES': 15}
+mechanisms: {('r0_canonical_dp', 'RECOVERED'): 841, ('direct_budgeted_search', 'RECOVERED'): 185, ('direct_budgeted_search', 'UNKNOWN_STATES'): 15}
+same_as_expected: 571
+  slow: 16 r= 5 UNKNOWN_STATES 73.73 s direct_budgeted_search
+  slow: 16 r= 4 UNKNOWN_STATES 39.21 s direct_budgeted_search
+  slow: 16 r= 5 UNKNOWN_STATES 39.18 s direct_budgeted_search
+  slow: 16 r= 5 UNKNOWN_STATES 26.49 s direct_budgeted_search
+  slow: 16 r= 2 UNKNOWN_STATES 16.66 s direct_budgeted_search
+  slow: 16 r= 5 UNKNOWN_STATES 16.21 s direct_budgeted_search
+  slow: 16 r= 7 RECOVERED 15.2 s direct_budgeted_search
+  slow: 16 r= 5 RECOVERED 9.5 s direct_budgeted_search
+fails: 15
+  FAIL: 41d8f89746995a13.json 60207/5000 16 2 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 124677/10000 16 1 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 31323/2500 16 1 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 33339/2500 16 3 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 35839/2500 16 2 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 4833/400 16 2 UNKNOWN_STATES
+  FAIL: 41d8f89746995a13.json 30839/2500 16 5 UNKNOWN_STATES
+  FAIL: 4141c54414e425ad.json 9/2 16 5 UNKNOWN_STATES
+  FAIL: 47831946f60a94ce.json 39293/2500 16 1 UNKNOWN_STATES
+  FAIL: 5c131bf19abe66a2.json 17757/1250 16 1 UNKNOWN_STATES
+elapsed 335s

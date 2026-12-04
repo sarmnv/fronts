@@ -1,0 +1,3 @@
+stats: {'beta1_chain': 525, 'beta1_matches_witness2': 525, 'beta0_one_step': 180, 'beta0_one_step_despite_DU': 89}
+fails: 0
+elapsed 0s

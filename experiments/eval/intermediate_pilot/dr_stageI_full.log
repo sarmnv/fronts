@@ -1,0 +1,25 @@
+2048/16384 (10s) active=9968 gamma=1021 bad=62 viol=0
+4096/16384 (26s) active=21419 gamma=5049 bad=145 viol=0
+6144/16384 (37s) active=31857 gamma=6360 bad=215 viol=0
+8192/16384 (54s) active=43307 gamma=10426 bad=298 viol=0
+10240/16384 (70s) active=54642 gamma=13576 bad=483 viol=0
+12288/16384 (88s) active=66120 gamma=17667 bad=567 viol=0
+14336/16384 (106s) active=76994 gamma=25604 bad=871 viol=0
+16384/16384 (124s) active=88133 gamma=32318 bad=1083 viol=0
+stats: {'zonal_H': 59224, 'profiles_with_compmax': 58996, 'active_classes': 88133, 'aligned_ok': 32318, 'extr_align_ok': 32318, 'compmax_aligns': 31183, 'gamma_computed': 32318, 'bad_minimizer': 1083}
+obstructions: 0
+{
+ "stats": {
+  "zonal_H": 59224,
+  "profiles_with_compmax": 58996,
+  "active_classes": 88133,
+  "aligned_ok": 32318,
+  "extr_align_ok": 32318,
+  "compmax_aligns": 31183,
+  "gamma_computed": 32318,
+  "bad_minimizer": 1083
+ },
+ "obstructions": 0,
+ "bad_minimizers": 1083,
+ "elapsed_s": 123.8
+}

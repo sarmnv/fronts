@@ -1,0 +1,1093 @@
+[
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 3,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "tree_pi": 3,
+  "tree_B": 3,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 3,
+  "wall_s": 0.0,
+  "file": "88b5a362f9f8ad1f.json",
+  "D": "3",
+  "n": 4,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 4,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 4,
+  "tree_B": 4,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 4,
+  "wall_s": 0.0,
+  "file": "6be3afcbe5ba15e6.json",
+  "D": "6",
+  "n": 5,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x19",
+   "0x39"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "tree_pi": 9,
+  "tree_B": 8,
+  "frontier": 35,
+  "trees_tried": 26,
+  "total_nodes": 164,
+  "wall_s": 0.003,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "10/3",
+  "n": 6,
+  "r": 1,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x39"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 7,
+  "frontier": 27,
+  "trees_tried": 14,
+  "total_nodes": 108,
+  "wall_s": 0.002,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "7/2",
+  "n": 6,
+  "r": 1,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x7",
+   "0x9",
+   "0x19",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 5,
+  "frontier": 13,
+  "trees_tried": 1,
+  "total_nodes": 15,
+  "wall_s": 0.0,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "4",
+  "n": 6,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x3d"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 9,
+  "tree_B": 8,
+  "frontier": 41,
+  "trees_tried": 28,
+  "total_nodes": 349,
+  "wall_s": 0.003,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "13/3",
+  "n": 6,
+  "r": 2,
+  "source": "lp_certified"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 5,
+  "frontier": 5,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "9/2",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 5,
+  "frontier": 5,
+  "trees_tried": 1,
+  "total_nodes": 8,
+  "wall_s": 0.0,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "5",
+  "n": 6,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x3f"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 9,
+  "tree_B": 9,
+  "frontier": 42,
+  "trees_tried": 29,
+  "total_nodes": 420,
+  "wall_s": 0.004,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "16/3",
+  "n": 6,
+  "r": 3,
+  "source": "lp_certified"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 5,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 5,
+  "tree_B": 5,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 5,
+  "wall_s": 0.0,
+  "file": "90f91d0a585f8f8c.json",
+  "D": "11/2",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 6,
+  "frontier": 5,
+  "trees_tried": 2,
+  "total_nodes": 15,
+  "wall_s": 0.0,
+  "file": "9873849682859f5a.json",
+  "D": "9/2",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 5,
+  "frontier": 5,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "9873849682859f5a.json",
+  "D": "5",
+  "n": 6,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 5,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 5,
+  "tree_B": 5,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 5,
+  "wall_s": 0.0,
+  "file": "9873849682859f5a.json",
+  "D": "11/2",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x15",
+   "0x25"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 8,
+  "frontier": 21,
+  "trees_tried": 14,
+  "total_nodes": 144,
+  "wall_s": 0.002,
+  "file": "a96dcc7c17be6065.json",
+  "D": "5",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x1d",
+   "0x25"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 8,
+  "frontier": 35,
+  "trees_tried": 14,
+  "total_nodes": 227,
+  "wall_s": 0.002,
+  "file": "a96dcc7c17be6065.json",
+  "D": "11/2",
+  "n": 6,
+  "r": 1,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x1d",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 5,
+  "frontier": 13,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.001,
+  "file": "a96dcc7c17be6065.json",
+  "D": "6",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x1f",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 5,
+  "frontier": 27,
+  "trees_tried": 1,
+  "total_nodes": 7,
+  "wall_s": 0.0,
+  "file": "a96dcc7c17be6065.json",
+  "D": "13/2",
+  "n": 6,
+  "r": 1,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 5,
+  "frontier": 5,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "a96dcc7c17be6065.json",
+  "D": "7",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 5,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "tree_pi": 5,
+  "tree_B": 5,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 5,
+  "wall_s": 0.0,
+  "file": "a96dcc7c17be6065.json",
+  "D": "8",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x29"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 7,
+  "frontier": 13,
+  "trees_tried": 6,
+  "total_nodes": 59,
+  "wall_s": 0.001,
+  "file": "d506720ff91391cd.json",
+  "D": "3",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 5,
+  "frontier": 5,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "d506720ff91391cd.json",
+  "D": "4",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 5,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 5,
+  "tree_B": 5,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 5,
+  "wall_s": 0.0,
+  "file": "d506720ff91391cd.json",
+  "D": "5",
+  "n": 6,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x61"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 8,
+  "frontier": 19,
+  "trees_tried": 8,
+  "total_nodes": 107,
+  "wall_s": 0.001,
+  "file": "8cbf6eafeefb4b34.json",
+  "D": "5",
+  "n": 7,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 6,
+  "frontier": 6,
+  "trees_tried": 1,
+  "total_nodes": 7,
+  "wall_s": 0.0,
+  "file": "8cbf6eafeefb4b34.json",
+  "D": "11/2",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x19",
+   "0x21",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 6,
+  "frontier": 6,
+  "trees_tried": 1,
+  "total_nodes": 9,
+  "wall_s": 0.0,
+  "file": "8cbf6eafeefb4b34.json",
+  "D": "6",
+  "n": 7,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 6,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "8cbf6eafeefb4b34.json",
+  "D": "13/2",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x31",
+   "0x71"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 10,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 10,
+  "tree_B": 9,
+  "frontier": 81,
+  "trees_tried": 45,
+  "total_nodes": 496,
+  "wall_s": 0.007,
+  "file": "d04aa58ad0b814be.json",
+  "D": "11/2",
+  "n": 7,
+  "r": 1,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x51"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 8,
+  "frontier": 19,
+  "trees_tried": 7,
+  "total_nodes": 91,
+  "wall_s": 0.001,
+  "file": "d04aa58ad0b814be.json",
+  "D": "6",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x31",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 6,
+  "frontier": 19,
+  "trees_tried": 1,
+  "total_nodes": 16,
+  "wall_s": 0.0,
+  "file": "d04aa58ad0b814be.json",
+  "D": "13/2",
+  "n": 7,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 6,
+  "frontier": 6,
+  "trees_tried": 1,
+  "total_nodes": 7,
+  "wall_s": 0.0,
+  "file": "d04aa58ad0b814be.json",
+  "D": "7",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x21",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 7,
+   "max_bp": 8,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 6,
+  "frontier": 6,
+  "trees_tried": 1,
+  "total_nodes": 12,
+  "wall_s": 0.0,
+  "file": "d04aa58ad0b814be.json",
+  "D": "15/2",
+  "n": 7,
+  "r": 0,
+  "source": "fallback"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 8,
+   "max_bp": 9,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 6,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "d04aa58ad0b814be.json",
+  "D": "8",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0xd",
+   "0x11",
+   "0x31",
+   "0x51"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 9,
+   "size_eq_Q": true,
+   "max_b": 3,
+   "max_bp": 4,
+   "accepted": true
+  },
+  "tree_pi": 9,
+  "tree_B": 9,
+  "frontier": 40,
+  "trees_tried": 21,
+  "total_nodes": 286,
+  "wall_s": 0.003,
+  "file": "e753cc7923e756de.json",
+  "D": "3",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x39",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 8,
+   "size_eq_Q": true,
+   "max_b": 4,
+   "max_bp": 5,
+   "accepted": true
+  },
+  "tree_pi": 8,
+  "tree_B": 6,
+  "frontier": 19,
+  "trees_tried": 1,
+  "total_nodes": 7,
+  "wall_s": 0.0,
+  "file": "e753cc7923e756de.json",
+  "D": "4",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x31",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 7,
+   "size_eq_Q": true,
+   "max_b": 5,
+   "max_bp": 6,
+   "accepted": true
+  },
+  "tree_pi": 7,
+  "tree_B": 6,
+  "frontier": 6,
+  "trees_tried": 1,
+  "total_nodes": 7,
+  "wall_s": 0.0,
+  "file": "e753cc7923e756de.json",
+  "D": "5",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ },
+ {
+  "status": "RECOVERED",
+  "rows": [
+   "0x1",
+   "0x3",
+   "0x5",
+   "0x9",
+   "0x11",
+   "0x21",
+   "0x41"
+  ],
+  "replay": {
+   "valid": true,
+   "size": 6,
+   "size_eq_Q": true,
+   "max_b": 6,
+   "max_bp": 7,
+   "accepted": true
+  },
+  "tree_pi": 6,
+  "tree_B": 6,
+  "frontier": 1,
+  "trees_tried": 1,
+  "total_nodes": 6,
+  "wall_s": 0.0,
+  "file": "e753cc7923e756de.json",
+  "D": "6",
+  "n": 7,
+  "r": 0,
+  "source": "equality_lattice"
+ }
+]

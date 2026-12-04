@@ -1,0 +1,137 @@
+[
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "124677/10000",
+  "r": 1,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 4.39
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "60207/5000",
+  "r": 2,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 5.08
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "30839/2500",
+  "r": 5,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 8.02
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "31323/2500",
+  "r": 1,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 8.28
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "35839/2500",
+  "r": 2,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 4.45
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "33339/2500",
+  "r": 3,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 5.9
+ },
+ {
+  "file": "41d8f89746995a13.json",
+  "D": "4833/400",
+  "r": 2,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 10.37
+ },
+ {
+  "file": "47831946f60a94ce.json",
+  "D": "39293/2500",
+  "r": 1,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 4.01
+ },
+ {
+  "file": "5c131bf19abe66a2.json",
+  "D": "17757/1250",
+  "r": 1,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 4.25
+ },
+ {
+  "file": "7993e8c85968045d.json",
+  "D": "17/2",
+  "r": 1,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 5.51
+ },
+ {
+  "file": "4141c54414e425ad.json",
+  "D": "9/2",
+  "r": 5,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 20.14
+ },
+ {
+  "file": "f222fec3aca8d2b5.json",
+  "D": "17/2",
+  "r": 2,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 9.4
+ },
+ {
+  "file": "805c4437056a5a49.json",
+  "D": "8",
+  "r": 5,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 17.95
+ },
+ {
+  "file": "5c131bf19abe66a2.json",
+  "D": "123363/10000",
+  "r": 4,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 22.68
+ },
+ {
+  "file": "f942e39096d91867.json",
+  "D": "8",
+  "r": 5,
+  "status": "UNKNOWN",
+  "n_pool": 0,
+  "tried": 1,
+  "wall_s": 34.65
+ }
+]

@@ -1,0 +1,22 @@
+2048/16384 (28s) repairable=963 nonloc=0 obstr=63
+4096/16384 (55s) repairable=4986 nonloc=0 obstr=585
+6144/16384 (83s) repairable=6151 nonloc=0 obstr=701
+8192/16384 (110s) repairable=10204 nonloc=0 obstr=1218
+10240/16384 (138s) repairable=13118 nonloc=0 obstr=1536
+12288/16384 (167s) repairable=17186 nonloc=0 obstr=2048
+14336/16384 (197s) repairable=24745 nonloc=0 obstr=3110
+16384/16384 (227s) repairable=31235 nonloc=0 obstr=4006
+stats: {'repairable': 31235, 'lam_min_0': 31235, 'completion_ok': 27229, 'completion_aligned': 27229, 'completion_obstruction': 4006, 'gamma_gt_K': 1083}
+{
+ "stats": {
+  "repairable": 31235,
+  "lam_min_0": 31235,
+  "completion_ok": 27229,
+  "completion_aligned": 27229,
+  "completion_obstruction": 4006,
+  "gamma_gt_K": 1083
+ },
+ "counterexamples": 0,
+ "obstructions": 4006,
+ "elapsed_s": 226.8
+}

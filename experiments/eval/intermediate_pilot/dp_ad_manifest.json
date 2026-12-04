@@ -1,0 +1,38 @@
+{
+ "stage_A_inputs": {
+  "file": "dp_deep_inputs.jsonl",
+  "sha256": "2f7dda483a69f2f52345f6ab5b37cd41f75f1c7b5cea6d85959640ed8b4b1034",
+  "records": 1104,
+  "found_inputs": {
+   "numerator": 1104,
+   "denominator": 1104
+  },
+  "missing": 0,
+  "by_source": {
+   "equality_lattice": 529,
+   "fallback": 54,
+   "lp_certified": 521
+  },
+  "rounded": 1013,
+  "non_rounded": 91,
+  "semantics_note": "non-rounded (91): целочисленный профиль, целое D; chi=[] и tagged_ok=null — условие не применяется, в знаменатель tagged-проверки не входит"
+ },
+ "stage_D_soundness": {
+  "file": "dp_soundness.jsonl",
+  "sha256": "519167f5aba49fe71f5d9a9512d70e3dc48b9102179869eabcc2de2dcdacfd12",
+  "records": 1104,
+  "valid": 1104,
+  "replay_ok": {
+   "numerator": 1104,
+   "denominator": 1104
+  },
+  "tagged_ok": {
+   "numerator": 1013,
+   "denominator": 1013
+  },
+  "value_eq_C_plus_r": 1104,
+  "BT_plus_k_eq_size": 1104,
+  "D_T_eq_H": 1104,
+  "note": "все величины пересчитаны по raw rows, ничего не скопировано"
+ }
+}

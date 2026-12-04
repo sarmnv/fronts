@@ -1,0 +1,3 @@
+per N: {4: 1, 5: 1, 6: 20, 7: 14, 8: 23, 9: 16, 10: 25, 11: 23, 12: 29, 14: 40, 16: 849, 24: 63}
+stats: {'witnesses': 1104, 'with_aug': 114, 'unit_ok': 60, 'locked': 358, 'promo_1': 358, 'UNIT_FAIL': 54}
+elapsed 1s; records -> dr_witness_deep.jsonl

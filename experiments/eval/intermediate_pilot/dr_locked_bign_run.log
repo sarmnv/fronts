@@ -1,0 +1,27 @@
+N=8: profiles=3285 locked=35320 min=0 minF3=0 minP1=0 minP2=0 nonminP1=299 (3s)
+N=9: profiles=2543 locked=152836 min=0 minF3=0 minP1=0 minP2=0 nonminP1=1535 (10s)
+N=10: profiles=2257 locked=586056 min=0 minF3=0 minP1=0 minP2=0 nonminP1=6317 (35s)
+N=11: profiles=435 locked=839250 min=0 minF3=0 minP1=0 minP2=0 nonminP1=11578 (30s)
+N=12: profiles=237 locked=1310207 min=0 minF3=0 minP1=0 minP2=0 nonminP1=20123 (79s)
+{
+ "stats": {
+  "zonal_H": 45110,
+  "locked": 1310207,
+  "locked_nonmin": 1310207,
+  "shape_k0_lav2": 1043194,
+  "nonmin_F3_viol": 1310207,
+  "F3_argmax_after_v": 1310207,
+  "F3_argmax_le_v": 0,
+  "F3_gap_2": 342107,
+  "checked": 1310207,
+  "F3_gap_1": 898134,
+  "shape_k1_lav2": 230174,
+  "shape_k2_lav2": 36839,
+  "nonmin_P1_viol": 20123,
+  "F3_gap_3": 63941,
+  "nonmin_P2_viol": 117,
+  "F3_gap_4": 6025
+ },
+ "n_violations": 1330447,
+ "elapsed_s": 155.9
+}

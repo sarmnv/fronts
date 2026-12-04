@@ -1,0 +1,35 @@
+{
+ "stats": {
+  "zonal_H": 59224,
+  "profiles_with_compmax": 58996,
+  "active_classes": 88133,
+  "aligned_ok": 32318,
+  "extr_align_ok": 32318,
+  "compmax_aligns": 31183,
+  "gamma_computed": 32318,
+  "bad_minimizer": 1083
+ },
+ "obstructions": 0,
+ "bad_minimizers": 1083,
+ "elapsed_s": 123.8,
+ "I3": {
+  "bad_minimizers_full_slice": 1083,
+  "by_K_gamma": {
+   "1,2": 875,
+   "2,3": 164,
+   "1,3": 44
+  },
+  "signatures": {
+   "(0,1,0)": 1511,
+   "(0,2,0)": 44,
+   "(0,0,1)": 12
+  },
+  "spliced_single_or_raw": 1092,
+  "spliced_multirow": 424,
+  "spliced_altZ": 12,
+  "unknown": 39,
+  "certificates_on_spliced": "p_H(U)=q_v, K_U=q_v-B_U, U tight, tagged: все",
+  "new_signatures_note": "(0,2,0) при gamma-K=2 и suffix (0,0,1) — обе закрываются corrections",
+  "unknown_note": "39 repairs (сигнатура (0,1,0), ell=5, единственный aligned Z): нет нулевого исправления среди move/two-replace; 8 из них допускают надбавку +1, что превышает бюджет sigma-eta=0"
+ }
+}

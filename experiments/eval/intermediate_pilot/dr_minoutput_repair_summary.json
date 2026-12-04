@@ -1,0 +1,24 @@
+{
+ "stats": {
+  "classes": 290544,
+  "inactive": 186556,
+  "mins": 616430,
+  "mins_works": 611323,
+  "selO_ok": 290113,
+  "selLex_ok": 290113,
+  "any_ok": 290120,
+  "active": 103988,
+  "margin_ok": 39983,
+  "mins_fails": 5107,
+  "fail_excess_branch": 9934,
+  "selO_FAIL": 431,
+  "selLex_FAIL": 431,
+  "any_FAIL": 424,
+  "fail_margin_exhaustion": 126,
+  "margin_fail": 126
+ },
+ "violations": 431,
+ "repair_pairs_total": 0,
+ "rewrite_pairs_total": 742935,
+ "elapsed_s": 11.5
+}

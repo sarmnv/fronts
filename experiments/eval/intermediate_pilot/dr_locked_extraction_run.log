@@ -1,0 +1,53 @@
+N=8: total=12000 (15s)
+N=9: total=24000 (37s)
+N=10: total=36000 (123s)
+N=11: total=48000 (443s)
+N=12: total=57440 (1810s)
+gamma pass: 1901 profiles
+gamma pass done (1476s, 4665 values)
+{
+ "atlas_size": 57440,
+ "stats": {
+  "N8_examples": 12000,
+  "N8_rho0": 11479,
+  "piq_2": 17915,
+  "piq_1": 31674,
+  "piq_3": 3614,
+  "N8_rho1": 513,
+  "piq_0": 4237,
+  "N8_rho2": 8,
+  "N9_examples": 12000,
+  "N9_rho0": 11125,
+  "N9_rho2": 167,
+  "N9_rho1": 708,
+  "N10_examples": 12000,
+  "N10_rho0": 10372,
+  "N10_rho3": 82,
+  "N10_rho2": 588,
+  "N10_rho1": 958,
+  "N11_examples": 12000,
+  "N11_rho1": 1151,
+  "N11_rho0": 10265,
+  "N11_rho2": 500,
+  "N11_rho3": 84,
+  "N12_examples": 9440,
+  "N12_rho0": 7912,
+  "N12_rho1": 971,
+  "N12_rho3": 71,
+  "N12_rho2": 486
+ },
+ "L1_groups": 28179,
+ "L1_conflict_groups": 25274,
+ "L2_symdiff_max_by_N": {
+  "8": 9,
+  "9": 11,
+  "10": 13,
+  "11": 15,
+  "12": 17
+ },
+ "L2_symdiff_le4_frac": 0.1986918892473995,
+ "L4_identity_G_eq_K": "0/343396",
+ "L4_identity_G_eq_Phi": "0/343396",
+ "L5_nondominated": "110614/343396",
+ "elapsed_s": 3937.1
+}

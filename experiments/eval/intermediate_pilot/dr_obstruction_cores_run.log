@@ -1,0 +1,20 @@
+N=2: PENT=0 ctl_bad=0 (0s)
+N=3: PENT=0 ctl_bad=0 (0s)
+N=4: PENT=0 ctl_bad=0 (0s)
+N=5: PENT=3 ctl_bad=0 (0s)
+N=6: PENT=124 ctl_bad=0 (1s)
+N=7: PENT=989 ctl_bad=0 (6s)
+{
+ "PENT_records": 989,
+ "control_bad": 0,
+ "resp_bad_total": 0,
+ "constraints_replay_mismatch": 0,
+ "core_type_counts": {
+  "A": 7322,
+  "E": 3105,
+  "B": 48,
+  "OTHER": 338,
+  "D": 184
+ },
+ "elapsed_s": 6.1
+}

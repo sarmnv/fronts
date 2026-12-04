@@ -1,0 +1,5 @@
+mode=direct входов=200 statuses={'RECOVERED': 185, 'UNKNOWN_STATES': 15}
+счётчики суммарно: {'nodes': 13655921, 'cut_valid': 446724015, 'cut_output': 70448162, 'cut_window': 0, 'subsets': 533218421, 'dead_final': 2389421, 'window_excluded': 56307891831}
+сгенерировано subsets: 533218421; окном исключено: 56307891831; бюджетом исключено: 0
+доля сгенерированных: 0.009381
+elapsed 151s

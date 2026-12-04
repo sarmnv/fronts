@@ -1,0 +1,89 @@
+selftest OK
+[N6] done 729 profiles in 0s: zonal_H=2111 classes=12666 active=2920 locked_active=0 locked_inactive=280 underbudget=0 q_gt_piU=0 tight_min_rho2=1751 early=0 anomalies=0
+[N6] locked total=280 (ожидалось 280), active=0 (ожидалось 0)
+[N7] 1024/16384 (14s, ~210s left) active=4706 locked=95 cuts=0 anom=0
+[N7] 2048/16384 (28s, ~194s left) active=9934 locked=197 cuts=0 anom=0
+[N7] 3072/16384 (42s, ~182s left) active=15784 locked=261 cuts=3 anom=0
+[N7] 4096/16384 (56s, ~167s left) active=21466 locked=261 cuts=5 anom=0
+[N7] 5120/16384 (70s, ~153s left) active=26595 locked=347 cuts=5 anom=0
+[N7] 6144/16384 (83s, ~139s left) active=31823 locked=449 cuts=5 anom=0
+[N7] 7168/16384 (97s, ~125s left) active=37639 locked=513 cuts=5 anom=0
+[N7] 8192/16384 (111s, ~111s left) active=43361 locked=513 cuts=10 anom=0
+[N7] 9216/16384 (125s, ~97s left) active=48984 locked=577 cuts=12 anom=0
+[N7] 10240/16384 (139s, ~83s left) active=54629 locked=641 cuts=14 anom=0
+[N7] 11264/16384 (153s, ~69s left) active=60424 locked=705 cuts=14 anom=0
+[N7] 12288/16384 (166s, ~55s left) active=66126 locked=705 cuts=22 anom=0
+[N7] 13312/16384 (181s, ~42s left) active=71577 locked=705 cuts=46 anom=0
+[N7] 14336/16384 (196s, ~28s left) active=77020 locked=705 cuts=73 anom=0
+[N7] 15360/16384 (210s, ~14s left) active=82411 locked=705 cuts=100 anom=0
+[N7] 16384/16384 (223s, ~0s left) active=88133 locked=705 cuts=105 anom=0
+[N7] done 16384 profiles in 223s: zonal_H=59224 classes=414568 active=88133 locked_active=705 locked_inactive=37478 underbudget=0 q_gt_piU=0 tight_min_rho2=75509 early=105 anomalies=0
+[N7-sub012] сверка с 6.85:
+  zonal_H: got=7985 want=7985 OK
+  active: got=13857 want=13857 OK
+  rho_1: got=4962 want=4962 OK
+  rho_2: got=3748 want=3748 OK
+  rho_3: got=2870 want=2870 OK
+  rho_4: got=1606 want=1606 OK
+  rho_5: got=671 want=671 OK
+  active locked: got=115 want=115 OK; rho dist={1: 115} (все должны быть 1); underbudget=0 (want 0); q_gt_piU=0 (want 0)
+{
+  "N7_full": {
+    "profiles": 16384,
+    "nonzonal_H": 28724,
+    "zonal_H": 59224,
+    "classes": 414568,
+    "inactive": 154412,
+    "active": 88133,
+    "rho_1": 33131,
+    "rho_2": 23063,
+    "tight_min_rho2": 75509,
+    "no_tagged": 172023,
+    "rho_3": 18181,
+    "locked_inactive": 37478,
+    "rho_4": 10020,
+    "rho_5": 3738,
+    "locked_active": 705,
+    "early_excess": 105
+  },
+  "N7_sub012": {
+    "profiles": 2187,
+    "nonzonal_H": 4132,
+    "zonal_H": 7985,
+    "classes": 55895,
+    "inactive": 23269,
+    "active": 13857,
+    "rho_1": 4962,
+    "no_tagged": 18769,
+    "locked_inactive": 5634,
+    "rho_2": 3748,
+    "tight_min_rho2": 11916,
+    "rho_3": 2870,
+    "rho_4": 1606,
+    "rho_5": 671,
+    "locked_active": 115,
+    "early_excess": 4
+  },
+  "N6": {
+    "profiles": 729,
+    "nonzonal_H": 1221,
+    "zonal_H": 2111,
+    "classes": 12666,
+    "inactive": 5293,
+    "locked_inactive": 280,
+    "active": 2920,
+    "rho_1": 1283,
+    "no_tagged": 4453,
+    "rho_3": 545,
+    "tight_min_rho2": 1751,
+    "rho_2": 871,
+    "rho_4": 221
+  },
+  "locked_raw_sha256": "78282ab6c1335e7927063d79ffba2ff902afedc2913d5510509ca427084478a2",
+  "locked_active_total": 705,
+  "locked_rho_ge2": 0,
+  "cut_records": 105,
+  "anomalies": 0,
+  "elapsed_N6_s": 0.5,
+  "elapsed_N7_s": 223.2
+}

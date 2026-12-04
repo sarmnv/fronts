@@ -1,0 +1,13 @@
+{
+ "stats": {
+  "repairable": 31235,
+  "lam_min_0": 31235,
+  "completion_ok": 27229,
+  "completion_aligned": 27229,
+  "completion_obstruction": 4006,
+  "gamma_gt_K": 1083
+ },
+ "counterexamples": 0,
+ "obstructions": 4006,
+ "elapsed_s": 226.8
+}

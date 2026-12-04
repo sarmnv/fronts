@@ -1,0 +1,28 @@
+профилей: 2604
+200/2604, 0s
+400/2604, 2s
+600/2604, 17s
+800/2604, 22s
+1000/2604, 25s
+1200/2604, 27s
+1400/2604, 28s
+1600/2604, 29s
+1800/2604, 32s
+2000/2604, 34s
+2200/2604, 35s
+2400/2604, 37s
+2600/2604, 39s
+# ZSide / DomIns / compatible residual — атлас
+
+- tasks: 2375
+- side0: 2712
+- side1_good: 1199
+- side1_bad: 1175
+- side_ge2: 564
+- dominated: 7645
+- drop_ge2: 2207
+- residual_ok: 1801
+- residual_uses_companion: 639
+- residual_descending: 1799
+- counterexamples: 0
+- время: 39s

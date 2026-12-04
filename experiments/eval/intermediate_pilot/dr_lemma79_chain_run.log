@@ -1,0 +1,21 @@
+=== часть 1: лемма 89 поточечно ===
+{'rotations': 190, 'pointwise_ok': 190, 'profiles_checked': 2328640} violations: 0
+=== часть 2: цепь леммы 79 на корпусе ===
+N=2: minimizers=0 chains=0 fail=0 (34s)
+N=3: minimizers=0 chains=0 fail=0 (34s)
+N=4: minimizers=5 chains=5 fail=0 (34s)
+N=5: minimizers=240 chains=458 fail=0 (34s)
+N=6: minimizers=4815 chains=16687 fail=0 (35s)
+N=7: minimizers=62077 chains=376426 fail=0 (40s)
+{
+ "lemma89": {
+  "rotations": 190,
+  "pointwise_ok": 190,
+  "profiles_checked": 2328640
+ },
+ "chain": {
+  "minimizers": 62077,
+  "chains": 376426
+ },
+ "elapsed_s": 40.0
+}

@@ -1,0 +1,17 @@
+200/1104 (0s)
+400/1104 (0s)
+600/1104 (0s)
+800/1104 (1s)
+1000/1104 (1s)
+statuses: {'RECOVERED': 1103, 'ERROR': 1}
+same_as_expected: 1094
+accepted: 1103
+ slow: 14 r= 0 RECOVERED 0.024 nodes 13
+ slow: 14 r= 0 RECOVERED 0.023 nodes 13
+ slow: 10 r= 0 RECOVERED 0.022 nodes 9
+ slow: 12 r= 0 RECOVERED 0.022 nodes 11
+ slow: 12 r= 0 RECOVERED 0.003 nodes 11
+ slow: 16 r= 11 RECOVERED 0.003 nodes 15
+ slow: 16 r= 17 RECOVERED 0.002 nodes 15
+ slow: 16 r= 0 RECOVERED 0.002 nodes 15
+elapsed 1s

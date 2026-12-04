@@ -1,0 +1,27 @@
+N=2: locked=0 viol=0 (0s)
+N=3: locked=0 viol=0 (0s)
+N=4: locked=0 viol=0 (0s)
+N=5: locked=0 viol=0 (0s)
+N=6: locked=1340 viol=0 (1s)
+N=7: locked=39523 viol=0 (6s)
+{
+ "locked_total": 39523,
+ "violations": 0,
+ "stats": {
+  "pred0": 36147,
+  "pred0_k0": 36147,
+  "pred0_C1": 20794,
+  "pred0_C2": 15353,
+  "pred2": 705,
+  "pred2_k0": 705,
+  "pred2_C2": 180,
+  "pred2_rho1": 705,
+  "pred2_C1": 525,
+  "pred1": 2671,
+  "pred1_k1": 2671,
+  "pred1_C1": 2671,
+  "pred1_active!": 0,
+  "pred1_W_ok": 2671
+ },
+ "elapsed_s": 6.1
+}
